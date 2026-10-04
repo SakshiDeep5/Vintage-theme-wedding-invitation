@@ -31,42 +31,46 @@
   --color-ivory: var(--ivory);
   --color-parchment: var(--parchment);
   --color-espresso: var(--espresso);
-  --color-sage: var(--sage);
+  --color-noir: var(--noir);
+  --color-noir-soft: var(--noir-soft);
   --color-burgundy: var(--burgundy);
   --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
   --font-script: "Great Vibes", cursive;
-  --font-display: "Cormorant Garamond", serif;
-  --font-body: "Lora", serif;
-  --font-label: "Montserrat", sans-serif;
+  --font-display: "Libre Baskerville", serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-label: "IBM Plex Sans", sans-serif;
 }
 
 :root {
   --radius: 0.25rem;
+  --noir: oklch(0.18 0.005 60);
+  --noir-soft: oklch(0.23 0.008 60);
   --ivory: oklch(0.955 0.017 82);
   --parchment: oklch(0.925 0.028 80);
   --espresso: oklch(0.29 0.025 45);
-  --sage: oklch(0.57 0.04 125);
   --burgundy: oklch(0.42 0.09 15);
-  --gold: oklch(0.68 0.06 80);
-  --background: var(--ivory);
-  --foreground: var(--espresso);
-  --card: oklch(0.97 0.013 82);
+  --gold: oklch(0.72 0.11 85);
+  --gold-light: oklch(0.87 0.1 90);
+  --background: var(--noir);
+  --foreground: var(--ivory);
+  --card: oklch(0.955 0.02 82);
   --card-foreground: var(--espresso);
   --popover: var(--card);
   --popover-foreground: var(--espresso);
-  --primary: var(--espresso);
-  --primary-foreground: var(--ivory);
-  --secondary: var(--parchment);
-  --secondary-foreground: var(--espresso);
-  --muted: var(--parchment);
-  --muted-foreground: oklch(0.45 0.025 50);
+  --primary: var(--gold);
+  --primary-foreground: var(--noir);
+  --secondary: var(--noir-soft);
+  --secondary-foreground: var(--ivory);
+  --muted: var(--noir-soft);
+  --muted-foreground: oklch(0.68 0.03 70);
   --accent: var(--burgundy);
   --accent-foreground: var(--ivory);
-  --destructive: oklch(0.5 0.17 25);
+  --destructive: oklch(0.55 0.15 25);
   --destructive-foreground: var(--ivory);
-  --border: oklch(0.68 0.06 80 / 0.5);
-  --input: oklch(0.68 0.06 80 / 0.6);
-  --ring: var(--burgundy);
+  --border: oklch(0.72 0.11 85 / 0.35);
+  --input: oklch(0.72 0.11 85 / 0.5);
+  --ring: var(--gold);
 }
 
 @layer base {
@@ -77,9 +81,11 @@
     color: var(--color-foreground);
     font-family: var(--font-body);
     background-image:
-      radial-gradient(oklch(0.29 0.025 45 / 0.035) 1px, transparent 1px),
-      radial-gradient(ellipse at top, oklch(1 0 0 / 0.5), transparent 60%);
-    background-size: 4px 4px, 100% 100%;
+      radial-gradient(oklch(0.87 0.1 90 / 0.03) 1px, transparent 1px),
+      radial-gradient(ellipse 80% 50% at 50% -10%, oklch(0.72 0.11 85 / 0.08), transparent 70%),
+      radial-gradient(ellipse 120% 90% at 50% 110%, oklch(0 0 0 / 0.55), transparent 60%);
+    background-size: 4px 4px, 100% 100%, 100% 100%;
+    background-attachment: fixed;
   }
   h1, h2, h3, h4 { font-family: var(--font-display); }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
@@ -94,12 +100,20 @@
 
 @utility paper {
   background-color: var(--card);
-  box-shadow: 0 1px 0 oklch(1 0 0 / 0.6) inset, 0 18px 40px -24px oklch(0.29 0.025 45 / 0.35);
+  color: var(--card-foreground);
+  box-shadow:
+    0 1px 0 oklch(1 0 0 / 0.6) inset,
+    0 0 0 1px oklch(0.72 0.11 85 / 0.25),
+    0 24px 50px -20px oklch(0 0 0 / 0.7);
 }
 
 @utility frame-fine {
   outline: 1px solid var(--gold);
   outline-offset: -10px;
+}
+
+@utility vintage-photo {
+  filter: sepia(0.28) contrast(0.96) brightness(0.97);
 }
 
 @utility reveal {
