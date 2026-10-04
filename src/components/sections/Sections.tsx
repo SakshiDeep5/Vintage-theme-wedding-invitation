@@ -12,7 +12,7 @@ export function WelcomeSection({ guest }: { guest: string }) {
         <Corner className="bottom-3 left-3 -scale-y-100" />
         <Corner className="bottom-3 right-3 -scale-100" />
         <p className="animate-fade-rise font-display text-2xl italic" style={{ animationDelay: "0.1s" }}>Dear {guest},</p>
-        <p className="label-caps mt-6 animate-fade-rise text-sage" style={{ animationDelay: "0.4s" }}>Together with their families</p>
+        <p className="label-caps mt-6 animate-fade-rise text-gold" style={{ animationDelay: "0.4s" }}>Together with their families</p>
         <h1 className="mt-6 animate-fade-rise font-script text-6xl leading-tight md:text-7xl" style={{ animationDelay: "0.7s" }}>
           {weddingData.brideName}
           <span className="block font-display text-3xl italic text-gold">&</span>
@@ -40,7 +40,7 @@ export function StorySection() {
         {storyData.map((m, i) => (
           <Reveal key={m.title} className={`grid items-center gap-8 md:grid-cols-2 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
             <div className="paper p-3">
-              <img src={m.photo} alt={m.title} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <img src={m.photo} alt={m.title} loading="lazy" className="vintage-photo aspect-[4/3] w-full object-cover" />
             </div>
             <div className={i % 2 ? "md:text-right" : ""}>
               <p className="label-caps text-burgundy">{m.date}</p>
@@ -66,9 +66,9 @@ export function CoupleSection() {
         {people.map((p, i) => (
           <Reveal key={p.name} delay={i * 150} className={`text-center ${i === 1 ? "md:mt-24" : ""}`}>
             <div className="paper relative mx-auto max-w-xs rounded-t-full p-3">
-              <img src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" width={768} height={1024} className="aspect-[3/4] w-full rounded-t-full object-cover object-top" />
+              <img src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" width={768} height={1024} className="vintage-photo aspect-[3/4] w-full rounded-t-full object-cover object-top" />
             </div>
-            <p className="label-caps mt-6 text-sage">{p.role}</p>
+            <p className="label-caps mt-6 text-gold">{p.role}</p>
             <h3 className="mt-2 font-script text-5xl">{p.name}</h3>
             <p className="mx-auto mt-3 max-w-sm leading-relaxed text-muted-foreground">{p.bio}</p>
             <p className="mt-3 font-display italic">{p.family}</p>
@@ -88,7 +88,7 @@ function EventIcon({ icon }: { icon: WeddingEvent["icon"] }) {
     glass: "M7 3 H17 L15 12 a3 3 0 0 1 -6 0 Z M12 15 V21 M8 21 H16",
   };
   return (
-    <svg viewBox="0 0 24 24" className="mx-auto h-9 w-9 text-sage" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 24 24" className="mx-auto h-9 w-9 text-gold" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d={paths[icon]} />
     </svg>
   );
@@ -108,7 +108,7 @@ export function EventsSection() {
               <h3 className="mt-4 text-3xl italic">{e.name}</h3>
               <p className="label-caps mt-3 text-burgundy">{e.date} · {e.time}</p>
               <p className="mt-2 text-muted-foreground">{e.venue}</p>
-              <button onClick={() => setActive(e)} className="label-caps mt-6 border-b border-gold pb-1 transition-colors hover:text-burgundy">
+              <button onClick={() => setActive(e)} className="label-caps mt-6 border-b border-gold pb-1 transition-colors hover:text-gold">
                 View details
               </button>
             </article>
@@ -118,7 +118,7 @@ export function EventsSection() {
       <Modal open={!!active} onClose={close} label={active?.name ?? "Event details"}>
         {active && (
           <div className="paper frame-fine relative mx-auto max-w-md px-10 py-12 text-center">
-            <button onClick={close} aria-label="Close" className="absolute right-5 top-4 text-2xl text-muted-foreground hover:text-burgundy">×</button>
+            <button onClick={close} aria-label="Close" className="absolute right-5 top-4 text-2xl text-muted-foreground hover:text-gold">×</button>
             <EventIcon icon={active.icon} />
             <h3 className="mt-3 text-4xl italic">{active.name}</h3>
             <Sprig className="mx-auto my-4 w-28" />
@@ -126,7 +126,7 @@ export function EventsSection() {
               {[["When", `${active.date}, ${active.time}`], ["Where", active.venue], ["Dress code", active.dressCode]].map(([k, v]) =>
                 v ? (
                   <div key={k}>
-                    <dt className="label-caps text-sage">{k}</dt>
+                    <dt className="label-caps text-gold">{k}</dt>
                     <dd className="font-display text-xl">{v}</dd>
                   </div>
                 ) : null,
@@ -156,7 +156,7 @@ function calendarUrl() {
 export function CountdownSection() {
   const t = useCountdown(weddingData.weddingDate);
   return (
-    <section id="date" className="bg-parchment/70 px-5 py-20 md:py-28">
+    <section id="date" className="bg-noir-soft/60 border-y border-gold/25 px-5 py-20 md:py-28">
       <SectionHeading eyebrow="Save the Date" title={weddingData.displayDate} />
       <Reveal className="mx-auto max-w-2xl text-center">
         {t?.done ? (
@@ -171,7 +171,7 @@ export function CountdownSection() {
             ))}
           </div>
         )}
-        <a href={calendarUrl()} target="_blank" rel="noreferrer" className="label-caps mt-10 inline-block bg-espresso px-8 py-4 text-ivory transition-colors hover:bg-burgundy">
+        <a href={calendarUrl()} target="_blank" rel="noreferrer" className="label-caps mt-10 inline-block bg-gold px-8 py-4 text-noir transition-colors hover:bg-gold-light">
           Add to calendar
         </a>
       </Reveal>
@@ -191,7 +191,7 @@ export function GallerySection() {
         {galleryData.map((g, i) => (
           <Reveal key={i} delay={(i % 3) * 120} className={`mb-4 break-inside-avoid md:mb-6 ${i % 3 === 1 ? "md:mt-10" : ""}`}>
             <button onClick={() => setIdx(i)} className="paper block w-full p-2 pb-8 text-left transition-transform hover:-rotate-1" aria-label={`Open photo: ${g.caption}`}>
-              <img src={g.src} alt={g.alt} loading="lazy" className="w-full" />
+              <img src={g.src} alt={g.alt} loading="lazy" className="vintage-photo w-full" />
               <span className="mt-2 block text-center font-display italic text-muted-foreground">{g.caption}</span>
             </button>
           </Reveal>
@@ -206,13 +206,13 @@ export function GallerySection() {
               if (e.key === "ArrowLeft") go(-1);
             }}
           >
-            <img src={galleryData[idx]!.src} alt={galleryData[idx]!.alt} className="max-h-[70vh] w-full object-contain" />
+            <img src={galleryData[idx]!.src} alt={galleryData[idx]!.alt} className="vintage-photo max-h-[70vh] w-full object-contain" />
             <div className="mt-3 flex items-center justify-between">
-              <button onClick={() => go(-1)} className="label-caps px-3 py-2 hover:text-burgundy">← Prev</button>
+              <button onClick={() => go(-1)} className="label-caps px-3 py-2 hover:text-gold">← Prev</button>
               <span className="font-display italic">{galleryData[idx]!.caption}</span>
-              <button onClick={() => go(1)} className="label-caps px-3 py-2 hover:text-burgundy">Next →</button>
+              <button onClick={() => go(1)} className="label-caps px-3 py-2 hover:text-gold">Next →</button>
             </div>
-            <button onClick={close} className="label-caps mx-auto mt-2 block text-muted-foreground hover:text-burgundy">Close</button>
+            <button onClick={close} className="label-caps mx-auto mt-2 block text-muted-foreground hover:text-gold">Close</button>
           </div>
         )}
       </Modal>
@@ -232,13 +232,13 @@ export function VenueSection() {
         <Reveal delay={150} className="md:col-span-2">
           <p className="font-display text-2xl">{venueData.address}</p>
           <p className="label-caps mt-3 text-burgundy">{weddingData.displayDate} · {venueData.time}</p>
-          <a href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noreferrer" className="label-caps mt-6 inline-block border border-espresso px-6 py-3 transition-colors hover:bg-espresso hover:text-ivory">
+          <a href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noreferrer" className="label-caps mt-6 inline-block border border-gold px-6 py-3 text-gold transition-colors hover:bg-gold hover:text-noir">
             Get directions
           </a>
           <dl className="mt-8 space-y-4 border-t border-gold/50 pt-6">
             {venueData.details.map((d) => (
               <div key={d.label}>
-                <dt className="label-caps text-sage">{d.label}</dt>
+                <dt className="label-caps text-gold">{d.label}</dt>
                 <dd className="text-sm leading-relaxed text-muted-foreground">{d.text}</dd>
               </div>
             ))}
@@ -270,7 +270,7 @@ export function RSVPSection({ guest }: { guest: string }) {
     setStatus("done");
   };
 
-  const field = "w-full border-0 border-b border-gold bg-transparent px-1 py-2 font-body focus:border-burgundy focus:outline-none focus:ring-0";
+  const field = "w-full border-0 border-b border-gold bg-transparent px-1 py-2 font-body focus:border-gold focus:outline-none focus:ring-0";
 
   return (
     <Section id="rsvp" className="max-w-2xl">
@@ -286,11 +286,11 @@ export function RSVPSection({ guest }: { guest: string }) {
         ) : (
           <form onSubmit={submit} noValidate className="space-y-7">
             <label className="block">
-              <span className="label-caps text-sage">Your name *</span>
+              <span className="label-caps text-gold">Your name *</span>
               <input name="name" defaultValue={guest === "Guest" ? "" : guest} className={field} autoComplete="name" />
             </label>
             <fieldset>
-              <legend className="label-caps text-sage">Attendance *</legend>
+              <legend className="label-caps text-gold">Attendance *</legend>
               <div className="mt-3 grid grid-cols-2 gap-3">
                 {[["yes", "Joyfully accept"], ["no", "Regretfully decline"]].map(([v, l]) => (
                   <button
@@ -298,7 +298,7 @@ export function RSVPSection({ guest }: { guest: string }) {
                     key={v}
                     aria-pressed={attending === v}
                     onClick={() => setAttending(v as "yes" | "no")}
-                    className={`border px-3 py-3 font-display text-lg italic transition-colors ${attending === v ? "border-burgundy bg-burgundy text-ivory" : "border-gold hover:border-espresso"}`}
+                    className={`border px-3 py-3 font-display text-lg italic transition-colors ${attending === v ? "border-gold bg-gold text-noir" : "border-gold/60 hover:border-gold"}`}
                   >
                     {l}
                   </button>
@@ -308,11 +308,11 @@ export function RSVPSection({ guest }: { guest: string }) {
             {attending === "yes" && (
               <div className="grid gap-7 sm:grid-cols-2">
                 <label className="block">
-                  <span className="label-caps text-sage">Number of guests *</span>
+                  <span className="label-caps text-gold">Number of guests *</span>
                   <input name="count" type="number" min={1} max={10} defaultValue={1} className={field} />
                 </label>
                 <label className="block">
-                  <span className="label-caps text-sage">Meal preference</span>
+                  <span className="label-caps text-gold">Meal preference</span>
                   <select name="meal" className={field}>
                     <option>Vegetarian</option>
                     <option>Jain</option>
@@ -323,11 +323,11 @@ export function RSVPSection({ guest }: { guest: string }) {
               </div>
             )}
             <label className="block">
-              <span className="label-caps text-sage">A note for the couple</span>
+              <span className="label-caps text-gold">A note for the couple</span>
               <textarea name="message" rows={3} className={field} />
             </label>
             {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-            <button disabled={status === "sending"} className="label-caps w-full bg-espresso py-4 text-ivory transition-colors hover:bg-burgundy disabled:opacity-60">
+            <button disabled={status === "sending"} className="label-caps w-full bg-gold py-4 text-noir transition-colors hover:bg-gold-light disabled:opacity-60">
               {status === "sending" ? "Sending…" : "Send RSVP"}
             </button>
             <p className="text-center text-xs italic text-muted-foreground">Preview mode — responses are not saved yet.</p>
@@ -345,7 +345,7 @@ export function ThankYouSection() {
         <Sprig className="mx-auto w-48" />
         <blockquote className="mt-8 font-display text-2xl italic leading-relaxed md:text-3xl">“{weddingData.blessing}”</blockquote>
         <p className="mt-8 leading-relaxed text-muted-foreground">{weddingData.thankYou}</p>
-        <p className="label-caps mt-12 text-sage">With love</p>
+        <p className="label-caps mt-12 text-gold">With love</p>
         <p className="font-script text-6xl">{weddingData.brideName} & {weddingData.groomName}</p>
         <span className="mx-auto mt-8 flex h-14 w-14 items-center justify-center rounded-full bg-burgundy font-display italic text-ivory">{weddingData.monogram}</span>
       </Reveal>
