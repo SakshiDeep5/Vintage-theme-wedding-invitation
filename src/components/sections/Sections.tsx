@@ -206,10 +206,10 @@ export function GallerySection() {
               if (e.key === "ArrowLeft") go(-1);
             }}
           >
-            <img src={galleryData[idx].src} alt={galleryData[idx].alt} className="max-h-[70vh] w-full object-contain" />
+            <img src={galleryData[idx]!.src} alt={galleryData[idx]!.alt} className="max-h-[70vh] w-full object-contain" />
             <div className="mt-3 flex items-center justify-between">
               <button onClick={() => go(-1)} className="label-caps px-3 py-2 hover:text-burgundy">← Prev</button>
-              <span className="font-display italic">{galleryData[idx].caption}</span>
+              <span className="font-display italic">{galleryData[idx]!.caption}</span>
               <button onClick={() => go(1)} className="label-caps px-3 py-2 hover:text-burgundy">Next →</button>
             </div>
             <button onClick={close} className="label-caps mx-auto mt-2 block text-muted-foreground hover:text-burgundy">Close</button>
