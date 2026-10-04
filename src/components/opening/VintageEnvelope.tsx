@@ -17,7 +17,7 @@ export function VintageEnvelope({ onOpened }: { onOpened: () => void }) {
     <div
       className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-background px-6 transition-opacity duration-700 ${stage === "leaving" ? "pointer-events-none opacity-0" : ""}`}
     >
-      <p className="label-caps mb-10 text-sage animate-fade-rise">You are cordially invited</p>
+      <p className="label-caps mb-10 text-gold animate-fade-rise">You are cordially invited</p>
 
       <button
         type="button"

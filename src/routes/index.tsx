@@ -60,7 +60,7 @@ function Index() {
         <>
           <nav className="sticky top-0 z-40 hidden justify-center gap-8 border-b border-gold/40 bg-background/90 py-4 md:flex">
             {NAV.map(([id, l]) => (
-              <a key={id} href={`#${id}`} className="label-caps transition-colors hover:text-burgundy">{l}</a>
+              <a key={id} href={`#${id}`} className="label-caps transition-colors hover:text-gold">{l}</a>
             ))}
           </nav>
           <main>

@@ -40,7 +40,7 @@ export function StorySection() {
         {storyData.map((m, i) => (
           <Reveal key={m.title} className={`grid items-center gap-8 md:grid-cols-2 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
             <div className="paper p-3">
-              <img src={m.photo} alt={m.title} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <img src={m.photo} alt={m.title} loading="lazy" className="vintage-photo aspect-[4/3] w-full object-cover" />
             </div>
             <div className={i % 2 ? "md:text-right" : ""}>
               <p className="label-caps text-burgundy">{m.date}</p>
@@ -66,7 +66,7 @@ export function CoupleSection() {
         {people.map((p, i) => (
           <Reveal key={p.name} delay={i * 150} className={`text-center ${i === 1 ? "md:mt-24" : ""}`}>
             <div className="paper relative mx-auto max-w-xs rounded-t-full p-3">
-              <img src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" width={768} height={1024} className="aspect-[3/4] w-full rounded-t-full object-cover object-top" />
+              <img src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" width={768} height={1024} className="vintage-photo aspect-[3/4] w-full rounded-t-full object-cover object-top" />
             </div>
             <p className="label-caps mt-6 text-gold">{p.role}</p>
             <h3 className="mt-2 font-script text-5xl">{p.name}</h3>
@@ -156,7 +156,7 @@ function calendarUrl() {
 export function CountdownSection() {
   const t = useCountdown(weddingData.weddingDate);
   return (
-    <section id="date" className="bg-parchment/70 px-5 py-20 md:py-28">
+    <section id="date" className="bg-noir-soft/60 border-y border-gold/25 px-5 py-20 md:py-28">
       <SectionHeading eyebrow="Save the Date" title={weddingData.displayDate} />
       <Reveal className="mx-auto max-w-2xl text-center">
         {t?.done ? (
@@ -171,7 +171,7 @@ export function CountdownSection() {
             ))}
           </div>
         )}
-        <a href={calendarUrl()} target="_blank" rel="noreferrer" className="label-caps mt-10 inline-block bg-espresso px-8 py-4 text-ivory transition-colors hover:bg-burgundy">
+        <a href={calendarUrl()} target="_blank" rel="noreferrer" className="label-caps mt-10 inline-block bg-gold px-8 py-4 text-noir transition-colors hover:bg-gold-light">
           Add to calendar
         </a>
       </Reveal>
@@ -191,7 +191,7 @@ export function GallerySection() {
         {galleryData.map((g, i) => (
           <Reveal key={i} delay={(i % 3) * 120} className={`mb-4 break-inside-avoid md:mb-6 ${i % 3 === 1 ? "md:mt-10" : ""}`}>
             <button onClick={() => setIdx(i)} className="paper block w-full p-2 pb-8 text-left transition-transform hover:-rotate-1" aria-label={`Open photo: ${g.caption}`}>
-              <img src={g.src} alt={g.alt} loading="lazy" className="w-full" />
+              <img src={g.src} alt={g.alt} loading="lazy" className="vintage-photo w-full" />
               <span className="mt-2 block text-center font-display italic text-muted-foreground">{g.caption}</span>
             </button>
           </Reveal>
@@ -206,7 +206,7 @@ export function GallerySection() {
               if (e.key === "ArrowLeft") go(-1);
             }}
           >
-            <img src={galleryData[idx]!.src} alt={galleryData[idx]!.alt} className="max-h-[70vh] w-full object-contain" />
+            <img src={galleryData[idx]!.src} alt={galleryData[idx]!.alt} className="vintage-photo max-h-[70vh] w-full object-contain" />
             <div className="mt-3 flex items-center justify-between">
               <button onClick={() => go(-1)} className="label-caps px-3 py-2 hover:text-gold">← Prev</button>
               <span className="font-display italic">{galleryData[idx]!.caption}</span>
@@ -232,7 +232,7 @@ export function VenueSection() {
         <Reveal delay={150} className="md:col-span-2">
           <p className="font-display text-2xl">{venueData.address}</p>
           <p className="label-caps mt-3 text-burgundy">{weddingData.displayDate} · {venueData.time}</p>
-          <a href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noreferrer" className="label-caps mt-6 inline-block border border-espresso px-6 py-3 transition-colors hover:bg-espresso hover:text-ivory">
+          <a href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noreferrer" className="label-caps mt-6 inline-block border border-gold px-6 py-3 text-gold transition-colors hover:bg-gold hover:text-noir">
             Get directions
           </a>
           <dl className="mt-8 space-y-4 border-t border-gold/50 pt-6">
@@ -298,7 +298,7 @@ export function RSVPSection({ guest }: { guest: string }) {
                     key={v}
                     aria-pressed={attending === v}
                     onClick={() => setAttending(v as "yes" | "no")}
-                    className={`border px-3 py-3 font-display text-lg italic transition-colors ${attending === v ? "border-burgundy bg-burgundy text-ivory" : "border-gold hover:border-espresso"}`}
+                    className={`border px-3 py-3 font-display text-lg italic transition-colors ${attending === v ? "border-gold bg-gold text-noir" : "border-gold/60 hover:border-gold"}`}
                   >
                     {l}
                   </button>
@@ -327,7 +327,7 @@ export function RSVPSection({ guest }: { guest: string }) {
               <textarea name="message" rows={3} className={field} />
             </label>
             {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-            <button disabled={status === "sending"} className="label-caps w-full bg-espresso py-4 text-ivory transition-colors hover:bg-burgundy disabled:opacity-60">
+            <button disabled={status === "sending"} className="label-caps w-full bg-gold py-4 text-noir transition-colors hover:bg-gold-light disabled:opacity-60">
               {status === "sending" ? "Sending…" : "Send RSVP"}
             </button>
             <p className="text-center text-xs italic text-muted-foreground">Preview mode — responses are not saved yet.</p>
