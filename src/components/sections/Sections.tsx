@@ -69,7 +69,7 @@ export function CoupleSection() {
               <img src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" width={768} height={1024} className="aspect-[3/4] w-full rounded-t-full object-cover object-top" />
             </div>
             <p className="label-caps mt-6 text-sage">{p.role}</p>
-            <h3 className="font-script text-5xl">{p.name}</h3>
+            <h3 className="mt-2 font-script text-5xl">{p.name}</h3>
             <p className="mx-auto mt-3 max-w-sm leading-relaxed text-muted-foreground">{p.bio}</p>
             <p className="mt-3 font-display italic">{p.family}</p>
           </Reveal>
