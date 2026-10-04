@@ -1,0 +1,354 @@
+import { useCallback, useState } from "react";
+import { eventsData, galleryData, storyData, venueData, weddingData, type WeddingEvent } from "@/data/wedding";
+import { useCountdown } from "@/hooks/useCountdown";
+import { Corner, Modal, Reveal, Section, SectionHeading, Sprig } from "@/components/ui/vintage";
+
+export function WelcomeSection({ guest }: { guest: string }) {
+  return (
+    <section id="welcome" className="relative flex min-h-[100svh] items-center justify-center px-5 py-16">
+      <div className="paper frame-fine relative w-full max-w-xl px-8 py-16 text-center md:px-14">
+        <Corner className="left-3 top-3" />
+        <Corner className="right-3 top-3 -scale-x-100" />
+        <Corner className="bottom-3 left-3 -scale-y-100" />
+        <Corner className="bottom-3 right-3 -scale-100" />
+        <p className="animate-fade-rise font-display text-2xl italic" style={{ animationDelay: "0.1s" }}>Dear {guest},</p>
+        <p className="label-caps mt-6 animate-fade-rise text-sage" style={{ animationDelay: "0.4s" }}>Together with their families</p>
+        <h1 className="mt-6 animate-fade-rise font-script text-6xl leading-tight md:text-7xl" style={{ animationDelay: "0.7s" }}>
+          {weddingData.brideName}
+          <span className="block font-display text-3xl italic text-gold">&</span>
+          {weddingData.groomName}
+        </h1>
+        <p className="mt-6 animate-fade-rise font-body text-muted-foreground" style={{ animationDelay: "1s" }}>
+          request the honour of your presence at their wedding
+        </p>
+        <Sprig className="mx-auto mt-6 w-40 animate-fade-rise" />
+        <p className="mt-6 animate-fade-rise font-display text-2xl" style={{ animationDelay: "1.3s" }}>{weddingData.displayDate}</p>
+        <p className="label-caps mt-2 animate-fade-rise text-muted-foreground" style={{ animationDelay: "1.5s" }}>{weddingData.city}</p>
+      </div>
+      <a href="#story" className="label-caps absolute bottom-6 left-1/2 -translate-x-1/2 animate-fade-rise text-muted-foreground" style={{ animationDelay: "2s" }}>
+        Scroll to discover ↓
+      </a>
+    </section>
+  );
+}
+
+export function StorySection() {
+  return (
+    <Section id="story">
+      <SectionHeading eyebrow="Our Story" title="A Story Written in the Stars" />
+      <div className="relative space-y-16 md:before:absolute md:before:inset-y-0 md:before:left-1/2 md:before:w-px md:before:bg-gold/50">
+        {storyData.map((m, i) => (
+          <Reveal key={m.title} className={`grid items-center gap-8 md:grid-cols-2 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
+            <div className="paper p-3">
+              <img src={m.photo} alt={m.title} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            </div>
+            <div className={i % 2 ? "md:text-right" : ""}>
+              <p className="label-caps text-burgundy">{m.date}</p>
+              <h3 className="mt-2 text-3xl italic">{m.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{m.text}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export function CoupleSection() {
+  const people = [
+    { name: weddingData.brideName, role: "The Bride", ...weddingData.bride },
+    { name: weddingData.groomName, role: "The Groom", ...weddingData.groom },
+  ];
+  return (
+    <Section id="couple">
+      <SectionHeading eyebrow="The Couple" title="Two Hearts, One Promise" />
+      <div className="grid gap-14 md:grid-cols-2 md:gap-10">
+        {people.map((p, i) => (
+          <Reveal key={p.name} delay={i * 150} className={`text-center ${i === 1 ? "md:mt-24" : ""}`}>
+            <div className="paper relative mx-auto max-w-xs rounded-t-full p-3">
+              <img src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" width={768} height={1024} className="aspect-[3/4] w-full rounded-t-full object-cover object-top" />
+            </div>
+            <p className="label-caps mt-6 text-sage">{p.role}</p>
+            <h3 className="font-script text-5xl">{p.name}</h3>
+            <p className="mx-auto mt-3 max-w-sm leading-relaxed text-muted-foreground">{p.bio}</p>
+            <p className="mt-3 font-display italic">{p.family}</p>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function EventIcon({ icon }: { icon: WeddingEvent["icon"] }) {
+  const paths: Record<WeddingEvent["icon"], string> = {
+    leaf: "M12 22 C4 16 4 6 12 2 C20 6 20 16 12 22 Z M12 22 V6",
+    hand: "M8 21 V11 M8 11 V5 a1.5 1.5 0 0 1 3 0 V11 M11 10 V4 a1.5 1.5 0 0 1 3 0 V11 M14 10 V6 a1.5 1.5 0 0 1 3 0 V15 a6 6 0 0 1 -6 6 H8 M8 13 L5 10 a1.5 1.5 0 0 0 -2 2 L8 19",
+    music: "M9 18 V5 L20 3 V16 M9 18 a3 3 0 1 1 -3 -3 a3 3 0 0 1 3 3 Z M20 16 a3 3 0 1 1 -3 -3 a3 3 0 0 1 3 3 Z",
+    rings: "M9 14 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M15 14 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M12 2 l2 3 h-4 z",
+    glass: "M7 3 H17 L15 12 a3 3 0 0 1 -6 0 Z M12 15 V21 M8 21 H16",
+  };
+  return (
+    <svg viewBox="0 0 24 24" className="mx-auto h-9 w-9 text-sage" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={paths[icon]} />
+    </svg>
+  );
+}
+
+export function EventsSection() {
+  const [active, setActive] = useState<WeddingEvent | null>(null);
+  const close = useCallback(() => setActive(null), []);
+  return (
+    <Section id="events" className="max-w-6xl">
+      <SectionHeading eyebrow="Wedding Events" title="The Celebrations" />
+      <div className="flex flex-wrap justify-center gap-6">
+        {eventsData.map((e, i) => (
+          <Reveal key={e.name} delay={i * 100} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+            <article className="paper frame-fine group relative h-full px-8 py-10 text-center transition-transform duration-500 hover:-translate-y-1">
+              <EventIcon icon={e.icon} />
+              <h3 className="mt-4 text-3xl italic">{e.name}</h3>
+              <p className="label-caps mt-3 text-burgundy">{e.date} · {e.time}</p>
+              <p className="mt-2 text-muted-foreground">{e.venue}</p>
+              <button onClick={() => setActive(e)} className="label-caps mt-6 border-b border-gold pb-1 transition-colors hover:text-burgundy">
+                View details
+              </button>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+      <Modal open={!!active} onClose={close} label={active?.name ?? "Event details"}>
+        {active && (
+          <div className="paper frame-fine relative mx-auto max-w-md px-10 py-12 text-center">
+            <button onClick={close} aria-label="Close" className="absolute right-5 top-4 text-2xl text-muted-foreground hover:text-burgundy">×</button>
+            <EventIcon icon={active.icon} />
+            <h3 className="mt-3 text-4xl italic">{active.name}</h3>
+            <Sprig className="mx-auto my-4 w-28" />
+            <dl className="space-y-3">
+              {[["When", `${active.date}, ${active.time}`], ["Where", active.venue], ["Dress code", active.dressCode]].map(([k, v]) =>
+                v ? (
+                  <div key={k}>
+                    <dt className="label-caps text-sage">{k}</dt>
+                    <dd className="font-display text-xl">{v}</dd>
+                  </div>
+                ) : null,
+              )}
+            </dl>
+            {active.notes && <p className="mt-5 italic leading-relaxed text-muted-foreground">{active.notes}</p>}
+          </div>
+        )}
+      </Modal>
+    </Section>
+  );
+}
+
+function calendarUrl() {
+  const start = new Date(weddingData.weddingDate);
+  const end = new Date(start.getTime() + 5 * 3600000);
+  const f = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const p = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `Wedding of ${weddingData.brideName} & ${weddingData.groomName}`,
+    dates: `${f(start)}/${f(end)}`,
+    location: `${venueData.name}, ${venueData.address}`,
+  });
+  return `https://calendar.google.com/calendar/render?${p}`;
+}
+
+export function CountdownSection() {
+  const t = useCountdown(weddingData.weddingDate);
+  return (
+    <section id="date" className="bg-parchment/70 px-5 py-20 md:py-28">
+      <SectionHeading eyebrow="Save the Date" title={weddingData.displayDate} />
+      <Reveal className="mx-auto max-w-2xl text-center">
+        {t?.done ? (
+          <p className="font-script text-5xl">Today, we celebrate!</p>
+        ) : (
+          <div className="grid grid-cols-4 gap-3 md:gap-6" aria-live="polite">
+            {(["days", "hours", "minutes", "seconds"] as const).map((k) => (
+              <div key={k} className="paper frame-fine py-6">
+                <div className="font-display text-4xl tabular-nums md:text-6xl">{t ? String(t[k]).padStart(2, "0") : "--"}</div>
+                <div className="label-caps mt-1 text-[0.55rem] text-muted-foreground md:text-xs">{k}</div>
+              </div>
+            ))}
+          </div>
+        )}
+        <a href={calendarUrl()} target="_blank" rel="noreferrer" className="label-caps mt-10 inline-block bg-espresso px-8 py-4 text-ivory transition-colors hover:bg-burgundy">
+          Add to calendar
+        </a>
+      </Reveal>
+    </section>
+  );
+}
+
+export function GallerySection() {
+  const [idx, setIdx] = useState<number | null>(null);
+  const close = useCallback(() => setIdx(null), []);
+  const n = galleryData.length;
+  const go = (d: number) => setIdx((i) => (i === null ? i : (i + d + n) % n));
+  return (
+    <Section id="gallery" className="max-w-6xl">
+      <SectionHeading eyebrow="Our Album" title="Moments We Keep" />
+      <div className="columns-2 gap-4 md:columns-3 md:gap-6">
+        {galleryData.map((g, i) => (
+          <Reveal key={i} delay={(i % 3) * 120} className={`mb-4 break-inside-avoid md:mb-6 ${i % 3 === 1 ? "md:mt-10" : ""}`}>
+            <button onClick={() => setIdx(i)} className="paper block w-full p-2 pb-8 text-left transition-transform hover:-rotate-1" aria-label={`Open photo: ${g.caption}`}>
+              <img src={g.src} alt={g.alt} loading="lazy" className="w-full" />
+              <span className="mt-2 block text-center font-display italic text-muted-foreground">{g.caption}</span>
+            </button>
+          </Reveal>
+        ))}
+      </div>
+      <Modal open={idx !== null} onClose={close} label="Photo viewer">
+        {idx !== null && (
+          <div
+            className="paper p-3 pb-4"
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight") go(1);
+              if (e.key === "ArrowLeft") go(-1);
+            }}
+          >
+            <img src={galleryData[idx].src} alt={galleryData[idx].alt} className="max-h-[70vh] w-full object-contain" />
+            <div className="mt-3 flex items-center justify-between">
+              <button onClick={() => go(-1)} className="label-caps px-3 py-2 hover:text-burgundy">← Prev</button>
+              <span className="font-display italic">{galleryData[idx].caption}</span>
+              <button onClick={() => go(1)} className="label-caps px-3 py-2 hover:text-burgundy">Next →</button>
+            </div>
+            <button onClick={close} className="label-caps mx-auto mt-2 block text-muted-foreground hover:text-burgundy">Close</button>
+          </div>
+        )}
+      </Modal>
+    </Section>
+  );
+}
+
+export function VenueSection() {
+  const q = encodeURIComponent(venueData.mapQuery);
+  return (
+    <Section id="venue">
+      <SectionHeading eyebrow="Venue & Travel" title={venueData.name} />
+      <div className="grid gap-8 md:grid-cols-5">
+        <Reveal className="paper p-3 md:col-span-3">
+          <iframe title="Venue map" src={`https://maps.google.com/maps?q=${q}&z=14&output=embed`} loading="lazy" className="aspect-[4/3] h-full w-full border-0 grayscale-[40%] sepia-[20%]" />
+        </Reveal>
+        <Reveal delay={150} className="md:col-span-2">
+          <p className="font-display text-2xl">{venueData.address}</p>
+          <p className="label-caps mt-3 text-burgundy">{weddingData.displayDate} · {venueData.time}</p>
+          <a href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noreferrer" className="label-caps mt-6 inline-block border border-espresso px-6 py-3 transition-colors hover:bg-espresso hover:text-ivory">
+            Get directions
+          </a>
+          <dl className="mt-8 space-y-4 border-t border-gold/50 pt-6">
+            {venueData.details.map((d) => (
+              <div key={d.label}>
+                <dt className="label-caps text-sage">{d.label}</dt>
+                <dd className="text-sm leading-relaxed text-muted-foreground">{d.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+export function RSVPSection({ guest }: { guest: string }) {
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [error, setError] = useState("");
+  const [attending, setAttending] = useState<"yes" | "no" | "">("");
+
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "sending" || status === "done") return;
+    const fd = new FormData(e.currentTarget);
+    const name = String(fd.get("name") || "").trim();
+    if (!name) return setError("Please share your name.");
+    if (!attending) return setError("Please let us know if you can attend.");
+    const count = Number(fd.get("count"));
+    if (attending === "yes" && (!count || count < 1 || count > 10)) return setError("Please enter between 1 and 10 guests.");
+    setError("");
+    setStatus("sending");
+    // Demo only: responses are not saved anywhere yet.
+    await new Promise((r) => setTimeout(r, 1200));
+    setStatus("done");
+  };
+
+  const field = "w-full border-0 border-b border-gold bg-transparent px-1 py-2 font-body focus:border-burgundy focus:outline-none focus:ring-0";
+
+  return (
+    <Section id="rsvp" className="max-w-2xl">
+      <SectionHeading eyebrow="Kindly Reply" title="Will You Join Us?" />
+      <Reveal className="paper frame-fine relative px-8 py-12 md:px-14">
+        {status === "done" ? (
+          <div className="py-10 text-center">
+            <p className="font-script text-5xl">Thank you</p>
+            <p className="mt-4 text-muted-foreground">
+              {attending === "yes" ? "We can't wait to celebrate with you." : "You'll be missed — thank you for letting us know."}
+            </p>
+          </div>
+        ) : (
+          <form onSubmit={submit} noValidate className="space-y-7">
+            <label className="block">
+              <span className="label-caps text-sage">Your name *</span>
+              <input name="name" defaultValue={guest === "Guest" ? "" : guest} className={field} autoComplete="name" />
+            </label>
+            <fieldset>
+              <legend className="label-caps text-sage">Attendance *</legend>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                {[["yes", "Joyfully accept"], ["no", "Regretfully decline"]].map(([v, l]) => (
+                  <button
+                    type="button"
+                    key={v}
+                    aria-pressed={attending === v}
+                    onClick={() => setAttending(v as "yes" | "no")}
+                    className={`border px-3 py-3 font-display text-lg italic transition-colors ${attending === v ? "border-burgundy bg-burgundy text-ivory" : "border-gold hover:border-espresso"}`}
+                  >
+                    {l}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+            {attending === "yes" && (
+              <div className="grid gap-7 sm:grid-cols-2">
+                <label className="block">
+                  <span className="label-caps text-sage">Number of guests *</span>
+                  <input name="count" type="number" min={1} max={10} defaultValue={1} className={field} />
+                </label>
+                <label className="block">
+                  <span className="label-caps text-sage">Meal preference</span>
+                  <select name="meal" className={field}>
+                    <option>Vegetarian</option>
+                    <option>Jain</option>
+                    <option>Vegan</option>
+                    <option>Non-vegetarian</option>
+                  </select>
+                </label>
+              </div>
+            )}
+            <label className="block">
+              <span className="label-caps text-sage">A note for the couple</span>
+              <textarea name="message" rows={3} className={field} />
+            </label>
+            {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+            <button disabled={status === "sending"} className="label-caps w-full bg-espresso py-4 text-ivory transition-colors hover:bg-burgundy disabled:opacity-60">
+              {status === "sending" ? "Sending…" : "Send RSVP"}
+            </button>
+            <p className="text-center text-xs italic text-muted-foreground">Preview mode — responses are not saved yet.</p>
+          </form>
+        )}
+      </Reveal>
+    </Section>
+  );
+}
+
+export function ThankYouSection() {
+  return (
+    <section id="thanks" className="px-5 pb-24 pt-10 text-center">
+      <Reveal className="mx-auto max-w-xl">
+        <Sprig className="mx-auto w-48" />
+        <blockquote className="mt-8 font-display text-2xl italic leading-relaxed md:text-3xl">“{weddingData.blessing}”</blockquote>
+        <p className="mt-8 leading-relaxed text-muted-foreground">{weddingData.thankYou}</p>
+        <p className="label-caps mt-12 text-sage">With love</p>
+        <p className="font-script text-6xl">{weddingData.brideName} & {weddingData.groomName}</p>
+        <span className="mx-auto mt-8 flex h-14 w-14 items-center justify-center rounded-full bg-burgundy font-display italic text-ivory">{weddingData.monogram}</span>
+      </Reveal>
+    </section>
+  );
+}

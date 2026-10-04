@@ -1,24 +1,81 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { z } from "zod";
+import { VintageEnvelope } from "@/components/opening/VintageEnvelope";
+import {
+  CountdownSection,
+  CoupleSection,
+  EventsSection,
+  GallerySection,
+  RSVPSection,
+  StorySection,
+  ThankYouSection,
+  VenueSection,
+  WelcomeSection,
+} from "@/components/sections/Sections";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  validateSearch: z.object({ guest: z.string().optional() }),
+  head: () => ({
+    meta: [
+      { title: "Aarohi & Vihaan — Wedding Invitation · 14 Feb 2027" },
+      { name: "description", content: "You are invited to celebrate the wedding of Aarohi & Vihaan at The Heritage Palace, Jaipur, on 14 February 2027." },
+      { property: "og:title", content: "Aarohi & Vihaan — You're Invited" },
+      { property: "og:description", content: "Join us in Jaipur on 14 February 2027 to celebrate our wedding." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const NAV = [
+  ["story", "Story"],
+  ["couple", "Couple"],
+  ["events", "Events"],
+  ["date", "Date"],
+  ["gallery", "Gallery"],
+  ["venue", "Venue"],
+  ["rsvp", "RSVP"],
+];
+
 function Index() {
+  const { guest } = Route.useSearch();
+  const guestName = guest?.trim() || "Guest";
+  const [opened, setOpened] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    setOpened(sessionStorage.getItem("invite-opened") === "1");
+  }, []);
+
+  const handleOpened = () => {
+    sessionStorage.setItem("invite-opened", "1");
+    setOpened(true);
+  };
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="overflow-x-hidden">
+      {opened === false && <VintageEnvelope onOpened={handleOpened} />}
+      {opened && (
+        <>
+          <nav className="sticky top-0 z-40 hidden justify-center gap-8 border-b border-gold/40 bg-background/90 py-4 md:flex">
+            {NAV.map(([id, l]) => (
+              <a key={id} href={`#${id}`} className="label-caps transition-colors hover:text-burgundy">{l}</a>
+            ))}
+          </nav>
+          <main>
+            <WelcomeSection guest={guestName} />
+            <StorySection />
+            <CoupleSection />
+            <EventsSection />
+            <CountdownSection />
+            <GallerySection />
+            <VenueSection />
+            <RSVPSection guest={guestName} />
+            <ThankYouSection />
+          </main>
+        </>
+      )}
     </div>
   );
 }
