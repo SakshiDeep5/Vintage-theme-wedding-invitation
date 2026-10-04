@@ -26,7 +26,7 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
 
 export function Sprig({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 120 40" className={`text-sage ${className}`} fill="none" stroke="currentColor" strokeWidth="0.9" aria-hidden>
+    <svg viewBox="0 0 120 40" className={`text-gold ${className}`} fill="none" stroke="currentColor" strokeWidth="0.9" aria-hidden>
       <path d="M4 20 H116" className="text-gold" stroke="currentColor" strokeWidth="0.6" />
       {[18, 32, 46].map((x) => (
         <g key={x}>
@@ -47,7 +47,7 @@ export function Sprig({ className = "" }: { className?: string }) {
 
 export function Corner({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 60 60" className={`pointer-events-none absolute h-12 w-12 text-sage ${className}`} fill="none" stroke="currentColor" strokeWidth="0.8" aria-hidden>
+    <svg viewBox="0 0 60 60" className={`pointer-events-none absolute h-12 w-12 text-gold ${className}`} fill="none" stroke="currentColor" strokeWidth="0.8" aria-hidden>
       <path d="M4 56 V4 H56" className="text-gold" stroke="currentColor" />
       <path d="M4 30 q14 -4 18 -18 q-14 4 -18 18z" />
       <path d="M30 4 q-4 14 -18 18" />
@@ -59,7 +59,7 @@ export function Corner({ className = "" }: { className?: string }) {
 export function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
     <Reveal className="mb-12 text-center">
-      <p className="label-caps text-sage">{eyebrow}</p>
+      <p className="label-caps text-gold">{eyebrow}</p>
       <h2 className="mt-3 text-4xl font-light italic md:text-5xl">{title}</h2>
       <Sprig className="mx-auto mt-5 w-36" />
     </Reveal>
@@ -91,7 +91,7 @@ export function Modal({ open, onClose, label, children }: { open: boolean; onClo
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-espresso/70 p-4 animate-in fade-in" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-noir/80 p-4 animate-in fade-in" onClick={onClose}>
       <div
         ref={ref}
         role="dialog"
