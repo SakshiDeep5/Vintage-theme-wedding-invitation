@@ -1,16 +1,4 @@
-# Build It Right
-
-build it
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/27fa1ca1-7fe0-46c3-9f61-25f20a0fa9bd).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+# Vintage Theme Based Wedding Invitation
 
 ## Development
 
