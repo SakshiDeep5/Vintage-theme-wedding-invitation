@@ -5,15 +5,15 @@ import { Corner, Modal, Reveal, Section, SectionHeading, Sprig } from "@/compone
 
 export function WelcomeSection({ guest }: { guest: string }) {
   return (
-    <section id="welcome" className="relative flex min-h-[100svh] items-center justify-center px-5 py-16">
-      <div className="paper frame-fine relative w-full max-w-xl px-8 py-16 text-center md:px-14">
+    <section id="welcome" className="relative flex min-h-[var(--shell-h)] items-center justify-center px-5 py-16">
+      <div className="paper frame-fine relative w-full max-w-xl px-8 py-16 text-center @md:px-14">
         <Corner className="left-3 top-3" />
         <Corner className="right-3 top-3 -scale-x-100" />
         <Corner className="bottom-3 left-3 -scale-y-100" />
         <Corner className="bottom-3 right-3 -scale-100" />
         <p className="animate-fade-rise font-display text-2xl italic" style={{ animationDelay: "0.1s" }}>Dear {guest},</p>
         <p className="label-caps mt-6 animate-fade-rise text-gold" style={{ animationDelay: "0.4s" }}>Together with their families</p>
-        <h1 className="mt-6 animate-fade-rise font-script text-6xl leading-tight md:text-7xl" style={{ animationDelay: "0.7s" }}>
+        <h1 className="mt-6 animate-fade-rise font-script text-6xl leading-tight @md:text-7xl" style={{ animationDelay: "0.7s" }}>
           {weddingData.brideName}
           <span className="block font-display text-3xl italic text-gold">&</span>
           {weddingData.groomName}
@@ -36,13 +36,13 @@ export function StorySection() {
   return (
     <Section id="story">
       <SectionHeading eyebrow="Our Story" title="A Story Written in the Stars" />
-      <div className="relative space-y-16 md:before:absolute md:before:inset-y-0 md:before:left-1/2 md:before:w-px md:before:bg-gold/50">
+      <div className="relative space-y-16 @md:before:absolute @md:before:inset-y-0 @md:before:left-1/2 @md:before:w-px @md:before:bg-gold/50">
         {storyData.map((m, i) => (
-          <Reveal key={m.title} className={`grid items-center gap-8 md:grid-cols-2 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
+          <Reveal key={m.title} className={`grid items-center gap-8 @md:grid-cols-2 ${i % 2 ? "@md:[&>*:first-child]:order-2" : ""}`}>
             <div className="paper p-3">
               <img src={m.photo} alt={m.title} loading="lazy" className="vintage-photo aspect-[4/3] w-full object-cover" />
             </div>
-            <div className={i % 2 ? "md:text-right" : ""}>
+            <div className={i % 2 ? "@md:text-right" : ""}>
               <p className="label-caps text-burgundy">{m.date}</p>
               <h3 className="mt-2 text-3xl italic">{m.title}</h3>
               <p className="mt-3 leading-relaxed text-muted-foreground">{m.text}</p>
@@ -62,9 +62,9 @@ export function CoupleSection() {
   return (
     <Section id="couple">
       <SectionHeading eyebrow="The Couple" title="Two Hearts, One Promise" />
-      <div className="grid gap-14 md:grid-cols-2 md:gap-10">
+      <div className="grid gap-14 @md:grid-cols-2 @md:gap-10">
         {people.map((p, i) => (
-          <Reveal key={p.name} delay={i * 150} className={`text-center ${i === 1 ? "md:mt-24" : ""}`}>
+          <Reveal key={p.name} delay={i * 150} className={`text-center ${i === 1 ? "@md:mt-24" : ""}`}>
             <div className="paper relative mx-auto max-w-xs rounded-t-full p-3">
               <img src={p.photo} alt={`Portrait of ${p.name}`} loading="lazy" width={768} height={1024} className="vintage-photo aspect-[3/4] w-full rounded-t-full object-cover object-top" />
             </div>
@@ -102,7 +102,7 @@ export function EventsSection() {
       <SectionHeading eyebrow="Wedding Events" title="The Celebrations" />
       <div className="flex flex-wrap justify-center gap-6">
         {eventsData.map((e, i) => (
-          <Reveal key={e.name} delay={i * 100} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+          <Reveal key={e.name} delay={i * 100} className="w-full @sm:w-[calc(50%-12px)] @lg:w-[calc(33.333%-16px)]">
             <article className="paper frame-fine group relative h-full px-8 py-10 text-center transition-transform duration-500 hover:-translate-y-1">
               <EventIcon icon={e.icon} />
               <h3 className="mt-4 text-3xl italic">{e.name}</h3>
@@ -156,17 +156,17 @@ function calendarUrl() {
 export function CountdownSection() {
   const t = useCountdown(weddingData.weddingDate);
   return (
-    <section id="date" className="bg-noir-soft/60 border-y border-gold/25 px-5 py-20 md:py-28">
+    <section id="date" className="bg-noir-soft/60 border-y border-gold/25 px-5 py-20 @md:py-28">
       <SectionHeading eyebrow="Save the Date" title={weddingData.displayDate} />
       <Reveal className="mx-auto max-w-2xl text-center">
         {t?.done ? (
           <p className="font-script text-5xl">Today, we celebrate!</p>
         ) : (
-          <div className="grid grid-cols-4 gap-3 md:gap-6" aria-live="polite">
+          <div className="grid grid-cols-4 gap-3 @md:gap-6" aria-live="polite">
             {(["days", "hours", "minutes", "seconds"] as const).map((k) => (
               <div key={k} className="paper frame-fine py-6">
-                <div className="font-display text-4xl tabular-nums md:text-6xl">{t ? String(t[k]).padStart(2, "0") : "--"}</div>
-                <div className="label-caps mt-1 text-[0.55rem] text-muted-foreground md:text-xs">{k}</div>
+                <div className="font-display text-4xl tabular-nums @md:text-6xl">{t ? String(t[k]).padStart(2, "0") : "--"}</div>
+                <div className="label-caps mt-1 text-[0.55rem] text-muted-foreground @md:text-xs">{k}</div>
               </div>
             ))}
           </div>
@@ -187,9 +187,9 @@ export function GallerySection() {
   return (
     <Section id="gallery" className="max-w-6xl">
       <SectionHeading eyebrow="Our Album" title="Moments We Keep" />
-      <div className="columns-2 gap-4 md:columns-3 md:gap-6">
+      <div className="columns-2 gap-4 @md:columns-3 @md:gap-6">
         {galleryData.map((g, i) => (
-          <Reveal key={i} delay={(i % 3) * 120} className={`mb-4 break-inside-avoid md:mb-6 ${i % 3 === 1 ? "md:mt-10" : ""}`}>
+          <Reveal key={i} delay={(i % 3) * 120} className={`mb-4 break-inside-avoid @md:mb-6 ${i % 3 === 1 ? "@md:mt-10" : ""}`}>
             <button onClick={() => setIdx(i)} className="paper block w-full p-2 pb-8 text-left transition-transform hover:-rotate-1" aria-label={`Open photo: ${g.caption}`}>
               <img src={g.src} alt={g.alt} loading="lazy" className="vintage-photo w-full" />
               <span className="mt-2 block text-center font-display italic text-muted-foreground">{g.caption}</span>
@@ -225,11 +225,11 @@ export function VenueSection() {
   return (
     <Section id="venue">
       <SectionHeading eyebrow="Venue & Travel" title={venueData.name} />
-      <div className="grid gap-8 md:grid-cols-5">
-        <Reveal className="paper p-3 md:col-span-3">
+      <div className="grid gap-8 @md:grid-cols-5">
+        <Reveal className="paper p-3 @md:col-span-3">
           <iframe title="Venue map" src={`https://maps.google.com/maps?q=${q}&z=14&output=embed`} loading="lazy" className="aspect-[4/3] h-full w-full border-0 grayscale-[40%] sepia-[20%]" />
         </Reveal>
-        <Reveal delay={150} className="md:col-span-2">
+        <Reveal delay={150} className="@md:col-span-2">
           <p className="font-display text-2xl">{venueData.address}</p>
           <p className="label-caps mt-3 text-burgundy">{weddingData.displayDate} · {venueData.time}</p>
           <a href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noreferrer" className="label-caps mt-6 inline-block border border-gold px-6 py-3 text-gold transition-colors hover:bg-gold hover:text-noir">
@@ -275,7 +275,7 @@ export function RSVPSection({ guest }: { guest: string }) {
   return (
     <Section id="rsvp" className="max-w-2xl">
       <SectionHeading eyebrow="Kindly Reply" title="Will You Join Us?" />
-      <Reveal className="paper frame-fine relative px-8 py-12 md:px-14">
+      <Reveal className="paper frame-fine relative px-8 py-12 @md:px-14">
         {status === "done" ? (
           <div className="py-10 text-center">
             <p className="font-script text-5xl">Thank you</p>
@@ -306,7 +306,7 @@ export function RSVPSection({ guest }: { guest: string }) {
               </div>
             </fieldset>
             {attending === "yes" && (
-              <div className="grid gap-7 sm:grid-cols-2">
+              <div className="grid gap-7 @sm:grid-cols-2">
                 <label className="block">
                   <span className="label-caps text-gold">Number of guests *</span>
                   <input name="count" type="number" min={1} max={10} defaultValue={1} className={field} />
@@ -343,7 +343,7 @@ export function ThankYouSection() {
     <section id="thanks" className="px-5 pb-24 pt-10 text-center">
       <Reveal className="mx-auto max-w-xl">
         <Sprig className="mx-auto w-48" />
-        <blockquote className="mt-8 font-display text-2xl italic leading-relaxed md:text-3xl">“{weddingData.blessing}”</blockquote>
+        <blockquote className="mt-8 font-display text-2xl italic leading-relaxed @md:text-3xl">“{weddingData.blessing}”</blockquote>
         <p className="mt-8 leading-relaxed text-muted-foreground">{weddingData.thankYou}</p>
         <p className="label-caps mt-12 text-gold">With love</p>
         <p className="font-script text-6xl">{weddingData.brideName} & {weddingData.groomName}</p>

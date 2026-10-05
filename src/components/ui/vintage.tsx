@@ -60,7 +60,7 @@ export function SectionHeading({ eyebrow, title }: { eyebrow: string; title: str
   return (
     <Reveal className="mb-12 text-center">
       <p className="label-caps text-gold">{eyebrow}</p>
-      <h2 className="mt-3 text-4xl font-light italic md:text-5xl">{title}</h2>
+      <h2 className="mt-3 text-4xl font-light italic @md:text-5xl">{title}</h2>
       <Sprig className="mx-auto mt-5 w-36" />
     </Reveal>
   );
@@ -68,7 +68,7 @@ export function SectionHeading({ eyebrow, title }: { eyebrow: string; title: str
 
 export function Section({ id, children, className = "" }: { id: string; children: ReactNode; className?: string }) {
   return (
-    <section id={id} className={`mx-auto max-w-5xl scroll-mt-16 px-5 py-20 md:py-28 ${className}`}>
+    <section id={id} className={`mx-auto max-w-5xl scroll-mt-16 px-5 py-20 @md:py-28 ${className}`}>
       {children}
     </section>
   );
@@ -82,10 +82,10 @@ export function Modal({ open, onClose, label, children }: { open: boolean; onClo
     ref.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      
       prev?.focus();
     };
   }, [open, onClose]);
