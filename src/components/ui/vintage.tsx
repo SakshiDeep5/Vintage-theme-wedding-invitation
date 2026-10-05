@@ -98,7 +98,7 @@ export function Modal({ open, onClose, label, children }: { open: boolean; onClo
         aria-modal="true"
         aria-label={label}
         tabIndex={-1}
-        className="relative max-h-[90vh] w-full max-w-3xl overflow-auto outline-none animate-in zoom-in-95"
+        className="relative max-h-full w-full max-w-3xl overflow-auto outline-none animate-in zoom-in-95"
         onClick={(e) => e.stopPropagation()}
       >
         {children}

@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- The invitation always renders inside the single shared `DeviceShell` (`.device-shell`) at every viewport; responsive classes use container queries (`@md:`), not viewport breakpoints, because layout width is the shell, not the page.

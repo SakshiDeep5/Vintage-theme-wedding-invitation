@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
+import { DeviceShell } from "@/components/DeviceShell";
 import { VintageEnvelope } from "@/components/opening/VintageEnvelope";
 import {
   CountdownSection,
@@ -54,6 +55,7 @@ function Index() {
   };
 
   return (
+    <DeviceShell>
     <div className="overflow-x-hidden">
       {opened === false && <VintageEnvelope onOpened={handleOpened} />}
       {opened && (
@@ -77,5 +79,6 @@ function Index() {
         </>
       )}
     </div>
+    </DeviceShell>
   );
 }
