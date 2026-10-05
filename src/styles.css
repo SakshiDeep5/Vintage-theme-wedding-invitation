@@ -179,3 +179,6 @@ html, body { height: 100%; overflow: hidden; }
   .device-screen { border-radius: 0; }
   .device-screen > * { --shell-h: 100svh; }
 }
+/* overlays fill the screen area, not the bezel */
+.device-shell .fixed.inset-0 { inset: 10px; border-radius: 34px; overflow: hidden; }
+@media (max-width: 500px) { .device-shell .fixed.inset-0 { inset: 0; border-radius: 0; } }
