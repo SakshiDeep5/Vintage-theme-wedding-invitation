@@ -156,7 +156,7 @@ function calendarUrl() {
 export function CountdownSection() {
   const t = useCountdown(weddingData.weddingDate);
   return (
-    <section id="date" className="bg-noir-soft/60 border-y border-gold/25 px-5 py-20 @md:py-28">
+    <section id="date" className="invitation-paper-band border-y border-gold/30 px-5 py-20 @md:py-28">
       <SectionHeading eyebrow="Save the Date" title={weddingData.displayDate} />
       <Reveal className="mx-auto max-w-2xl text-center">
         {t?.done ? (
