@@ -339,6 +339,36 @@ export function RSVPSection({ guest }: { guest: string }) {
   );
 }
 
+export function ContactSection() {
+  const iconCls = "flex h-10 w-10 items-center justify-center rounded-full border border-gold/60 text-gold transition-colors hover:bg-gold hover:text-noir";
+  return (
+    <Section id="contact" className="max-w-4xl">
+      <SectionHeading eyebrow="Get in Touch" title="Need Help? Reach Us" />
+      <div className="grid gap-6 @md:grid-cols-3 @md:gap-8">
+        {contactsData.map((c, i) => (
+          <Reveal key={c.side} delay={i * 120} className="paper frame-fine h-full px-8 py-10 text-center">
+            <p className="label-caps text-burgundy">{c.side}</p>
+            <h3 className="mt-2 font-display text-2xl italic">{c.name}</h3>
+            <p className="mt-2 font-body text-sm tracking-wide text-muted-foreground">{c.phone}</p>
+            <Sprig className="mx-auto mt-4 w-20" />
+            <div className="mt-5 flex items-center justify-center gap-3">
+              <a href={`tel:${c.phone.replace(/\s/g, "")}`} aria-label={`Call ${c.name}`} className={iconCls}>
+                <Phone size={16} strokeWidth={1.5} />
+              </a>
+              <a href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${c.name}`} className={iconCls}>
+                <MessageCircle size={16} strokeWidth={1.5} />
+              </a>
+              <a href={`mailto:${c.email}`} aria-label={`Email ${c.name}`} className={iconCls}>
+                <Mail size={16} strokeWidth={1.5} />
+              </a>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 export function ThankYouSection() {
   return (
     <section id="thanks" className="px-5 pb-24 pt-10 text-center">
