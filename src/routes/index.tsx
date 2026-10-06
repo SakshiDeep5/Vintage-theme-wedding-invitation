@@ -75,6 +75,7 @@ function Index() {
             <GallerySection />
             <VenueSection />
             <RSVPSection guest={guestName} />
+            <ContactSection />
             <ThankYouSection />
           </main>
         </>
