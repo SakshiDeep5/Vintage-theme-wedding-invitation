@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
-import { eventsData, galleryData, storyData, venueData, weddingData, type WeddingEvent } from "@/data/wedding";
+import { contactsData, eventsData, galleryData, storyData, venueData, weddingData, type WeddingEvent } from "@/data/wedding";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import { useCountdown } from "@/hooks/useCountdown";
 import { Corner, Modal, Reveal, Section, SectionHeading, Sprig } from "@/components/ui/vintage";
 import welcomeFrame from "@/assets/welcome-ornate-frame.jpg.asset.json";
