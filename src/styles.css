@@ -169,6 +169,12 @@ html, body { height: 100%; overflow: hidden; }
   scroll-behavior: smooth;
   overscroll-behavior: contain;
 }
+.device-screen, .device-screen * {
+  scrollbar-width: none;
+}
+.device-screen::-webkit-scrollbar, .device-screen *::-webkit-scrollbar {
+  display: none;
+}
 
 /* Gentle tonal bands keep each chapter distinct without breaking the shared paper sheet. */
 .welcome-section {
@@ -177,16 +183,15 @@ html, body { height: 100%; overflow: hidden; }
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 22px 12px 0;
+  padding: 0;
 }
 .welcome-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 736 / 1030;
-  min-height: 600px;
+  min-height: max(640px, var(--shell-h));
   display: flex;
   align-items: center;
-  padding: 94px 14% 74px;
+  padding: 94px 14% 90px;
 }
 .welcome-frame-art {
   position: absolute;
@@ -202,7 +207,7 @@ html, body { height: 100%; overflow: hidden; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
   text-align: center;
   overflow-wrap: anywhere;
 }
