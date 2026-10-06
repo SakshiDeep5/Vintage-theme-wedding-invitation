@@ -36,6 +36,7 @@
   --color-burgundy: var(--burgundy);
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
+  --color-heading: var(--heading);
   --font-script: "Great Vibes", cursive;
   --font-display: "Libre Baskerville", serif;
   --font-body: "IBM Plex Sans", sans-serif;
@@ -52,6 +53,8 @@
   --burgundy: oklch(0.42 0.09 15);
   --gold: oklch(0.55 0.1 78);
   --gold-light: oklch(0.72 0.11 85);
+  --heading: oklch(0.43 0.065 112);
+  --paper-shadow: 0 1px 0 oklch(1 0 0 / 0.6) inset, 0 0 0 1px oklch(0.72 0.11 85 / 0.2), 0 14px 34px -20px oklch(0.29 0.025 45 / 0.3);
   --background: var(--parchment);
   --foreground: var(--espresso);
   --card: oklch(0.955 0.02 82);
@@ -80,12 +83,6 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
-    background-image:
-      radial-gradient(oklch(0.36 0.035 55 / 0.09) 0.6px, transparent 0.8px),
-      radial-gradient(oklch(1 0 0 / 0.32) 0.7px, transparent 1px),
-      linear-gradient(96deg, transparent 0%, oklch(0.46 0.05 65 / 0.035) 48%, transparent 100%);
-    background-size: 5px 5px, 7px 7px, 100% 100%;
-    background-attachment: fixed;
   }
   h1, h2, h3, h4 { font-family: var(--font-display); }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
@@ -100,12 +97,11 @@
 
 @utility paper {
   background-color: var(--card);
+  background-image: var(--stationery-texture);
+  background-size: 100% auto;
   color: var(--card-foreground);
   --color-muted-foreground: oklch(0.45 0.025 50);
-  box-shadow:
-    0 1px 0 oklch(1 0 0 / 0.6) inset,
-    0 0 0 1px oklch(0.72 0.11 85 / 0.25),
-    0 24px 50px -20px oklch(0 0 0 / 0.7);
+  box-shadow: var(--paper-shadow);
 }
 
 @utility frame-fine {
@@ -144,12 +140,10 @@ html, body { height: 100%; overflow: hidden; }
   position: fixed; inset: 0;
   display: flex; align-items: center; justify-content: center;
   padding: 24px;
-  background-color: oklch(0.9 0.035 80);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260' fill='none' stroke='%23866a3a' stroke-opacity='0.22' stroke-width='1'%3E%3Cpath d='M30 230 C60 170 70 120 130 80'/%3E%3Cpath d='M60 175 q-22 -6 -30 -26 q22 4 30 26z'/%3E%3Cpath d='M75 140 q22 -4 30 -24 q-22 2 -30 24z'/%3E%3Cpath d='M100 105 q-20 -10 -24 -30 q20 8 24 30z'/%3E%3Ccircle cx='132' cy='78' r='5'/%3E%3Cpath d='M200 40 c10 20 30 30 40 20 c-6 -16 -26 -24 -40 -20z'/%3E%3Cpath d='M190 200 q20 -30 50 -30'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 30% 20%, oklch(0.96 0.02 85 / 0.8), transparent 60%),
-    radial-gradient(ellipse at 50% 50%, transparent 55%, oklch(0.55 0.06 60 / 0.35));
-  background-size: 260px 260px, 100% 100%, 100% 100%;
+  background-color: var(--ivory);
+  background-image: var(--stationery-texture);
+  background-size: cover;
+  background-position: center;
 }
 .device-shell {
   --shell-h: min(880px, calc(100svh - 48px));
@@ -169,12 +163,8 @@ html, body { height: 100%; overflow: hidden; }
   border-radius: 34px;
   overflow-x: hidden; overflow-y: auto;
   background-color: var(--color-background);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='360' viewBox='0 0 220 360' fill='none' stroke='%23755b32' stroke-opacity='.075' stroke-width='.8'%3E%3Cpath d='M-12 332 C30 286 22 214 64 174 C94 145 122 115 126 62'/%3E%3Cpath d='M34 272 q-26 -8 -34 -31 q25 5 34 31zM45 237 q25 -8 39 -31 q-25 4 -39 31zM72 163 q-20 -12 -22 -36 q19 10 22 36zM91 132 q23 -8 34 -30 q-22 5 -34 30z'/%3E%3Ccircle cx='126' cy='59' r='3'/%3E%3C/svg%3E"),
-    radial-gradient(oklch(0.34 0.035 55 / 0.08) 0.55px, transparent 0.8px),
-    radial-gradient(oklch(1 0 0 / 0.34) 0.6px, transparent 0.9px),
-    linear-gradient(102deg, transparent 0%, oklch(0.53 0.055 67 / 0.045) 48%, transparent 100%);
-  background-size: 220px 360px, 5px 5px, 7px 7px, 100% 100%;
+  background-image: var(--stationery-texture);
+  background-size: 100% auto;
   background-attachment: local;
   scroll-behavior: smooth;
   overscroll-behavior: contain;
@@ -182,11 +172,15 @@ html, body { height: 100%; overflow: hidden; }
 
 /* Gentle tonal bands keep each chapter distinct without breaking the shared paper sheet. */
 .invitation-paper-band {
-  background-color: oklch(0.89 0.035 78 / 0.66);
-  background-image:
-    linear-gradient(to bottom, oklch(0.46 0.05 65 / 0.06), transparent 18%, transparent 82%, oklch(0.46 0.05 65 / 0.06)),
-    radial-gradient(oklch(0.38 0.04 55 / 0.075) 0.55px, transparent 0.8px);
-  background-size: 100% 100%, 5px 5px;
+  background-color: var(--parchment);
+  background-image: var(--stationery-texture);
+  background-size: 100% auto;
+}
+.device-screen :is(h1, h2, h3, h4) { color: var(--heading); }
+.device-screen > .overflow-x-hidden > .fixed.inset-0 {
+  background-image: var(--stationery-texture);
+  background-size: cover;
+  background-position: center;
 }
 .device-screen > * { --shell-h: calc(min(880px, calc(100svh - 48px)) - 20px); }
 @media (max-width: 500px) {

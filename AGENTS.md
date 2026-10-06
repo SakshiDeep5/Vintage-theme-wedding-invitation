@@ -9,3 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 - The invitation always renders inside the single shared `DeviceShell` (`.device-shell`) at every viewport; responsive classes use container queries (`@md:`), not viewport breakpoints, because layout width is the shell, not the page.
+- DeviceShell supplies the bundled stationery texture through a shared CSS property so paper surfaces and opening overlays use one consistent asset.
