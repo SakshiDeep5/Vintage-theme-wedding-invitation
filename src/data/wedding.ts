@@ -73,3 +73,17 @@ export const galleryData = [
   { src: groom, alt: "Portrait of Vihaan in an ivory sherwani", caption: "Vihaan" },
   { src: c4, alt: "Henna hands and a ring resting on old letters", caption: "Our letters" },
 ];
+
+export type WeddingContact = {
+  side: string;
+  name: string;
+  phone: string;
+  whatsapp: string;
+  email: string;
+};
+
+export const contactsData: WeddingContact[] = [
+  { side: "Bride's Side", name: "Mr. Anil Sharma", phone: "+91 98290 11223", whatsapp: "919829011223", email: "anil.sharma@example.com" },
+  { side: "Groom's Side", name: "Mr. Rajesh Malhotra", phone: "+91 98110 44556", whatsapp: "919811044556", email: "rajesh.malhotra@example.com" },
+  { side: "Wedding Coordinator", name: "Ms. Priya Nair", phone: "+91 99300 77889", whatsapp: "919930077889", email: "priya@heritageweddings.example.com" },
+];

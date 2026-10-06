@@ -4,6 +4,7 @@ import { z } from "zod";
 import { DeviceShell } from "@/components/DeviceShell";
 import { VintageEnvelope } from "@/components/opening/VintageEnvelope";
 import {
+  ContactSection,
   CountdownSection,
   CoupleSection,
   EventsSection,
@@ -74,6 +75,7 @@ function Index() {
             <GallerySection />
             <VenueSection />
             <RSVPSection guest={guestName} />
+            <ContactSection />
             <ThankYouSection />
           </main>
         </>
