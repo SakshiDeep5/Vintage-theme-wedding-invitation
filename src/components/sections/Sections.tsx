@@ -23,11 +23,11 @@ export function WelcomeSection({ guest }: { guest: string }) {
         <Sprig className="mx-auto w-24" />
         <p className="welcome-date font-display">{weddingData.displayDate}</p>
         <p className="welcome-eyebrow text-burgundy">{weddingData.city}</p>
+        <a href="#story" className="welcome-eyebrow text-muted-foreground">
+          Scroll to discover ↓
+        </a>
         </div>
       </div>
-      <a href="#story" className="label-caps py-5 text-muted-foreground">
-        Scroll to discover ↓
-      </a>
     </section>
   );
 }
