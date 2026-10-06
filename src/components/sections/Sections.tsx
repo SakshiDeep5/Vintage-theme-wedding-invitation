@@ -2,30 +2,30 @@ import { useCallback, useState } from "react";
 import { eventsData, galleryData, storyData, venueData, weddingData, type WeddingEvent } from "@/data/wedding";
 import { useCountdown } from "@/hooks/useCountdown";
 import { Corner, Modal, Reveal, Section, SectionHeading, Sprig } from "@/components/ui/vintage";
+import welcomeFrame from "@/assets/welcome-ornate-frame.jpg.asset.json";
 
 export function WelcomeSection({ guest }: { guest: string }) {
   return (
-    <section id="welcome" className="relative flex min-h-[var(--shell-h)] items-center justify-center px-5 py-16">
-      <div className="paper frame-fine relative w-full max-w-xl px-8 py-16 text-center @md:px-14">
-        <Corner className="left-3 top-3" />
-        <Corner className="right-3 top-3 -scale-x-100" />
-        <Corner className="bottom-3 left-3 -scale-y-100" />
-        <Corner className="bottom-3 right-3 -scale-100" />
-        <p className="animate-fade-rise font-display text-2xl italic" style={{ animationDelay: "0.1s" }}>Dear {guest},</p>
-        <p className="label-caps mt-6 animate-fade-rise text-gold" style={{ animationDelay: "0.4s" }}>Together with their families</p>
-        <h1 className="mt-6 animate-fade-rise font-script text-6xl leading-tight @md:text-7xl" style={{ animationDelay: "0.7s" }}>
+    <section id="welcome" className="welcome-section">
+      <div className="welcome-frame">
+        <img src={welcomeFrame.url} alt="" aria-hidden="true" width={736} height={1030} className="welcome-frame-art" />
+        <div className="welcome-copy">
+        <p className="welcome-greeting font-display italic">Dear {guest},</p>
+        <p className="welcome-eyebrow text-burgundy">Together with their families</p>
+        <h1 className="welcome-names font-script">
           {weddingData.brideName}
-          <span className="block font-display text-3xl italic text-gold">&</span>
+          <span className="welcome-ampersand block font-display italic text-burgundy">&</span>
           {weddingData.groomName}
         </h1>
-        <p className="mt-6 animate-fade-rise font-body text-muted-foreground" style={{ animationDelay: "1s" }}>
+        <p className="welcome-request font-display italic text-foreground">
           request the honour of your presence at their wedding
         </p>
-        <Sprig className="mx-auto mt-6 w-40 animate-fade-rise" />
-        <p className="mt-6 animate-fade-rise font-display text-2xl" style={{ animationDelay: "1.3s" }}>{weddingData.displayDate}</p>
-        <p className="label-caps mt-2 animate-fade-rise text-muted-foreground" style={{ animationDelay: "1.5s" }}>{weddingData.city}</p>
+        <Sprig className="mx-auto w-24" />
+        <p className="welcome-date font-display">{weddingData.displayDate}</p>
+        <p className="welcome-eyebrow text-burgundy">{weddingData.city}</p>
+        </div>
       </div>
-      <a href="#story" className="label-caps absolute bottom-6 left-1/2 -translate-x-1/2 animate-fade-rise text-muted-foreground" style={{ animationDelay: "2s" }}>
+      <a href="#story" className="label-caps py-5 text-muted-foreground">
         Scroll to discover ↓
       </a>
     </section>
