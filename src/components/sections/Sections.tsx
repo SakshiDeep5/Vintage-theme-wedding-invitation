@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { contactsData, eventsData, galleryData, storyData, venueData, weddingData, type WeddingEvent } from "@/data/wedding";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Heart, Leaf, Mail, MessageCircle, Phone, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useCountdown } from "@/hooks/useCountdown";
 import { Corner, Modal, Reveal, Section, SectionHeading, Sprig } from "@/components/ui/vintage";
 import welcomeFrame from "@/assets/welcome-ornate-frame.jpg.asset.json";
@@ -34,24 +35,69 @@ export function WelcomeSection({ guest }: { guest: string }) {
 }
 
 export function StorySection() {
+  const [active, setActive] = useState<(typeof storyData)[number] | null>(null);
+  const close = useCallback(() => setActive(null), []);
   return (
-    <Section id="story">
-      <SectionHeading eyebrow="Our Story" title="A Story Written in the Stars" />
-      <div className="relative space-y-16 @md:before:absolute @md:before:inset-y-0 @md:before:left-1/2 @md:before:w-px @md:before:bg-gold/50">
+    <Section id="story" className="story-section">
+      <StoryVine className="story-edge-vine" />
+      <Reveal className="story-heading">
+        <p className="story-eyebrow">Our Story · Our Forever</p>
+        <h2>A Story Written in the Stars</h2>
+        <Sprig className="mx-auto mt-2 w-32" />
+      </Reveal>
+      <div className="story-chapters">
         {storyData.map((m, i) => (
-          <Reveal key={m.title} className={`grid items-center gap-8 @md:grid-cols-2 ${i % 2 ? "@md:[&>*:first-child]:order-2" : ""}`}>
-            <div className="paper p-3">
-              <img src={m.photo} alt={m.title} loading="lazy" className="vintage-photo aspect-[4/3] w-full object-cover" />
+          <Reveal key={m.title} delay={i * 90} className={`story-chapter story-chapter-${i + 1}`}>
+            <div className="story-photo-wrap">
+              <Button variant="ghost" onClick={() => setActive(m)} className="story-photo-card" aria-label={`Open story: ${m.title}`}>
+                <img src={m.photo} alt={m.title} loading="lazy" className="vintage-photo story-photo" />
+                <span className="story-chapter-label">Chapter {['I', 'II', 'III'][i]}</span>
+                <span className="story-photo-title">
+                  {m.title.split(' ').map((word, index) => <span key={index} className={index === 1 ? 'font-script story-script-word' : ''}>{word}{' '}</span>)}
+                </span>
+              </Button>
+              <Leaf className="story-leaf" aria-hidden="true" strokeWidth={1} />
+              {i < storyData.length - 1 && <StoryVine className="story-link-vine" />}
             </div>
-            <div className={i % 2 ? "@md:text-right" : ""}>
-              <p className="label-caps text-burgundy">{m.date}</p>
-              <h3 className="mt-2 text-3xl italic">{m.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{m.text}</p>
-            </div>
+            {i < storyData.length - 1 && (
+              <div className="story-connector" aria-hidden="true">
+                <span className="story-handwritten">{i === 0 ? 'next chapter…' : 'our favourite day'}</span>
+                <svg viewBox="0 0 200 120" className="story-trail" fill="none" stroke="currentColor" strokeWidth="1.2">
+                  <path d="M20 10 C60 20 150 40 130 70 C110 100 40 90 80 115" strokeDasharray="4 3" />
+                </svg>
+                <Heart className="story-heart" size={20} strokeWidth={1} />
+              </div>
+            )}
           </Reveal>
         ))}
       </div>
+      <Modal open={active !== null} onClose={close} label={active?.title ?? "Story photo"}>
+        {active && (
+          <div className="paper relative p-4 text-center">
+            <Button variant="ghost" size="icon" onClick={close} aria-label="Close story photo" className="absolute right-3 top-3 z-10 bg-card text-foreground"><X /></Button>
+            <img src={active.photo} alt={active.title} className="vintage-photo max-h-[50svh] w-full object-contain" />
+            <p className="story-chapter-label mt-4">{active.date}</p>
+            <h3 className="mt-2 text-2xl">{active.title}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{active.text}</p>
+          </div>
+        )}
+      </Modal>
     </Section>
+  );
+}
+
+function StoryVine({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 120 180" className={className} fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+      <path d="M15 10 C25 50 45 90 85 165" />
+      <g fill="currentColor" fillOpacity="0.2">
+        <path d="M18 35 C30 25 40 28 35 38 C28 42 20 40 18 35Z" />
+        <path d="M30 65 C48 55 56 62 48 72 C40 75 32 70 30 65Z" />
+        <path d="M48 98 C65 88 74 95 66 106 C58 110 50 104 48 98Z" />
+        <path d="M68 135 C88 125 96 132 88 144 C80 148 70 142 68 135Z" />
+      </g>
+      <path d="M30 65 C20 75 15 85 10 95" />
+    </svg>
   );
 }
 

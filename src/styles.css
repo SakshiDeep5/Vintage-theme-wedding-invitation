@@ -177,6 +177,36 @@ html, body { height: 100%; overflow: hidden; }
 }
 
 /* Gentle tonal bands keep each chapter distinct without breaking the shared paper sheet. */
+.story-section { position: relative; overflow: hidden; text-align: center; }
+.story-heading { position: relative; z-index: 1; }
+.story-eyebrow { font-family: var(--font-label); font-size: 10px; text-transform: uppercase; color: var(--heading); letter-spacing: 0; }
+.story-heading h2 { margin-top: 8px; font-size: 32px; line-height: 1.35; font-weight: 400; }
+.story-chapters { position: relative; z-index: 1; margin: 48px auto 0; max-width: 384px; }
+.story-chapter { display: flex; flex-direction: column; align-items: center; }
+.story-photo-wrap { position: relative; width: 270px; max-width: 90%; }
+.story-photo-card { display: flex; flex-direction: column; width: 100%; height: auto; gap: 0; padding: 8px 8px 18px; white-space: normal; background: var(--ivory); color: var(--foreground); border: 2px solid var(--border); border-radius: 35px 19px 40px 22px; box-shadow: var(--paper-shadow); transform: rotate(-3.5deg); transition: transform 300ms ease; }
+.story-photo-card:hover { background: var(--ivory); color: var(--foreground); transform: rotate(0); }
+.story-photo { width: 100%; aspect-ratio: 250 / 215; object-fit: cover; border-radius: 28px 14px 33px 17px; }
+.story-chapter-label { display: block; margin-top: 14px; font-family: var(--font-label); font-size: 10px; line-height: 1.5; text-transform: uppercase; color: var(--burgundy); letter-spacing: 0; }
+.story-photo-title { display: block; margin-top: 3px; font-family: var(--font-display); font-size: 23px; line-height: 1.35; font-weight: 400; color: var(--heading); }
+.story-script-word { font-size: 29px; }
+.story-leaf { position: absolute; top: -17px; left: -16px; width: 48px; height: 48px; color: var(--heading); fill: color-mix(in oklab, var(--heading) 20%, transparent); transform: rotate(-30deg); pointer-events: none; }
+.story-link-vine { position: absolute; bottom: -111px; left: -16px; width: 96px; height: 144px; color: var(--heading); opacity: 0.7; pointer-events: none; }
+.story-edge-vine { position: absolute; top: 32px; left: 0; width: 105px; height: 158px; color: var(--heading); opacity: 0.15; pointer-events: none; }
+.story-connector { position: relative; width: 100%; height: 145px; margin: 12px 0; color: var(--heading); pointer-events: none; }
+.story-trail { position: absolute; width: 180px; height: 108px; top: 20px; left: calc(50% - 90px); opacity: 0.5; }
+.story-handwritten { position: absolute; right: 8px; top: 27px; font-family: var(--font-script); font-size: 24px; transform: rotate(8deg); }
+.story-heart { position: absolute; top: 84px; right: 44px; opacity: 0.6; transform: rotate(8deg); }
+.story-chapter-2 .story-photo-card { transform: rotate(3.2deg); border-radius: 21px 38px 19px 40px; }
+.story-chapter-2 .story-photo-card:hover { transform: rotate(0); }
+.story-chapter-2 .story-photo { border-radius: 16px 32px 14px 33px; }
+.story-chapter-2 .story-leaf { left: auto; right: -16px; transform: rotate(30deg) scaleX(-1); }
+.story-chapter-2 .story-link-vine { left: auto; right: -16px; transform: scaleX(-1); }
+.story-chapter-2 .story-handwritten { right: auto; left: 8px; transform: rotate(-8deg); }
+.story-chapter-2 .story-trail { transform: scaleX(-1); }
+.story-chapter-2 .story-heart { right: auto; left: 44px; }
+.story-chapter-3 .story-photo-card { transform: rotate(-2deg); }
+.story-chapter-3 .story-photo-card:hover { transform: rotate(0); }
 .welcome-section {
   min-height: var(--shell-h);
   display: flex;
