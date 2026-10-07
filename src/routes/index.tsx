@@ -32,8 +32,8 @@ export const Route = createFileRoute("/")({
 });
 
 const NAV = [
-  ["story", "Story"],
   ["couple", "Couple"],
+  ["story", "Story"],
   ["events", "Events"],
   ["date", "Date"],
   ["gallery", "Gallery"],
@@ -68,8 +68,8 @@ function Index() {
           </nav>
           <main>
             <WelcomeSection guest={guestName} />
-            <StorySection />
             <CoupleSection />
+            <StorySection />
             <EventsSection />
             <CountdownSection />
             <GallerySection />
