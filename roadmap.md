@@ -1,5 +1,5 @@
 # Tasks
-- [ ] Match Our Story to the supplied invitation reference and verify it inside the device frame.
+- [x] Match Our Story to the supplied invitation reference and verify it inside the device frame.
 - [x] Hide visible scrollbars while preserving invitation scrolling.
 - [x] Extend the welcome artwork to every edge of its section and match all paper surfaces to its parchment texture.
 - [x] Verify full image coverage, text fit, and scrolling at wide and narrow screen sizes.
