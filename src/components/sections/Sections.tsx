@@ -71,6 +71,7 @@ export function StorySection() {
                   <path d="M20 10 C60 20 150 40 130 70 C110 100 40 90 80 115" strokeDasharray="4 3" />
                 </svg>
                 <Heart className="story-heart" size={20} strokeWidth={1} />
+                <StorySparkles className="story-doodle-sparkles-connector" />
               </div>
             )}
           </Reveal>
