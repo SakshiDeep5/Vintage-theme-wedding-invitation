@@ -45,6 +45,8 @@ export function StorySection() {
         <p className="story-eyebrow">Our Story · Our Forever</p>
         <h2>A Story Written in the Stars</h2>
         <Sprig className="mx-auto mt-2 w-32" />
+        <StorySparkles className="story-doodle-sparkles" />
+        <StoryStar className="story-doodle-star-heading" />
       </Reveal>
       <div className="story-chapters">
         {storyData.map((m, i) => (
@@ -58,6 +60,8 @@ export function StorySection() {
                 </span>
               </Button>
               <Leaf className="story-leaf" aria-hidden="true" strokeWidth={1} />
+              <StoryFlower className="story-doodle-flower" />
+              <StoryHeartScribble className="story-doodle-heart" />
               {i < storyData.length - 1 && <StoryVine className="story-link-vine" />}
             </div>
             {i < storyData.length - 1 && (
@@ -67,6 +71,7 @@ export function StorySection() {
                   <path d="M20 10 C60 20 150 40 130 70 C110 100 40 90 80 115" strokeDasharray="4 3" />
                 </svg>
                 <Heart className="story-heart" size={20} strokeWidth={1} />
+                <StorySparkles className="story-doodle-sparkles-connector" />
               </div>
             )}
           </Reveal>
@@ -101,6 +106,55 @@ function StoryVine({ className }: { className: string }) {
     </svg>
   );
 }
+
+function StorySparkles({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 60 40" className={className} fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" aria-hidden="true">
+      <path d="M12 8 L14 14 L20 16 L14 18 L12 24 L10 18 L4 16 L10 14 Z" strokeLinejoin="round" />
+      <path d="M38 4 L39.5 8.5 L44 10 L39.5 11.5 L38 16 L36.5 11.5 L32 10 L36.5 8.5 Z" strokeLinejoin="round" />
+      <path d="M46 24 C47 27 49 28 52 28 C49 28 47 29 46 32 C45 29 43 28 40 28 C43 28 45 27 46 24 Z" />
+      <path d="M26 30 C27.5 31.5 27.5 33 26 34.5 C24.5 33 24.5 31.5 26 30 Z" fill="currentColor" fillOpacity="0.35" stroke="none" />
+    </svg>
+  );
+}
+
+function StoryStar({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3 L13.5 9.5 L20 11 L13.5 12.5 L12 19 L10.5 12.5 L4 11 L10.5 9.5 Z" />
+      <path d="M18.5 17.5 C19.3 18.3 20.2 18.5 21 18.4 C20.2 18.7 19.5 19.2 19 20" />
+    </svg>
+  );
+}
+
+function StoryFlower({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 40 44" className={className} fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" aria-hidden="true">
+      <g fill="currentColor" fillOpacity="0.18">
+        <path d="M20 6 C23 9 23 13 20 16 C17 13 17 9 20 6Z" />
+        <path d="M20 16 C23 19 23 23 20 26 C17 23 17 19 20 16Z" />
+        <path d="M10 16 C13 13 17 13 20 16 C17 19 13 19 10 16Z" />
+        <path d="M20 16 C23 13 27 13 30 16 C27 19 23 19 20 16Z" />
+      </g>
+      <circle cx="20" cy="16" r="2.2" fill="currentColor" fillOpacity="0.5" stroke="none" />
+      <path d="M20 26 C20 32 18 36 14 40" />
+      <path d="M20 30 C24 29 27 27 28 24" />
+      <path d="M14 40 C13 38 11.5 37 10 37 C11.5 37 13 38.5 14 40Z" fill="currentColor" fillOpacity="0.4" stroke="none" />
+    </svg>
+  );
+}
+
+function StoryHeartScribble({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 36 32" className={className} fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" aria-hidden="true">
+      <path d="M18 28 C8 20 4 14 4 9 C4 5 7 3 10.5 3 C14 3 16.5 5.5 18 8 C19.5 5.5 22 3 25.5 3 C29 3 32 5 32 9 C32 14 28 20 18 28 Z" />
+      <path d="M9 9 C10.5 7.5 12.5 7 14 8" strokeDasharray="2 2.4" />
+      <path d="M12 13 C14 11 17 10.5 19 12" strokeDasharray="2 2.4" />
+    </svg>
+  );
+}
+
+
 
 export function CoupleSection() {
   const people = [

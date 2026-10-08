@@ -223,6 +223,15 @@ html, body { height: 100%; overflow: hidden; }
 .story-chapter-2 .story-heart { right: auto; left: 44px; }
 .story-chapter-3 .story-photo-card { transform: rotate(-2deg); }
 .story-chapter-3 .story-photo-card:hover { transform: rotate(0); }
+/* Story doodles — hand-drawn accents, scoped to the story section */
+.story-doodle-sparkles { position: absolute; top: -6px; right: -34px; width: 60px; height: 40px; color: var(--gold); opacity: 0.85; pointer-events: none; }
+.story-doodle-star-heading { position: absolute; bottom: 6px; left: -30px; width: 22px; height: 22px; color: var(--gold); opacity: 0.75; transform: rotate(-12deg); pointer-events: none; }
+.story-doodle-flower { position: absolute; bottom: -14px; right: -22px; width: 34px; height: 38px; color: var(--heading); opacity: 0.65; transform: rotate(14deg); pointer-events: none; }
+.story-doodle-heart { position: absolute; top: -20px; right: 26px; width: 26px; height: 24px; color: var(--burgundy); opacity: 0.55; transform: rotate(10deg); pointer-events: none; }
+.story-doodle-sparkles-connector { position: absolute; bottom: 12px; left: 18px; width: 44px; height: 30px; color: var(--heading); opacity: 0.55; pointer-events: none; }
+.story-chapter-2 .story-doodle-flower { right: auto; left: -22px; transform: rotate(-14deg) scaleX(-1); }
+.story-chapter-2 .story-doodle-heart { right: auto; left: 26px; transform: rotate(-10deg); }
+.story-chapter-3 .story-doodle-heart { top: auto; bottom: -20px; }
 .welcome-section {
   min-height: var(--shell-h);
   display: flex;
