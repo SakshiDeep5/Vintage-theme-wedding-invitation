@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useCountdown } from "@/hooks/useCountdown";
 import { Corner, Modal, Reveal, Section, SectionHeading, Sprig } from "@/components/ui/vintage";
 import welcomeFrame from "@/assets/welcome-ornate-frame.jpg.asset.json";
+import thankYouCouple from "@/assets/thank-you-couple.png";
 
 export function WelcomeSection({ guest }: { guest: string }) {
   return (
@@ -416,15 +417,20 @@ export function ContactSection() {
 }
 
 export function ThankYouSection() {
+  const date = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date(weddingData.weddingDate)).replaceAll("/", ".");
   return (
-    <section id="thanks" className="px-5 pb-24 pt-10 text-center">
-      <Reveal className="mx-auto max-w-xl">
-        <Sprig className="mx-auto w-48" />
-        <blockquote className="mt-8 font-display text-2xl italic leading-relaxed @md:text-3xl">“{weddingData.blessing}”</blockquote>
-        <p className="mt-8 leading-relaxed text-muted-foreground">{weddingData.thankYou}</p>
-        <p className="label-caps mt-12 text-gold">With love</p>
-        <p className="font-script text-6xl">{weddingData.brideName} & {weddingData.groomName}</p>
-        <span className="mx-auto mt-8 flex h-14 w-14 items-center justify-center rounded-full bg-burgundy font-display italic text-ivory">{weddingData.monogram}</span>
+    <section id="thanks" className="thank-you-section" aria-labelledby="thank-you-title">
+      <Reveal className="thank-you-composition">
+        <p className="thank-you-intro">we can’t wait to celebrate with you</p>
+        <div className="thank-you-lettering">
+          <h2 id="thank-you-title" className="thank-you-title"><span>Thank</span><span>You!</span></h2>
+          <Heart className="thank-you-heart thank-you-heart-accent" aria-hidden="true" strokeWidth={1.6} />
+          <Heart className="thank-you-heart thank-you-heart-ink" aria-hidden="true" strokeWidth={1.2} />
+        </div>
+        <p className="thank-you-note">See<br />you<br />soon!<Heart aria-hidden="true" strokeWidth={1.3} /></p>
+        <img src={thankYouCouple} alt="Hand-drawn bride and groom holding hands, surrounded by hearts and flowers" width={1024} height={1024} loading="lazy" className="thank-you-art" />
+        <p className="thank-you-names">{weddingData.brideName} & {weddingData.groomName}</p>
+        <p className="thank-you-date">{date}</p>
       </Reveal>
     </section>
   );
