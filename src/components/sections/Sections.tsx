@@ -45,6 +45,8 @@ export function StorySection() {
         <p className="story-eyebrow">Our Story · Our Forever</p>
         <h2>A Story Written in the Stars</h2>
         <Sprig className="mx-auto mt-2 w-32" />
+        <StorySparkles className="story-doodle-sparkles" />
+        <StoryStar className="story-doodle-star-heading" />
       </Reveal>
       <div className="story-chapters">
         {storyData.map((m, i) => (
