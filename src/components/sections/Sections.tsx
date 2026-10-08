@@ -60,6 +60,8 @@ export function StorySection() {
                 </span>
               </Button>
               <Leaf className="story-leaf" aria-hidden="true" strokeWidth={1} />
+              <StoryFlower className="story-doodle-flower" />
+              <StoryHeartScribble className="story-doodle-heart" />
               {i < storyData.length - 1 && <StoryVine className="story-link-vine" />}
             </div>
             {i < storyData.length - 1 && (
