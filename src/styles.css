@@ -293,3 +293,19 @@ html, body { height: 100%; overflow: hidden; }
 /* overlays fill the screen area, not the bezel */
 .device-shell .fixed.inset-0 { inset: 10px; border-radius: 34px; overflow: hidden; }
 @media (max-width: 500px) { .device-shell .fixed.inset-0 { inset: 0; border-radius: 0; } }
+/* Events: fixed red botanical frame + slideshow (scoped) */
+.events-card { --ev-red: oklch(0.45 0.16 25); position: relative; max-width: 360px; margin: 0 auto; aspect-ratio: 2 / 3; min-height: 540px; background: oklch(0.97 0.015 80); color: var(--ev-red); text-align: center; outline: none; touch-action: pan-y; }
+.events-frame { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ev-red); pointer-events: none; z-index: 2; }
+.events-slide { position: absolute; inset: 52px 44px 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; z-index: 1; overflow: hidden; }
+.events-eyebrow { font-family: var(--font-label); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+.events-illus { color: var(--ev-red); transform: scale(1.6); margin: 18px 0 14px; }
+.events-title { font-family: var(--font-script); font-size: 40px; line-height: 1.1; color: var(--ev-red) !important; font-weight: 400; }
+.events-when { font-family: var(--font-display); font-size: 16px; }
+.events-venue { font-size: 13px; color: var(--espresso); }
+.events-venue span { font-size: 11px; color: var(--muted-foreground); }
+.events-note { font-size: 12px; line-height: 1.55; font-style: italic; color: var(--muted-foreground); }
+.events-nav { position: absolute; left: 0; right: 0; bottom: 42px; display: flex; justify-content: center; align-items: center; gap: 10px; z-index: 3; }
+.events-nav > button:not(.events-dot) { font-size: 26px; line-height: 1; padding: 0 8px; color: var(--ev-red); }
+.events-dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid color-mix(in oklab, var(--ev-red) 50%, transparent); }
+.events-dot.is-active { background: var(--burgundy); border-color: var(--burgundy); }
+.ev-step { animation: fade-rise .55s ease both; }
