@@ -4,14 +4,14 @@ import { Heart, Leaf, Mail, MessageCircle, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCountdown } from "@/hooks/useCountdown";
 import { Corner, Modal, Reveal, Section, SectionHeading, Sprig } from "@/components/ui/vintage";
-import welcomeFrame from "@/assets/welcome-ornate-frame.jpg.asset.json";
+import welcomeFrame from "@/assets/welcome-ornate-frame.jpg";
 import thankYouCouple from "@/assets/thank-you-couple.png";
 
 export function WelcomeSection({ guest }: { guest: string }) {
   return (
     <section id="welcome" className="welcome-section">
       <div className="welcome-frame">
-        <img src={welcomeFrame.url} alt="" aria-hidden="true" width={736} height={1030} className="welcome-frame-art" />
+        <img src={welcomeFrame} alt="" aria-hidden="true" width={736} height={1030} className="welcome-frame-art" />
         <div className="welcome-copy">
         <p className="welcome-greeting font-display italic">Dear {guest},</p>
         <p className="welcome-eyebrow text-burgundy">Together with their families</p>
