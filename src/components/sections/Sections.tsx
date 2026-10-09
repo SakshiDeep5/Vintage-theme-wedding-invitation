@@ -4,7 +4,7 @@ import { Heart, Leaf, Mail, MessageCircle, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCountdown } from "@/hooks/useCountdown";
 import { Corner, Modal, Reveal, Section, SectionHeading, Sprig } from "@/components/ui/vintage";
-import welcomeFrame from "@/assets/welcome-ornate-frame.jpg.asset.json";
+import welcomeFrame from "@/assets/welcome-ornate-frame.jpg";
 import thankYouCouple from "@/assets/thank-you-couple.png";
 
 export function WelcomeSection({ guest }: { guest: string }) {
