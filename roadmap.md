@@ -1,4 +1,5 @@
 # Tasks
+- [ ] Redesign only Wedding Events as a fixed red floral invitation slider; verify navigation, animations, and fit.
 - [x] Recreate the reference thank-you section with the invitation's names and date, and verify it in the device frame.
 - [x] Match Our Story to the supplied invitation reference and verify it inside the device frame.
 - [x] Hide visible scrollbars while preserving invitation scrolling.
