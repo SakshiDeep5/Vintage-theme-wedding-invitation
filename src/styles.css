@@ -54,9 +54,6 @@
   --gold: oklch(0.55 0.1 78);
   --gold-light: oklch(0.72 0.11 85);
   --heading: oklch(0.43 0.065 112);
-  --event-ink: oklch(0.40 0.15 24);
-  --event-ink-muted: oklch(0.49 0.10 24);
-  --event-paper: oklch(0.97 0.015 80);
   --paper-shadow: 0 1px 0 oklch(1 0 0 / 0.6) inset, 0 0 0 1px oklch(0.72 0.11 85 / 0.2), 0 14px 34px -20px oklch(0.29 0.025 45 / 0.3);
   --background: var(--parchment);
   --foreground: var(--espresso);
@@ -294,46 +291,5 @@ html, body { height: 100%; overflow: hidden; }
   .device-screen > * { --shell-h: 100svh; }
 }
 /* overlays fill the screen area, not the bezel */
-.events-section { padding: 28px 12px 40px; scroll-margin-top: 24px; }
-.event-invitation { position: relative; width: 100%; aspect-ratio: 360 / 860; background: var(--event-paper); color: var(--event-ink); container-type: inline-size; touch-action: pan-y; }
-.event-floral-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-.event-inner { position: absolute; inset: 8.5% 16% 8%; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.event-eyebrow { flex: 0 0 6%; margin: 0; font-family: var(--font-label); font-size: 10px; line-height: 1.6; text-transform: uppercase; letter-spacing: 0; }
-.event-slide { width: 100%; flex: 1; min-height: 0; display: grid; grid-template-rows: 17% 35% 14% 11% 23%; align-items: center; }
-.device-screen .events-section .event-title { color: var(--event-ink); font-family: var(--font-script); font-weight: 400; font-size: 43px; line-height: 1.08; letter-spacing: 0; overflow-wrap: normal; }
-.event-art { height: 100%; min-height: 0; display: flex; justify-content: center; align-items: center; }
-.event-illustration { width: 100%; height: 100%; max-width: 220px; }
-.event-when { font-family: var(--font-display); font-size: 17px; line-height: 1.7; }
-.event-when p:last-child { font-size: 13px; }
-.event-where { font-family: var(--font-display); font-size: 15px; line-height: 1.5; }
-.event-details { color: var(--event-ink-muted); font-size: 12px; line-height: 1.65; align-self: start; padding-top: 10px; }
-.event-dress { color: var(--event-ink); font-family: var(--font-display); font-style: italic; margin-bottom: 8px; }
-.event-controls { flex: 0 0 44px; width: 100%; display: flex; justify-content: center; align-items: center; gap: 5px; }
-.event-dots { display: flex; align-items: center; }
-.event-arrow { color: var(--event-ink); width: 36px; height: 44px; border-radius: 0; }
-.event-arrow:hover, .event-dot-button:hover { background: transparent; color: var(--event-ink); }
-.event-dot-button { width: 28px; height: 44px; padding: 0; background: transparent; border-radius: 0; }
-.event-dot { display: block; width: 7px; height: 7px; border: 1px solid var(--event-ink-muted); border-radius: 50%; }
-.event-dot-button[aria-pressed="true"] .event-dot { background: var(--event-ink); border-color: var(--event-ink); }
-.event-reveal { animation: event-appear 240ms ease-out both; }
-.event-art { animation-delay: 0ms; }
-.event-title { animation-delay: 120ms; }
-.event-when { animation-delay: 240ms; }
-.event-where { animation-delay: 360ms; }
-.event-details { animation-delay: 480ms; }
-@keyframes event-appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
-@container (max-width: 325px) {
-  .device-screen .events-section .event-title { font-size: 36px; }
-  .event-eyebrow { font-size: 9px; }
-  .event-when { font-size: 15px; }
-  .event-where { font-size: 13px; }
-  .event-details { font-size: 11px; line-height: 1.5; padding-top: 6px; }
-  .event-dress { margin-bottom: 5px; }
-  .event-dot-button { width: 24px; }
-  .event-controls { gap: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .events-section .event-reveal { animation: none; }
-}
 .device-shell .fixed.inset-0 { inset: 10px; border-radius: 34px; overflow: hidden; }
 @media (max-width: 500px) { .device-shell .fixed.inset-0 { inset: 0; border-radius: 0; } }

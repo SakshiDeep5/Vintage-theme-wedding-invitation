@@ -12,4 +12,3 @@
 - DeviceShell supplies an asset-pointer parchment crop from the welcome artwork through a shared CSS property so every paper surface and opening overlay matches the same source image.
 - Keep Story-specific presentation scoped to its section and semantic CSS classes so reference styling does not alter other invitation sections.
 - Keep thank-you lettering and couple details as live text around a separate transparent illustration so invitation data stays editable and the shared paper remains visible.
-- Keep Events in a dedicated data-driven slider with one unkeyed SVG border and keyed inner content; this preserves a static frame during sequential slide reveals without altering other sections.

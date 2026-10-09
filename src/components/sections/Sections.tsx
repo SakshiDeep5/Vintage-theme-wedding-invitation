@@ -1,12 +1,11 @@
 import { useCallback, useState } from "react";
-import { contactsData, galleryData, storyData, venueData, weddingData } from "@/data/wedding";
+import { contactsData, eventsData, galleryData, storyData, venueData, weddingData, type WeddingEvent } from "@/data/wedding";
 import { Heart, Leaf, Mail, MessageCircle, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCountdown } from "@/hooks/useCountdown";
 import { Corner, Modal, Reveal, Section, SectionHeading, Sprig } from "@/components/ui/vintage";
 import welcomeFrame from "@/assets/welcome-ornate-frame.jpg";
 import thankYouCouple from "@/assets/thank-you-couple.png";
-import { EventSlider } from "./EventSlider";
 
 export function WelcomeSection({ guest }: { guest: string }) {
   return (
@@ -182,8 +181,65 @@ export function CoupleSection() {
   );
 }
 
+function EventIcon({ icon }: { icon: WeddingEvent["icon"] }) {
+  const paths: Record<WeddingEvent["icon"], string> = {
+    leaf: "M12 22 C4 16 4 6 12 2 C20 6 20 16 12 22 Z M12 22 V6",
+    hand: "M8 21 V11 M8 11 V5 a1.5 1.5 0 0 1 3 0 V11 M11 10 V4 a1.5 1.5 0 0 1 3 0 V11 M14 10 V6 a1.5 1.5 0 0 1 3 0 V15 a6 6 0 0 1 -6 6 H8 M8 13 L5 10 a1.5 1.5 0 0 0 -2 2 L8 19",
+    music: "M9 18 V5 L20 3 V16 M9 18 a3 3 0 1 1 -3 -3 a3 3 0 0 1 3 3 Z M20 16 a3 3 0 1 1 -3 -3 a3 3 0 0 1 3 3 Z",
+    rings: "M9 14 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M15 14 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0 M12 2 l2 3 h-4 z",
+    glass: "M7 3 H17 L15 12 a3 3 0 0 1 -6 0 Z M12 15 V21 M8 21 H16",
+  };
+  return (
+    <svg viewBox="0 0 24 24" className="mx-auto h-9 w-9 text-gold" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={paths[icon]} />
+    </svg>
+  );
+}
+
 export function EventsSection() {
-  return <EventSlider />;
+  const [active, setActive] = useState<WeddingEvent | null>(null);
+  const close = useCallback(() => setActive(null), []);
+  return (
+    <Section id="events" className="max-w-6xl">
+      <SectionHeading eyebrow="Wedding Events" title="The Celebrations" />
+      <div className="flex flex-wrap justify-center gap-6">
+        {eventsData.map((e, i) => (
+          <Reveal key={e.name} delay={i * 100} className="w-full @sm:w-[calc(50%-12px)] @lg:w-[calc(33.333%-16px)]">
+            <article className="paper frame-fine group relative h-full px-8 py-10 text-center transition-transform duration-500 hover:-translate-y-1">
+              <EventIcon icon={e.icon} />
+              <h3 className="mt-4 text-3xl italic">{e.name}</h3>
+              <p className="label-caps mt-3 text-burgundy">{e.date} · {e.time}</p>
+              <p className="mt-2 text-muted-foreground">{e.venue}</p>
+              <button onClick={() => setActive(e)} className="label-caps mt-6 border-b border-gold pb-1 transition-colors hover:text-gold">
+                View details
+              </button>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+      <Modal open={!!active} onClose={close} label={active?.name ?? "Event details"}>
+        {active && (
+          <div className="paper frame-fine relative mx-auto max-w-md px-10 py-12 text-center">
+            <button onClick={close} aria-label="Close" className="absolute right-5 top-4 text-2xl text-muted-foreground hover:text-gold">×</button>
+            <EventIcon icon={active.icon} />
+            <h3 className="mt-3 text-4xl italic">{active.name}</h3>
+            <Sprig className="mx-auto my-4 w-28" />
+            <dl className="space-y-3">
+              {[["When", `${active.date}, ${active.time}`], ["Where", active.venue], ["Dress code", active.dressCode]].map(([k, v]) =>
+                v ? (
+                  <div key={k}>
+                    <dt className="label-caps text-gold">{k}</dt>
+                    <dd className="font-display text-xl">{v}</dd>
+                  </div>
+                ) : null,
+              )}
+            </dl>
+            {active.notes && <p className="mt-5 italic leading-relaxed text-muted-foreground">{active.notes}</p>}
+          </div>
+        )}
+      </Modal>
+    </Section>
+  );
 }
 
 function calendarUrl() {
