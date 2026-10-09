@@ -197,48 +197,70 @@ function EventIcon({ icon }: { icon: WeddingEvent["icon"] }) {
 }
 
 export function EventsSection() {
-  const [active, setActive] = useState<WeddingEvent | null>(null);
-  const close = useCallback(() => setActive(null), []);
+  const [idx, setIdx] = useState(0);
+  const [touchX, setTouchX] = useState<number | null>(null);
+  const n = eventsData.length;
+  const go = useCallback((i: number) => setIdx(((i % n) + n) % n), [n]);
+  const e = eventsData[idx];
   return (
-    <Section id="events" className="max-w-6xl">
-      <SectionHeading eyebrow="Wedding Events" title="The Celebrations" />
-      <div className="flex flex-wrap justify-center gap-6">
-        {eventsData.map((e, i) => (
-          <Reveal key={e.name} delay={i * 100} className="w-full @sm:w-[calc(50%-12px)] @lg:w-[calc(33.333%-16px)]">
-            <article className="paper frame-fine group relative h-full px-8 py-10 text-center transition-transform duration-500 hover:-translate-y-1">
-              <EventIcon icon={e.icon} />
-              <h3 className="mt-4 text-3xl italic">{e.name}</h3>
-              <p className="label-caps mt-3 text-burgundy">{e.date} · {e.time}</p>
-              <p className="mt-2 text-muted-foreground">{e.venue}</p>
-              <button onClick={() => setActive(e)} className="label-caps mt-6 border-b border-gold pb-1 transition-colors hover:text-gold">
-                View details
-              </button>
-            </article>
-          </Reveal>
-        ))}
+    <Section id="events">
+      <div
+        className="events-card"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Wedding events"
+        tabIndex={0}
+        onKeyDown={(k) => { if (k.key === "ArrowRight") go(idx + 1); if (k.key === "ArrowLeft") go(idx - 1); }}
+        onTouchStart={(t) => setTouchX(t.touches[0].clientX)}
+        onTouchEnd={(t) => { if (touchX === null) return; const d = t.changedTouches[0].clientX - touchX; if (Math.abs(d) > 45) go(idx + (d < 0 ? 1 : -1)); setTouchX(null); }}
+      >
+        <FloralFrame />
+        <div key={idx} className="events-slide" aria-live="polite">
+          <p className="events-eyebrow ev-step" style={{ animationDelay: "0ms" }}>The Wedding Celebrations</p>
+          <div className="events-illus ev-step" style={{ animationDelay: "60ms" }}><EventIcon icon={e.icon} /></div>
+          <h3 className="events-title ev-step" style={{ animationDelay: "200ms" }}>{e.name}</h3>
+          <p className="events-when ev-step" style={{ animationDelay: "340ms" }}>{e.date} · {e.time}</p>
+          <p className="events-venue ev-step" style={{ animationDelay: "480ms" }}>{e.venue}<br /><span>{venueData.name}, {weddingData.city}</span></p>
+          {(e.dressCode || e.notes) && (
+            <p className="events-note ev-step" style={{ animationDelay: "620ms" }}>
+              {e.dressCode && <strong>Dress code: {e.dressCode}. </strong>}{e.notes}
+            </p>
+          )}
+        </div>
+        <div className="events-nav">
+          <button aria-label="Previous event" onClick={() => go(idx - 1)}>‹</button>
+          {eventsData.map((ev, i) => (
+            <button key={ev.name} aria-label={`Show ${ev.name}`} aria-current={i === idx} className={`events-dot${i === idx ? " is-active" : ""}`} onClick={() => go(i)} />
+          ))}
+          <button aria-label="Next event" onClick={() => go(idx + 1)}>›</button>
+        </div>
       </div>
-      <Modal open={!!active} onClose={close} label={active?.name ?? "Event details"}>
-        {active && (
-          <div className="paper frame-fine relative mx-auto max-w-md px-10 py-12 text-center">
-            <button onClick={close} aria-label="Close" className="absolute right-5 top-4 text-2xl text-muted-foreground hover:text-gold">×</button>
-            <EventIcon icon={active.icon} />
-            <h3 className="mt-3 text-4xl italic">{active.name}</h3>
-            <Sprig className="mx-auto my-4 w-28" />
-            <dl className="space-y-3">
-              {[["When", `${active.date}, ${active.time}`], ["Where", active.venue], ["Dress code", active.dressCode]].map(([k, v]) =>
-                v ? (
-                  <div key={k}>
-                    <dt className="label-caps text-gold">{k}</dt>
-                    <dd className="font-display text-xl">{v}</dd>
-                  </div>
-                ) : null,
-              )}
-            </dl>
-            {active.notes && <p className="mt-5 italic leading-relaxed text-muted-foreground">{active.notes}</p>}
-          </div>
-        )}
-      </Modal>
     </Section>
+  );
+}
+
+function FloralFrame() {
+  const flower = (x: number, y: number, k: string) => (
+    <g key={k} transform={`translate(${x} ${y})`}>
+      {[0, 72, 144, 216, 288].map((r) => <ellipse key={r} cx="0" cy="-5" rx="3.2" ry="5" transform={`rotate(${r})`} />)}
+      <circle r="1.8" />
+    </g>
+  );
+  const pts: [number, number][] = [];
+  for (let x = 40; x <= 280; x += 40) { pts.push([x, 14], [x, 466]); }
+  for (let y = 60; y <= 420; y += 45) { pts.push([14, y], [306, y]); }
+  return (
+    <svg className="events-frame" viewBox="0 0 320 480" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
+        <path d="M24 24 Q160 4 296 24 Q316 240 296 456 Q160 476 24 456 Q4 240 24 24Z" />
+        <path d="M30 30 C70 22 110 38 160 28 C210 18 250 36 290 30 M30 450 C70 458 110 442 160 452 C210 462 250 444 290 450 M30 30 C22 120 38 200 28 240 C18 300 36 380 30 450 M290 30 C298 120 282 200 292 240 C302 300 284 380 290 450" />
+        {pts.map(([x, y], i) => <path key={i} d={`M${x - 8} ${y + 6} q4 -10 8 -6 M${x + 8} ${y - 6} q-4 10 -8 6`} />)}
+      </g>
+      <g fill="currentColor" fillOpacity="0.85">
+        {pts.map(([x, y], i) => flower(x, y, `f${i}`))}
+        {flower(20, 20, "c1")}{flower(300, 20, "c2")}{flower(20, 460, "c3")}{flower(300, 460, "c4")}
+      </g>
+    </svg>
   );
 }
 
