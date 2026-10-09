@@ -11,8 +11,8 @@ function Vine() {
 /** This single decoration is never keyed to a slide or included in its animation. */
 export function EventFloralFrame() {
   return <svg className="event-floral-frame" viewBox="0 0 360 860" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <g transform="translate(31 82)"><Vine /><g transform="translate(0 210)"><Vine /></g><g transform="translate(0 420)"><Vine /></g><g transform="translate(0 630) scale(1 .42)"><Vine /></g></g>
-    <g transform="translate(329 82) scale(-1 1)"><Vine /><g transform="translate(0 210)"><Vine /></g><g transform="translate(0 420)"><Vine /></g><g transform="translate(0 630) scale(1 .42)"><Vine /></g></g>
+    <g transform="translate(31 82)"><Vine /><g transform="translate(0 210)"><Vine /></g><g transform="translate(0 420)"><Vine /></g><path d="M0 630 C-14 654 10 670 0 696 M-3 650 Q-24 635 -23 625 Q-7 630 -3 650Z M3 679 Q24 665 24 654 Q9 659 3 679Z" /><Flower x={-2} y={684} scale={0.65} /></g>
+    <g transform="translate(329 82) scale(-1 1)"><Vine /><g transform="translate(0 210)"><Vine /></g><g transform="translate(0 420)"><Vine /></g><path d="M0 630 C-14 654 10 670 0 696 M-3 650 Q-24 635 -23 625 Q-7 630 -3 650Z M3 679 Q24 665 24 654 Q9 659 3 679Z" /><Flower x={-2} y={684} scale={0.65} /></g>
     <g transform="translate(75 36) rotate(-90) scale(.95 1)"><Vine /></g>
     <g transform="translate(285 824) rotate(90) scale(.95 1)"><Vine /></g>
     <Flower x={49} y={47} /><Flower x={311} y={47} /><Flower x={49} y={812} /><Flower x={311} y={812} />
