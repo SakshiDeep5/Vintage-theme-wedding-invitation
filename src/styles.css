@@ -298,7 +298,8 @@ html, body { height: 100%; overflow: hidden; }
 .events-frame { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ev-red); pointer-events: none; z-index: 2; }
 .events-slide { position: absolute; inset: 52px 44px 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; z-index: 1; overflow: hidden; }
 .events-eyebrow { font-family: var(--font-label); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
-.events-illus { color: var(--ev-red); transform: scale(1.6); margin: 18px 0 14px; }
+.events-illus { color: var(--ev-red); margin: 6px 0 2px; width: 100%; display: flex; justify-content: center; }
+.event-illustration { width: 110px; height: 95px; }
 .events-title { font-family: var(--font-script); font-size: 40px; line-height: 1.1; color: var(--ev-red) !important; font-weight: 400; }
 .events-when { font-family: var(--font-display); font-size: 16px; }
 .events-venue { font-size: 13px; color: var(--espresso); }
