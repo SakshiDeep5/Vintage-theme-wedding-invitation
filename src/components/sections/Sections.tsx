@@ -211,22 +211,35 @@ export function EventsSection() {
         aria-label="Wedding events"
         tabIndex={0}
         onKeyDown={(k) => { if (k.key === "ArrowRight") go(idx + 1); if (k.key === "ArrowLeft") go(idx - 1); }}
-        onTouchStart={(t) => setTouchX(t.touches[0].clientX)}
-        onTouchEnd={(t) => { if (touchX === null) return; const d = t.changedTouches[0].clientX - touchX; if (Math.abs(d) > 45) go(idx + (d < 0 ? 1 : -1)); setTouchX(null); }}
+        onTouchStart={(t) => {
+          const touch = t.touches[0];
+          if (touch) setTouchX(touch.clientX);
+        }}
+        onTouchEnd={(t) => {
+          if (touchX === null) return;
+          const touch = t.changedTouches[0];
+          if (touch) {
+            const d = touch.clientX - touchX;
+            if (Math.abs(d) > 45) go(idx + (d < 0 ? 1 : -1));
+          }
+          setTouchX(null);
+        }}
       >
         <FloralFrame />
-        <div key={idx} className="events-slide" aria-live="polite">
-          <p className="events-eyebrow ev-step" style={{ animationDelay: "0ms" }}>The Wedding Celebrations</p>
-          <div className="events-illus ev-step" style={{ animationDelay: "60ms" }}><EventIcon icon={e.icon} /></div>
-          <h3 className="events-title ev-step" style={{ animationDelay: "200ms" }}>{e.name}</h3>
-          <p className="events-when ev-step" style={{ animationDelay: "340ms" }}>{e.date} · {e.time}</p>
-          <p className="events-venue ev-step" style={{ animationDelay: "480ms" }}>{e.venue}<br /><span>{venueData.name}, {weddingData.city}</span></p>
-          {(e.dressCode || e.notes) && (
-            <p className="events-note ev-step" style={{ animationDelay: "620ms" }}>
-              {e.dressCode && <strong>Dress code: {e.dressCode}. </strong>}{e.notes}
-            </p>
-          )}
-        </div>
+        {e && (
+          <div key={idx} className="events-slide" aria-live="polite">
+            <p className="events-eyebrow ev-step" style={{ animationDelay: "0ms" }}>The Wedding Celebrations</p>
+            <div className="events-illus ev-step" style={{ animationDelay: "60ms" }}><EventIcon icon={e.icon} /></div>
+            <h3 className="events-title ev-step" style={{ animationDelay: "200ms" }}>{e.name}</h3>
+            <p className="events-when ev-step" style={{ animationDelay: "340ms" }}>{e.date} · {e.time}</p>
+            <p className="events-venue ev-step" style={{ animationDelay: "480ms" }}>{e.venue}<br /><span>{venueData.name}, {weddingData.city}</span></p>
+            {(e.dressCode || e.notes) && (
+              <p className="events-note ev-step" style={{ animationDelay: "620ms" }}>
+                {e.dressCode && <strong>Dress code: {e.dressCode}. </strong>}{e.notes}
+              </p>
+            )}
+          </div>
+        )}
         <div className="events-nav">
           <button aria-label="Previous event" onClick={() => go(idx - 1)}>‹</button>
           {eventsData.map((ev, i) => (
