@@ -2,7 +2,6 @@ import { useCallback, useState } from "react";
 import { contactsData, eventsData, galleryData, storyData, venueData, weddingData } from "@/data/wedding";
 import { Heart, Leaf, Mail, MessageCircle, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useCountdown } from "@/hooks/useCountdown";
 import { Corner, Modal, Reveal, Section, SectionHeading, Sprig } from "@/components/ui/vintage";
 import welcomeFrame from "@/assets/welcome-ornate-frame.jpg";
 import thankYouCouple from "@/assets/thank-you-couple.png";
@@ -183,44 +182,7 @@ export function CoupleSection() {
 
 export { WeddingEvents as EventsSection } from "./WeddingEvents";
 
-function calendarUrl() {
-  const start = new Date(weddingData.weddingDate);
-  const end = new Date(start.getTime() + 5 * 3600000);
-  const f = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
-  const p = new URLSearchParams({
-    action: "TEMPLATE",
-    text: `Wedding of ${weddingData.brideName} & ${weddingData.groomName}`,
-    dates: `${f(start)}/${f(end)}`,
-    location: `${venueData.name}, ${venueData.address}`,
-  });
-  return `https://calendar.google.com/calendar/render?${p}`;
-}
-
-export function CountdownSection() {
-  const t = useCountdown(weddingData.weddingDate);
-  return (
-    <section id="date" className="invitation-paper-band border-y border-gold/30 px-5 py-20 @md:py-28">
-      <SectionHeading eyebrow="Save the Date" title={weddingData.displayDate} />
-      <Reveal className="mx-auto max-w-2xl text-center">
-        {t?.done ? (
-          <p className="font-script text-5xl">Today, we celebrate!</p>
-        ) : (
-          <div className="grid grid-cols-4 gap-3 @md:gap-6" aria-live="polite">
-            {(["days", "hours", "minutes", "seconds"] as const).map((k) => (
-              <div key={k} className="paper frame-fine py-6">
-                <div className="font-display text-4xl tabular-nums @md:text-6xl">{t ? String(t[k]).padStart(2, "0") : "--"}</div>
-                <div className="label-caps mt-1 text-[0.55rem] text-muted-foreground @md:text-xs">{k}</div>
-              </div>
-            ))}
-          </div>
-        )}
-        <a href={calendarUrl()} target="_blank" rel="noreferrer" className="label-caps mt-10 inline-block bg-gold px-8 py-4 text-noir transition-colors hover:bg-gold-light">
-          Add to calendar
-        </a>
-      </Reveal>
-    </section>
-  );
-}
+export { WeddingCountdown as CountdownSection } from "./WeddingCountdown";
 
 export function GallerySection() {
   const [idx, setIdx] = useState<number | null>(null);
