@@ -293,6 +293,25 @@ html, body { height: 100%; overflow: hidden; }
 /* overlays fill the screen area, not the bezel */
 .device-shell .fixed.inset-0 { inset: 10px; border-radius: 34px; overflow: hidden; }
 @media (max-width: 500px) { .device-shell .fixed.inset-0 { inset: 0; border-radius: 0; } }
+/* Countdown-only engraved plaque and botanical accents. */
+.countdown-section { padding: 56px 14px 52px; text-align: center; }
+.countdown-title { font-family: var(--font-script); font-size: 44px; font-weight: 400; line-height: 1.15; }
+.countdown-date { margin-top: 16px; font-family: var(--font-display); font-size: 12px; line-height: 1.7; color: var(--muted-foreground); }
+.countdown-plaque { position: relative; width: 100%; max-width: 360px; aspect-ratio: 360 / 230; margin: 38px auto 28px; display: grid; place-items: center; }
+.countdown-frame { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--gold); pointer-events: none; }
+.countdown-florals { position: absolute; left: 50%; width: 48%; height: auto; transform: translateX(-50%); pointer-events: none; }
+.countdown-florals-top { top: -10%; }
+.countdown-florals-bottom { bottom: -10%; transform: translateX(-50%) rotate(180deg); }
+.countdown-values { position: relative; width: 79%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.countdown-unit { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+.countdown-unit:not(:last-child)::after { content: ":"; position: absolute; right: -3px; top: 0; font-family: var(--font-display); font-size: 30px; line-height: 1.3; color: var(--gold); }
+.countdown-number { font-family: var(--font-display); font-size: 30px; line-height: 1.3; color: var(--heading); font-variant-numeric: tabular-nums; }
+.countdown-label { font-family: var(--font-label); font-size: 8px; line-height: 1.5; text-transform: uppercase; letter-spacing: 0; color: var(--muted-foreground); }
+.countdown-celebration { position: relative; max-width: 75%; font-family: var(--font-script); font-size: 32px; color: var(--heading); }
+.countdown-sprig { width: 76px; margin: 0 auto 22px; }
+.countdown-calendar { height: 42px; padding: 0 22px; border-color: var(--gold); border-radius: 4px; background: transparent; color: var(--heading); font-family: var(--font-label); font-size: 11px; letter-spacing: 0; }
+.countdown-calendar:hover { background: var(--secondary); color: var(--heading); }
+@container (max-width: 340px) { .countdown-number, .countdown-unit:not(:last-child)::after { font-size: 25px; } .countdown-title { font-size: 40px; } .countdown-label { font-size: 7px; } }
 /* Events-only ink is drawn directly on the continuous shared paper. */
 .events-section { --event-ink: oklch(0.45 0.16 25); padding: 56px 12px 48px; color: var(--event-ink); }
 .events-carousel { max-width: 360px; margin: 0 auto; text-align: center; touch-action: pan-y; }
