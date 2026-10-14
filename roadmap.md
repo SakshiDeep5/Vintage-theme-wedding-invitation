@@ -1,5 +1,5 @@
 # Tasks
-- [ ] Match only Gallery to the supplied heart-shaped album reference and verify photo navigation and narrow-screen fit.
+- [x] Match only Gallery to the supplied heart-shaped album reference and verify photo navigation and narrow-screen fit.
 - [x] Adapt the reference countdown with the approved heading and verify live updates and narrow-screen fit.
 - [x] Redesign only Events with an integrated botanical frame, transparent PNG illustrations, and navigation beneath; verify every slide on desktop and mobile.
 - [x] Recreate the reference thank-you section with the invitation's names and date, and verify it in the device frame.
