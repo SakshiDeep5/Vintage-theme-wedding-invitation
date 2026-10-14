@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { contactsData, eventsData, galleryData, storyData, venueData, weddingData } from "@/data/wedding";
+import { contactsData, eventsData, storyData, venueData, weddingData } from "@/data/wedding";
 import { Heart, Leaf, Mail, MessageCircle, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Corner, Modal, Reveal, Section, SectionHeading, Sprig } from "@/components/ui/vintage";
@@ -184,46 +184,7 @@ export { WeddingEvents as EventsSection } from "./WeddingEvents";
 
 export { WeddingCountdown as CountdownSection } from "./WeddingCountdown";
 
-export function GallerySection() {
-  const [idx, setIdx] = useState<number | null>(null);
-  const close = useCallback(() => setIdx(null), []);
-  const n = galleryData.length;
-  const go = (d: number) => setIdx((i) => (i === null ? i : (i + d + n) % n));
-  return (
-    <Section id="gallery" className="max-w-6xl">
-      <SectionHeading eyebrow="Our Album" title="Moments We Keep" />
-      <div className="columns-2 gap-4 @md:columns-3 @md:gap-6">
-        {galleryData.map((g, i) => (
-          <Reveal key={i} delay={(i % 3) * 120} className={`mb-4 break-inside-avoid @md:mb-6 ${i % 3 === 1 ? "@md:mt-10" : ""}`}>
-            <button onClick={() => setIdx(i)} className="paper block w-full p-2 pb-8 text-left transition-transform hover:-rotate-1" aria-label={`Open photo: ${g.caption}`}>
-              <img src={g.src} alt={g.alt} loading="lazy" className="vintage-photo w-full" />
-              <span className="mt-2 block text-center font-display italic text-muted-foreground">{g.caption}</span>
-            </button>
-          </Reveal>
-        ))}
-      </div>
-      <Modal open={idx !== null} onClose={close} label="Photo viewer">
-        {idx !== null && (
-          <div
-            className="paper p-3 pb-4"
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight") go(1);
-              if (e.key === "ArrowLeft") go(-1);
-            }}
-          >
-            <img src={galleryData[idx]!.src} alt={galleryData[idx]!.alt} className="vintage-photo max-h-[70vh] w-full object-contain" />
-            <div className="mt-3 flex items-center justify-between">
-              <button onClick={() => go(-1)} className="label-caps px-3 py-2 hover:text-gold">← Prev</button>
-              <span className="font-display italic">{galleryData[idx]!.caption}</span>
-              <button onClick={() => go(1)} className="label-caps px-3 py-2 hover:text-gold">Next →</button>
-            </div>
-            <button onClick={close} className="label-caps mx-auto mt-2 block text-muted-foreground hover:text-gold">Close</button>
-          </div>
-        )}
-      </Modal>
-    </Section>
-  );
-}
+export { WeddingGallery as GallerySection } from "./WeddingGallery";
 
 export function VenueSection() {
   const q = encodeURIComponent(venueData.mapQuery);
