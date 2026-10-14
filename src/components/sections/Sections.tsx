@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useState, type CSSProperties } from "react";
 import { contactsData, eventsData, storyData, venueData, weddingData } from "@/data/wedding";
 import { Heart, Leaf, Mail, MessageCircle, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -330,7 +330,7 @@ function RsvpHearts() {
         <Heart
           key={i}
           className="rsvp-heart-pop"
-          style={{ left: h.left, animationDelay: h.delay, width: h.size, height: h.size, "--heart-drift": h.drift } as React.CSSProperties}
+          style={{ left: h.left, animationDelay: h.delay, width: h.size, height: h.size, "--heart-drift": h.drift } as CSSProperties}
           strokeWidth={1.4}
           fill="currentColor"
         />
