@@ -216,91 +216,126 @@ export function VenueSection() {
 }
 
 export function RSVPSection({ guest }: { guest: string }) {
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
-  const [error, setError] = useState("");
-  const [attending, setAttending] = useState<"yes" | "no" | "">("");
-
-  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (status === "sending" || status === "done") return;
-    const fd = new FormData(e.currentTarget);
-    const name = String(fd.get("name") || "").trim();
-    if (!name) return setError("Please share your name.");
-    if (!attending) return setError("Please let us know if you can attend.");
-    const count = Number(fd.get("count"));
-    if (attending === "yes" && (!count || count < 1 || count > 10)) return setError("Please enter between 1 and 10 guests.");
-    setError("");
-    setStatus("sending");
-    // Demo only: responses are not saved anywhere yet.
-    await new Promise((r) => setTimeout(r, 1200));
-    setStatus("done");
-  };
-
-  const field = "w-full border-0 border-b border-gold bg-transparent px-1 py-2 font-body focus:border-gold focus:outline-none focus:ring-0";
-
+  const [accepted, setAccepted] = useState(false);
   return (
-    <Section id="rsvp" className="max-w-2xl">
-      <SectionHeading eyebrow="Kindly Reply" title="Will You Join Us?" />
-      <Reveal className="paper frame-fine relative px-8 py-12 @md:px-14">
-        {status === "done" ? (
-          <div className="py-10 text-center">
-            <p className="font-script text-5xl">Thank you</p>
-            <p className="mt-4 text-muted-foreground">
-              {attending === "yes" ? "We can't wait to celebrate with you." : "You'll be missed — thank you for letting us know."}
-            </p>
-          </div>
-        ) : (
-          <form onSubmit={submit} noValidate className="space-y-7">
-            <label className="block">
-              <span className="label-caps text-gold">Your name *</span>
-              <input name="name" defaultValue={guest === "Guest" ? "" : guest} className={field} autoComplete="name" />
-            </label>
-            <fieldset>
-              <legend className="label-caps text-gold">Attendance *</legend>
-              <div className="mt-3 grid grid-cols-2 gap-3">
-                {[["yes", "Joyfully accept"], ["no", "Regretfully decline"]].map(([v, l]) => (
-                  <button
-                    type="button"
-                    key={v}
-                    aria-pressed={attending === v}
-                    onClick={() => setAttending(v as "yes" | "no")}
-                    className={`border px-3 py-3 font-display text-lg italic transition-colors ${attending === v ? "border-gold bg-gold text-noir" : "border-gold/60 hover:border-gold"}`}
-                  >
-                    {l}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-            {attending === "yes" && (
-              <div className="grid gap-7 @sm:grid-cols-2">
-                <label className="block">
-                  <span className="label-caps text-gold">Number of guests *</span>
-                  <input name="count" type="number" min={1} max={10} defaultValue={1} className={field} />
-                </label>
-                <label className="block">
-                  <span className="label-caps text-gold">Meal preference</span>
-                  <select name="meal" className={field}>
-                    <option>Vegetarian</option>
-                    <option>Jain</option>
-                    <option>Vegan</option>
-                    <option>Non-vegetarian</option>
-                  </select>
-                </label>
-              </div>
-            )}
-            <label className="block">
-              <span className="label-caps text-gold">A note for the couple</span>
-              <textarea name="message" rows={3} className={field} />
-            </label>
-            {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-            <button disabled={status === "sending"} className="label-caps w-full bg-gold py-4 text-noir transition-colors hover:bg-gold-light disabled:opacity-60">
-              {status === "sending" ? "Sending…" : "Send RSVP"}
-            </button>
-            <p className="text-center text-xs italic text-muted-foreground">Preview mode — responses are not saved yet.</p>
-          </form>
-        )}
+    <Section id="rsvp" className="rsvp-section max-w-2xl">
+      <Reveal className="rsvp-card">
+        <RsvpButterfly className="rsvp-butterfly rsvp-butterfly-top" />
+        <RsvpButterfly className="rsvp-butterfly rsvp-butterfly-bottom" />
+        <div className="rsvp-inner">
+          <RsvpBow className="rsvp-bow" />
+          <h2 className="rsvp-title font-script">Confirm Your Attendance</h2>
+          <RsvpEnvelope className="rsvp-envelope" />
+          {accepted ? (
+            <div className="rsvp-thanks">
+              <p className="rsvp-thanks-script font-script">Thank you!</p>
+              <p className="rsvp-message">
+                We can't wait to celebrate with you{guest !== "Guest" ? `, ${guest}` : ""}.
+              </p>
+              <RsvpHearts />
+            </div>
+          ) : (
+            <>
+              <p className="rsvp-message">
+                We hope to count on your presence on this day so special to us.
+              </p>
+              <button type="button" className="rsvp-accept" onClick={() => setAccepted(true)}>
+                Accept Invitation
+              </button>
+            </>
+          )}
+        </div>
+        <RsvpSprig className="rsvp-sprig" />
       </Reveal>
     </Section>
+  );
+}
+
+function RsvpEnvelope({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 150 130" className={className} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="38" y="14" width="72" height="56" rx="2" transform="rotate(-4 74 42)" />
+      <path d="M20 58 L108 50 L116 112 L28 120 Z" />
+      <path d="M20 58 L66 90 L108 50" />
+      <path d="M28 120 L62 82 M116 112 L74 84" />
+      <g className="rsvp-envelope-bow">
+        <path d="M66 90 C56 80 44 82 46 92 C48 100 60 98 66 90 Z" />
+        <path d="M66 90 C76 80 88 82 86 92 C84 100 72 98 66 90 Z" />
+        <circle cx="66" cy="90" r="3.2" />
+        <path d="M64 93 C58 104 52 110 46 114 M68 93 C74 104 80 110 86 114" />
+      </g>
+    </svg>
+  );
+}
+
+function RsvpBow({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 60 44" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M30 14 C20 4 8 8 12 18 C15 25 26 22 30 14 Z" />
+      <path d="M30 14 C40 4 52 8 48 18 C45 25 34 22 30 14 Z" />
+      <circle cx="30" cy="14" r="3" />
+      <path d="M28 17 C24 28 20 34 14 40 M32 17 C36 28 40 34 46 40" />
+    </svg>
+  );
+}
+
+function RsvpButterfly({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 90 80" className={className} fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M45 30 C30 4 6 8 12 30 C16 44 36 42 45 30 Z" />
+      <path d="M45 30 C60 4 84 8 78 30 C74 44 54 42 45 30 Z" />
+      <path d="M45 34 C34 50 18 52 22 64 C26 74 42 62 45 44 Z" />
+      <path d="M45 34 C56 50 72 52 68 64 C64 74 48 62 45 44 Z" />
+      <path d="M45 26 L45 52" />
+      <path d="M45 26 C42 20 38 16 34 14 M45 26 C48 20 52 16 56 14" />
+    </svg>
+  );
+}
+
+function RsvpSprig({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 120 90" className={className} fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10 80 C40 60 80 40 112 12" />
+      <g fill="currentColor" fillOpacity="0.16">
+        <path d="M34 66 C44 56 54 58 50 68 C44 74 36 72 34 66Z" />
+        <path d="M60 50 C70 40 80 42 76 52 C70 58 62 56 60 50Z" />
+        <path d="M86 32 C96 22 106 24 102 34 C96 40 88 38 86 32Z" />
+      </g>
+      <circle cx="26" cy="76" r="2.4" fill="currentColor" fillOpacity="0.4" stroke="none" />
+      <circle cx="52" cy="58" r="2.4" fill="currentColor" fillOpacity="0.4" stroke="none" />
+      <circle cx="78" cy="40" r="2.4" fill="currentColor" fillOpacity="0.4" stroke="none" />
+    </svg>
+  );
+}
+
+const rsvpHeartBursts = [
+  { left: "8%", delay: "0ms", size: 18, drift: "-14px" },
+  { left: "18%", delay: "120ms", size: 24, drift: "10px" },
+  { left: "28%", delay: "60ms", size: 15, drift: "-8px" },
+  { left: "38%", delay: "200ms", size: 26, drift: "14px" },
+  { left: "48%", delay: "40ms", size: 20, drift: "-12px" },
+  { left: "58%", delay: "160ms", size: 16, drift: "8px" },
+  { left: "68%", delay: "90ms", size: 24, drift: "-16px" },
+  { left: "78%", delay: "240ms", size: 18, drift: "12px" },
+  { left: "88%", delay: "140ms", size: 22, drift: "-10px" },
+  { left: "13%", delay: "300ms", size: 14, drift: "16px" },
+  { left: "53%", delay: "320ms", size: 15, drift: "-18px" },
+  { left: "83%", delay: "360ms", size: 14, drift: "6px" },
+];
+
+function RsvpHearts() {
+  return (
+    <div className="rsvp-hearts" aria-hidden="true">
+      {rsvpHeartBursts.map((h, i) => (
+        <Heart
+          key={i}
+          className="rsvp-heart-pop"
+          style={{ left: h.left, animationDelay: h.delay, width: h.size, height: h.size, "--heart-drift": h.drift } as React.CSSProperties}
+          strokeWidth={1.4}
+          fill="currentColor"
+        />
+      ))}
+    </div>
   );
 }
 
