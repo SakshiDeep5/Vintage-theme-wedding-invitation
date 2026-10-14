@@ -294,6 +294,44 @@ html, body { height: 100%; overflow: hidden; }
 .device-shell .fixed.inset-0 { inset: 10px; border-radius: 34px; overflow: hidden; }
 @media (max-width: 500px) { .device-shell .fixed.inset-0 { inset: 0; border-radius: 0; } }
 /* Countdown-only engraved plaque and botanical accents. */
+.album-section { padding: 64px 16px 60px; border-block: 1px solid var(--border); text-align: center; color: var(--burgundy); scroll-margin-top: 20px; }
+.album-eyebrow { font-family: var(--font-label); font-size: 9px; line-height: 1.8; text-transform: uppercase; letter-spacing: 0; }
+.album-title { margin: 6px 0 14px; font-family: var(--font-script); font-size: 46px; line-height: 1.2; font-weight: 400; }
+.album-carousel { max-width: 360px; margin: 0 auto; touch-action: pan-y; }
+.album-composition { position: relative; width: 100%; padding: 12px 0 0; }
+.album-photo-button { display: block; width: 78%; height: auto; margin: 0 auto; padding: 0; border-radius: 0; background: transparent; color: var(--burgundy); }
+.album-photo-button:hover { background: transparent; color: var(--burgundy); }
+.album-photo { display: block; width: 100%; height: auto; overflow: visible; }
+.album-image { animation: album-appear 550ms ease both; }
+.album-bow { position: absolute; width: 83px; height: 45px; top: 0; left: calc(50% - 41.5px); pointer-events: none; }
+.album-doodle { position: absolute; width: 34px; height: 34px; pointer-events: none; }
+.album-heart { right: 2%; top: 18px; transform: rotate(15deg); }
+.album-coffee { left: 3%; bottom: 18px; transform: rotate(-8deg); }
+.album-camera { right: 2%; bottom: 9px; transform: rotate(8deg); }
+.album-calendar { position: absolute; left: 0; top: 31%; width: 48px; padding: 3px 0; border: 1.5px solid var(--burgundy); border-radius: 2px; transform: rotate(-9deg); font-family: var(--font-display); line-height: 1.25; pointer-events: none; }
+.album-calendar::before, .album-calendar::after { content: ""; position: absolute; top: -7px; width: 4px; height: 10px; border: 1px solid var(--burgundy); border-radius: 3px; }
+.album-calendar::before { left: 10px; } .album-calendar::after { right: 10px; }
+.album-calendar span { display: block; font-size: 8px; } .album-calendar span:first-child { border-bottom: 1px solid var(--burgundy); padding-bottom: 3px; }
+.album-calendar strong { display: block; font-size: 20px; font-weight: 400; padding: 2px 0; }
+.album-play { position: absolute; right: 15%; top: 20px; width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 50%; background: var(--background); color: var(--burgundy); }
+.album-play svg { width: 12px; height: 12px; }
+.album-navigation { display: flex; align-items: center; justify-content: center; gap: 4px; height: 38px; margin-top: -7px; }
+.album-navigation > button { width: 28px; height: 32px; color: var(--burgundy); }
+.album-navigation > button svg { width: 14px; height: 14px; }
+.album-dots { display: flex; }
+.album-dot { width: 25px; height: 32px; padding: 0; color: var(--burgundy); }
+.album-dot span { width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; }
+.album-dot[aria-current="true"] span { background: var(--burgundy); box-shadow: 0 0 0 2px var(--background), 0 0 0 3px var(--burgundy); }
+.album-caption-bow { display: block; width: 38px; height: 21px; margin: 4px auto 8px; }
+.album-caption { min-height: 70px; margin: 0 auto; max-width: 100%; font-family: var(--font-script); font-size: 33px; line-height: 1.3; color: var(--heading); animation: album-appear 450ms ease both; }
+.album-viewer { position: relative; padding: 36px 12px 12px; }
+.album-close { position: absolute; right: 2px; top: 0; }
+.album-full-photo { display: block; max-height: 60svh; width: 100%; object-fit: contain; }
+.album-viewer-navigation { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.album-viewer-navigation p { font-family: var(--font-display); font-size: 13px; }
+@keyframes album-appear { from { opacity: 0; } to { opacity: 1; } }
+@container (max-width: 340px) { .album-calendar { width: 40px; } .album-calendar strong { font-size: 17px; } .album-doodle { width: 28px; height: 28px; } .album-title { font-size: 42px; } .album-caption { font-size: 29px; } }
+@media (prefers-reduced-motion: reduce) { .album-image, .album-caption { animation: none; } }
 .countdown-section { padding: 56px 14px 52px; text-align: center; }
 .countdown-title { font-family: var(--font-script); font-size: 44px; font-weight: 400; line-height: 1.15; }
 .countdown-date { margin-top: 16px; font-family: var(--font-display); font-size: 12px; line-height: 1.7; color: var(--muted-foreground); }

@@ -14,3 +14,4 @@
 - Keep thank-you lettering and couple details as live text around a separate transparent illustration so invitation data stays editable and the shared paper remains visible.
 - Isolate Events presentation in WeddingEvents and its static botanical vector frame; use transparent PNG central illustrations and content-only transitions so the shared paper and other sections remain unchanged.
 - Keep countdown presentation in WeddingCountdown with scoped semantic styles; reuse the existing countdown hook and wedding data so visual changes do not change timer or calendar behavior.
+- Isolate the reference-style album in WeddingGallery with scoped semantic styles and reuse galleryData for both the heart-shaped slideshow and photo viewer, leaving other sections unchanged.
