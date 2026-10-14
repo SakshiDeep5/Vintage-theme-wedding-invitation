@@ -378,3 +378,185 @@ html, body { height: 100%; overflow: hidden; }
 @keyframes event-ink-reveal { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
 @container (max-width: 340px) { .events-slide { padding-left: 48px; padding-right: 48px; gap: 11px; } .events-slide .events-title { font-size: 38px; } .events-when { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .events-slide > * { animation: none; } .events-slide { transition: none; } }
+
+/* ---------- RSVP: reference-style confirm card ---------- */
+.rsvp-section {
+  text-align: center;
+}
+
+.rsvp-card {
+  position: relative;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 34px 18px 30px;
+  border: 1.5px solid var(--burgundy);
+  border-radius: 26px;
+  background: transparent;
+  color: var(--burgundy);
+  overflow: visible;
+}
+
+.rsvp-inner {
+  position: relative;
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  padding: 40px 22px 34px;
+  background: transparent;
+}
+
+.rsvp-bow {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 46px;
+  transform: translateX(-50%) rotate(-6deg);
+  color: var(--burgundy);
+}
+
+.rsvp-title {
+  font-size: 34px;
+  line-height: 1.15;
+  color: var(--burgundy);
+  margin-bottom: 6px;
+}
+
+.rsvp-envelope {
+  width: 108px;
+  margin: 2px auto 4px;
+  display: block;
+  color: var(--burgundy);
+  opacity: 0.9;
+}
+
+.rsvp-message {
+  font-family: var(--font-display, inherit);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--foreground);
+  max-width: 250px;
+  margin: 0 auto 18px;
+}
+
+.rsvp-accept {
+  display: inline-block;
+  padding: 13px 34px;
+  border: none;
+  border-radius: 999px;
+  background: var(--burgundy);
+  color: var(--card);
+  font-family: var(--font-label, inherit);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -8px color-mix(in oklab, var(--burgundy) 55%, transparent);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.rsvp-accept:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px -8px color-mix(in oklab, var(--burgundy) 60%, transparent);
+}
+
+.rsvp-accept:active {
+  transform: translateY(0);
+}
+
+.rsvp-butterfly {
+  position: absolute;
+  width: 58px;
+  color: var(--burgundy);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.rsvp-butterfly-top {
+  top: -30px;
+  right: -16px;
+  transform: rotate(14deg);
+}
+
+.rsvp-butterfly-bottom {
+  bottom: -26px;
+  left: -14px;
+  transform: rotate(-12deg) scaleX(-1);
+}
+
+.rsvp-sprig {
+  position: absolute;
+  bottom: -20px;
+  right: -10px;
+  width: 84px;
+  color: var(--burgundy);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.rsvp-thanks {
+  position: relative;
+  padding: 6px 0 2px;
+}
+
+.rsvp-thanks-script {
+  font-size: 46px;
+  line-height: 1.1;
+  color: var(--burgundy);
+  transform: rotate(-4deg);
+  margin-bottom: 10px;
+  animation: rsvp-thanks-in 500ms ease both;
+}
+
+.rsvp-thanks .rsvp-message {
+  margin-bottom: 0;
+  animation: rsvp-thanks-in 500ms ease 120ms both;
+}
+
+.rsvp-hearts {
+  position: absolute;
+  inset: -30px -10px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.rsvp-heart-pop {
+  position: absolute;
+  bottom: 30%;
+  color: var(--burgundy);
+  opacity: 0;
+  animation: rsvp-heart-pop 1400ms ease-out forwards;
+}
+
+.rsvp-heart-pop:nth-child(even) {
+  color: var(--gold);
+}
+
+@keyframes rsvp-heart-pop {
+  0% { opacity: 0; transform: translate(0, 10px) scale(0.2); }
+  18% { opacity: 1; transform: translate(0, 0) scale(1.15); }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--heart-drift, 0px), -120px) scale(0.9) rotate(12deg); }
+}
+
+@keyframes rsvp-thanks-in {
+  from { opacity: 0; transform: translateY(10px) rotate(-4deg) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) rotate(-4deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-heart-pop,
+  .rsvp-thanks-script,
+  .rsvp-thanks .rsvp-message {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+  .rsvp-heart-pop {
+    opacity: 0.9;
+    transform: none;
+  }
+}
+
+@container (max-width: 340px) {
+  .rsvp-title { font-size: 29px; }
+  .rsvp-envelope { width: 92px; }
+  .rsvp-inner { padding: 34px 16px 28px; }
+}
