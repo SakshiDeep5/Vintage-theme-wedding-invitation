@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Corner, Modal, Reveal, Section, SectionHeading, Sprig } from "@/components/ui/vintage";
 import welcomeFrame from "@/assets/welcome-ornate-frame.jpg";
 import thankYouCouple from "@/assets/thank-you-couple.png";
+import { RsvpButterfly, RsvpFlowerSpray } from "./RsvpBotanicalArt";
 
 export function WelcomeSection({ guest }: { guest: string }) {
   return (
@@ -245,7 +246,7 @@ export function RSVPSection({ guest }: { guest: string }) {
             </>
           )}
         </div>
-        <RsvpSprig className="rsvp-sprig" />
+        <RsvpFlowerSpray className="rsvp-sprig" />
       </Reveal>
     </Section>
   );
@@ -275,35 +276,6 @@ function RsvpBow({ className }: { className: string }) {
       <path d="M30 14 C40 4 52 8 48 18 C45 25 34 22 30 14 Z" />
       <circle cx="30" cy="14" r="3" />
       <path d="M28 17 C24 28 20 34 14 40 M32 17 C36 28 40 34 46 40" />
-    </svg>
-  );
-}
-
-function RsvpButterfly({ className }: { className: string }) {
-  return (
-    <svg viewBox="0 0 90 80" className={className} fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M45 30 C30 4 6 8 12 30 C16 44 36 42 45 30 Z" />
-      <path d="M45 30 C60 4 84 8 78 30 C74 44 54 42 45 30 Z" />
-      <path d="M45 34 C34 50 18 52 22 64 C26 74 42 62 45 44 Z" />
-      <path d="M45 34 C56 50 72 52 68 64 C64 74 48 62 45 44 Z" />
-      <path d="M45 26 L45 52" />
-      <path d="M45 26 C42 20 38 16 34 14 M45 26 C48 20 52 16 56 14" />
-    </svg>
-  );
-}
-
-function RsvpSprig({ className }: { className: string }) {
-  return (
-    <svg viewBox="0 0 120 90" className={className} fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M10 80 C40 60 80 40 112 12" />
-      <g fill="currentColor" fillOpacity="0.16">
-        <path d="M34 66 C44 56 54 58 50 68 C44 74 36 72 34 66Z" />
-        <path d="M60 50 C70 40 80 42 76 52 C70 58 62 56 60 50Z" />
-        <path d="M86 32 C96 22 106 24 102 34 C96 40 88 38 86 32Z" />
-      </g>
-      <circle cx="26" cy="76" r="2.4" fill="currentColor" fillOpacity="0.4" stroke="none" />
-      <circle cx="52" cy="58" r="2.4" fill="currentColor" fillOpacity="0.4" stroke="none" />
-      <circle cx="78" cy="40" r="2.4" fill="currentColor" fillOpacity="0.4" stroke="none" />
     </svg>
   );
 }
