@@ -1,4 +1,5 @@
 # Tasks
+
 - [ ] Improve only the RSVP butterfly and flower illustrations, preserving its acceptance flow.
 - [ ] Add a reference-style Family section directly after Gallery and verify both updates inside the device frame.
 - [x] Match only Gallery to the supplied heart-shaped album reference and verify photo navigation and narrow-screen fit.

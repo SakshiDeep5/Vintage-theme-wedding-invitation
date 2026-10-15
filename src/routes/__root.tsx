@@ -78,9 +78,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Aarohi & Vihaan — Wedding Invitation" },
+      { title: "Vintage Wedding Invitation" },
       { name: "description", content: "A vintage wedding invitation for Aarohi & Vihaan." },
       { property: "og:type", content: "website" },
+      { property: "og:title", content: "Vintage Wedding Invitation" },
+      { property: "og:description", content: "A vintage wedding invitation for Aarohi & Vihaan." },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

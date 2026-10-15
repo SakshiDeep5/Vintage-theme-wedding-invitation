@@ -1,6 +1,14 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
-export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+export function Reveal({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -26,7 +34,14 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
 
 export function Sprig({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 120 40" className={`text-gold ${className}`} fill="none" stroke="currentColor" strokeWidth="0.9" aria-hidden>
+    <svg
+      viewBox="0 0 120 40"
+      className={`text-gold ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="0.9"
+      aria-hidden
+    >
       <path d="M4 20 H116" className="text-gold" stroke="currentColor" strokeWidth="0.6" />
       {[18, 32, 46].map((x) => (
         <g key={x}>
@@ -47,7 +62,14 @@ export function Sprig({ className = "" }: { className?: string }) {
 
 export function Corner({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 60 60" className={`pointer-events-none absolute h-12 w-12 text-gold ${className}`} fill="none" stroke="currentColor" strokeWidth="0.8" aria-hidden>
+    <svg
+      viewBox="0 0 60 60"
+      className={`pointer-events-none absolute h-12 w-12 text-gold ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="0.8"
+      aria-hidden
+    >
       <path d="M4 56 V4 H56" className="text-gold" stroke="currentColor" />
       <path d="M4 30 q14 -4 18 -18 q-14 4 -18 18z" />
       <path d="M30 4 q-4 14 -18 18" />
@@ -66,7 +88,15 @@ export function SectionHeading({ eyebrow, title }: { eyebrow: string; title: str
   );
 }
 
-export function Section({ id, children, className = "" }: { id: string; children: ReactNode; className?: string }) {
+export function Section({
+  id,
+  children,
+  className = "",
+}: {
+  id: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <section id={id} className={`mx-auto max-w-5xl scroll-mt-16 px-5 py-20 @md:py-28 ${className}`}>
       {children}
@@ -74,7 +104,17 @@ export function Section({ id, children, className = "" }: { id: string; children
   );
 }
 
-export function Modal({ open, onClose, label, children }: { open: boolean; onClose: () => void; label: string; children: ReactNode }) {
+export function Modal({
+  open,
+  onClose,
+  label,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  label: string;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -82,16 +122,19 @@ export function Modal({ open, onClose, label, children }: { open: boolean; onClo
     ref.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
-    
+
     return () => {
       window.removeEventListener("keydown", onKey);
-      
+
       prev?.focus();
     };
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-noir/80 p-4 animate-in fade-in" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-noir/80 p-4 animate-in fade-in"
+      onClick={onClose}
+    >
       <div
         ref={ref}
         role="dialog"

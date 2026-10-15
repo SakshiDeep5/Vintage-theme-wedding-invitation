@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -7,7 +8,9 @@
 >
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
+
 <!-- LOVABLE:END -->
+
 - The invitation always renders inside the single shared `DeviceShell` (`.device-shell`) at every viewport; responsive classes use container queries (`@md:`), not viewport breakpoints, because layout width is the shell, not the page.
 - DeviceShell supplies an asset-pointer parchment crop from the welcome artwork through a shared CSS property so every paper surface and opening overlay matches the same source image.
 - Keep Story-specific presentation scoped to its section and semantic CSS classes so reference styling does not alter other invitation sections.

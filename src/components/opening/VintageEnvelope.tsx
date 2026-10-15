@@ -40,7 +40,10 @@ export function VintageEnvelope({ onOpened }: { onOpened: () => void }) {
           className="absolute inset-0 bg-secondary"
           style={{ clipPath: "polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%)" }}
         />
-        <div className="absolute inset-[8px] border border-gold/60" style={{ clipPath: "polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%)" }} />
+        <div
+          className="absolute inset-[8px] border border-gold/60"
+          style={{ clipPath: "polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%)" }}
+        />
         {/* flap */}
         <div
           className={`absolute inset-x-0 top-0 h-[58%] origin-top bg-parchment transition-transform duration-700 ease-in-out [backface-visibility:hidden] ${opening ? "[transform:rotateX(180deg)]" : ""}`}
@@ -54,7 +57,9 @@ export function VintageEnvelope({ onOpened }: { onOpened: () => void }) {
         </span>
       </button>
 
-      <p className={`mt-12 font-display text-xl italic text-muted-foreground transition-opacity ${opening ? "opacity-0" : "animate-fade-rise"}`}>
+      <p
+        className={`mt-12 font-display text-xl italic text-muted-foreground transition-opacity ${opening ? "opacity-0" : "animate-fade-rise"}`}
+      >
         Tap the seal to open your invitation
       </p>
     </div>
