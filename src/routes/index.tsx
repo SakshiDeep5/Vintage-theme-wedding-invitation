@@ -3,7 +3,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { DeviceShell } from "@/components/DeviceShell";
 import { WeddingFamily } from "@/components/sections/WeddingFamily";
-import { OpeningHeartTimeline } from "@/components/sections/OpeningHeartTimeline";
+import { HorizontalHeartTimeline } from "@/components/sections/HorizontalHeartTimeline";
 import {
   ContactSection,
   CountdownSection,
@@ -40,10 +40,9 @@ export const Route = createFileRoute("/")({
 });
 
 const NAV = [
-  ["opening-cover", "Story"],
-  ["journey-timeline", "Timeline"],
-  ["save-the-date", "Date"],
+  ["horizontal-timeline", "Timeline"],
   ["events", "Events"],
+  ["date", "Date"],
   ["gallery", "Gallery"],
   ["family", "Family"],
   ["venue", "Venue"],
@@ -58,7 +57,7 @@ function Index() {
   const handleReplay = () => {
     setReplayKey((prev) => prev + 1);
     document
-      .getElementById("opening-cover")
+      .getElementById("horizontal-timeline")
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -74,14 +73,16 @@ function Index() {
           <button
             onClick={handleReplay}
             className="label-caps text-burgundy/85 hover:text-burgundy transition-colors ml-2"
-            title="Replay opening sequence"
+            title="Replay animated horizontal timeline"
           >
             Replay ✨
           </button>
         </nav>
         <main>
-          {/* Reference video opening layout & heart timeline with cinematic reveal */}
-          <OpeningHeartTimeline key={replayKey} onReplay={handleReplay} />
+          {/* Automatically animated horizontal timeline with traveling heart following video reference */}
+          <section id="horizontal-timeline">
+            <HorizontalHeartTimeline key={replayKey} />
+          </section>
 
           {/* Invitation chapter details & celebrations */}
           <WelcomeSection guest={guestName} />
