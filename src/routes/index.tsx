@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { z } from "zod";
 import { DeviceShell } from "@/components/DeviceShell";
 import { VintageEnvelope } from "@/components/opening/VintageEnvelope";
+import { WeddingFamily } from "@/components/sections/WeddingFamily";
 import {
   ContactSection,
   CountdownSection,
@@ -73,6 +74,7 @@ function Index() {
             <EventsSection />
             <CountdownSection />
             <GallerySection />
+            <WeddingFamily />
             <VenueSection />
             <RSVPSection guest={guestName} />
             <ContactSection />
