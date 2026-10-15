@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { z } from "zod";
 import { DeviceShell } from "@/components/DeviceShell";
-import { VintageEnvelope } from "@/components/opening/VintageEnvelope";
 import { WeddingFamily } from "@/components/sections/WeddingFamily";
+import { OpeningHeartTimeline } from "@/components/sections/OpeningHeartTimeline";
 import {
   ContactSection,
   CountdownSection,
@@ -40,11 +40,12 @@ export const Route = createFileRoute("/")({
 });
 
 const NAV = [
-  ["couple", "Couple"],
-  ["story", "Story"],
+  ["opening-cover", "Story"],
+  ["journey-timeline", "Timeline"],
+  ["save-the-date", "Date"],
   ["events", "Events"],
-  ["date", "Date"],
   ["gallery", "Gallery"],
+  ["family", "Family"],
   ["venue", "Venue"],
   ["rsvp", "RSVP"],
 ];
@@ -52,49 +53,49 @@ const NAV = [
 function Index() {
   const { guest } = Route.useSearch();
   const guestName = guest?.trim() || "Guest";
-  const [opened, setOpened] = useState<boolean | null>(null);
+  const [replayKey, setReplayKey] = useState<number>(0);
 
-  useEffect(() => {
-    setOpened(sessionStorage.getItem("invite-opened") === "1");
-  }, []);
-
-  const handleOpened = () => {
-    sessionStorage.setItem("invite-opened", "1");
-    setOpened(true);
+  const handleReplay = () => {
+    setReplayKey((prev) => prev + 1);
+    document
+      .getElementById("opening-cover")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <DeviceShell>
       <div className="overflow-x-hidden">
-        {opened === false && <VintageEnvelope onOpened={handleOpened} />}
-        {opened && (
-          <>
-            <nav className="sticky top-0 z-40 hidden justify-center gap-8 border-b border-gold/40 bg-background/90 py-4 @md:flex">
-              {NAV.map(([id, l]) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  className="label-caps transition-colors hover:text-gold"
-                >
-                  {l}
-                </a>
-              ))}
-            </nav>
-            <main>
-              <WelcomeSection guest={guestName} />
-              <CoupleSection />
-              <StorySection />
-              <EventsSection />
-              <CountdownSection />
-              <GallerySection />
-              <WeddingFamily />
-              <VenueSection />
-              <RSVPSection guest={guestName} />
-              <ContactSection />
-              <ThankYouSection />
-            </main>
-          </>
-        )}
+        <nav className="sticky top-0 z-40 hidden justify-center gap-6 border-b border-gold/40 bg-background/95 py-3 backdrop-blur-xs @md:flex">
+          {NAV.map(([id, l]) => (
+            <a key={id} href={`#${id}`} className="label-caps transition-colors hover:text-gold">
+              {l}
+            </a>
+          ))}
+          <button
+            onClick={handleReplay}
+            className="label-caps text-burgundy/85 hover:text-burgundy transition-colors ml-2"
+            title="Replay opening sequence"
+          >
+            Replay ✨
+          </button>
+        </nav>
+        <main>
+          {/* Reference video opening layout & heart timeline with cinematic reveal */}
+          <OpeningHeartTimeline key={replayKey} onReplay={handleReplay} />
+
+          {/* Invitation chapter details & celebrations */}
+          <WelcomeSection guest={guestName} />
+          <CoupleSection />
+          <StorySection />
+          <EventsSection />
+          <CountdownSection />
+          <GallerySection />
+          <WeddingFamily />
+          <VenueSection />
+          <RSVPSection guest={guestName} />
+          <ContactSection />
+          <ThankYouSection />
+        </main>
       </div>
     </DeviceShell>
   );

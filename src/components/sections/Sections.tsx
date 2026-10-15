@@ -1,13 +1,19 @@
 import { useCallback, useState, type CSSProperties } from "react";
 import { contactsData, eventsData, storyData, venueData, weddingData } from "@/data/wedding";
-import { Heart, Leaf, Mail, MessageCircle, Phone, X } from "lucide-react";
+import { Heart, Leaf, Mail, MessageCircle, Phone, Play, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Corner, Modal, Reveal, Section, SectionHeading, Sprig } from "@/components/ui/vintage";
 import welcomeFrame from "@/assets/welcome-ornate-frame.jpg";
 import thankYouCouple from "@/assets/thank-you-couple.png";
 import { RsvpButterfly, RsvpFlowerSpray } from "./RsvpBotanicalArt";
 
-export function WelcomeSection({ guest }: { guest: string }) {
+export function WelcomeSection({
+  guest,
+  onWatchVideo,
+}: {
+  guest: string;
+  onWatchVideo?: () => void;
+}) {
   return (
     <section id="welcome" className="welcome-section">
       <div className="welcome-frame">
@@ -33,6 +39,20 @@ export function WelcomeSection({ guest }: { guest: string }) {
           <Sprig className="mx-auto w-24" />
           <p className="welcome-date font-display">{weddingData.displayDate}</p>
           <p className="welcome-eyebrow text-burgundy">{weddingData.city}</p>
+
+          {onWatchVideo && (
+            <div className="mt-2 mb-2">
+              <button
+                type="button"
+                onClick={onWatchVideo}
+                className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/15 px-3 py-1 font-body text-xs font-medium text-espresso transition-all hover:border-gold hover:bg-gold/30 hover:scale-105 active:scale-95"
+              >
+                <Play className="h-3 w-3 fill-gold text-gold" />
+                <span>Watch Animated Video</span>
+              </button>
+            </div>
+          )}
+
           <a href="#story" className="welcome-eyebrow text-muted-foreground">
             Scroll to discover ↓
           </a>
