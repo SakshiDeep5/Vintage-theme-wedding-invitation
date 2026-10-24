@@ -382,7 +382,7 @@ export function OpeningJourney() {
           <p className="opening-card-date label-caps">
             {String(calendar.day).padStart(2, "0")}.{String(calendar.monthLabel === "FEBRUARY" ? 2 : new Date(weddingData.weddingDate).getMonth() + 1).padStart(2, "0")}.{new Date(weddingData.weddingDate).getFullYear()}
             <span className="opening-card-sep">|</span>
-            {weddingData.city.split(",")[0].toUpperCase()}, INDIA
+            {(weddingData.city.split(",")[0] ?? weddingData.city).toUpperCase()}, INDIA
           </p>
           <p className="opening-card-note font-display italic">formal invitation to follow</p>
           {showCard && endpoint && (
