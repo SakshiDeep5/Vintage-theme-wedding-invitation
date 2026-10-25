@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 import { DeviceShell } from "@/components/DeviceShell";
+import { OpeningJourney } from "@/components/sections/OpeningJourney";
 import { WeddingFamily } from "@/components/sections/WeddingFamily";
-import { HorizontalHeartTimeline } from "@/components/sections/HorizontalHeartTimeline";
 import {
   ContactSection,
   CountdownSection,
@@ -40,7 +40,6 @@ export const Route = createFileRoute("/")({
 });
 
 const NAV = [
-  ["horizontal-timeline", "Timeline"],
   ["events", "Events"],
   ["date", "Date"],
   ["gallery", "Gallery"],
@@ -57,7 +56,7 @@ function Index() {
   const handleReplay = () => {
     setReplayKey((prev) => prev + 1);
     document
-      .getElementById("horizontal-timeline")
+      .getElementById("opening")
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -73,16 +72,14 @@ function Index() {
           <button
             onClick={handleReplay}
             className="label-caps text-burgundy/85 hover:text-burgundy transition-colors ml-2"
-            title="Replay animated horizontal timeline"
+            title="Replay the opening flight animation"
           >
             Replay ✨
           </button>
         </nav>
         <main>
-          {/* Automatically animated horizontal timeline with traveling heart following video reference */}
-          <section id="horizontal-timeline">
-            <HorizontalHeartTimeline key={replayKey} />
-          </section>
+          {/* Opening journey: a vintage flight over the world map delivering the save-the-date card */}
+          <OpeningJourney key={replayKey} />
 
           {/* Invitation chapter details & celebrations */}
           <WelcomeSection guest={guestName} />
