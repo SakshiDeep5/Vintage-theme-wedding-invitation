@@ -20,3 +20,4 @@
 - Isolate the reference-style album in WeddingGallery with scoped semantic styles and reuse galleryData for both the heart-shaped slideshow and photo viewer, leaving other sections unchanged.
 - Keep Family presentation in WeddingFamily with scoped styles, deriving parent names from weddingData so the invitation remains consistent.
 - Keep detailed RSVP botanical artwork in RsvpBotanicalArt so decorative changes stay separate from the acceptance flow.
+- Keep the opening flight scene in OpeningJourney with scoped `opening-*` styles and `src/assets/world-map.png`; the scene animates itself (phases, reduced-motion, skip) and no other section may mount or depend on it.
