@@ -55,9 +55,7 @@ function Index() {
 
   const handleReplay = () => {
     setReplayKey((prev) => prev + 1);
-    document
-      .getElementById("opening")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("opening")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (

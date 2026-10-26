@@ -1,422 +1,912 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import gsap from "gsap";
 import { weddingData } from "@/data/wedding";
 import worldMap from "@/assets/world-map.png";
 
 /**
- * Opening journey scene — inspired by a vintage flight invitation:
- * a little plane takes off from a map pin, draws a dashed route that
- * traces a heart across the world map, bursts into floating hearts,
- * then delivers a "Save the Date" calendar card, landing on the day.
+ * Opening flight journey scene:
+ * Inspired by the vintage travel invitation. A small plane takes off from a map pin,
+ * traces a flight route across the world map, completes a beautiful looped heart,
+ * pops with floating heart accents & sparkles, then the stage smoothly shifts
+ * HORIZONTALLY to Scene 2 (Save the Date card), where the plane swoops into the calendar
+ * and circles day 14 with a delicate dashed heart scribble.
  */
 
-const ROUTE_D = [
-  "M 52 596",
-  "C 62 574 76 558 80 536",
-  "C 98 510 116 520 106 542",
-  "C 96 564 64 556 60 528",
-  "C 74 462 116 408 148 372",
-  "C 162 356 176 344 190 332",
-  // heart traced over the map
-  "C 152 302 128 280 130 256",
-  "C 132 234 152 226 166 234",
-  "C 176 240 186 248 190 250",
-  "C 194 248 204 240 214 234",
-  "C 228 226 248 234 250 256",
-  "C 252 280 228 302 190 332",
-  // pull up to the burst point
-  "C 172 300 152 244 164 196",
-  "C 176 152 196 130 218 116",
-].join(" ");
+interface BezierPoint {
+  x: number;
+  y: number;
+}
 
-const BIG_HEART_D =
-  "M12 21.35C6.4 16.9 3 13.4 3 9.6 3 6.5 5.4 4.2 8.2 4.2c1.7 0 3 .9 3.8 2.2.8-1.3 2.1-2.2 3.8-2.2 2.8 0 5.2 2.3 5.2 5.4 0 3.8-3.4 7.3-9 11.75Z";
-const PLANE_D =
-  "M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z";
+interface BezierSegment {
+  p0: BezierPoint;
+  p1: BezierPoint;
+  p2: BezierPoint;
+  p3: BezierPoint;
+}
 
-const FLIGHT_MS = 6200;
-const CONNECT_MS = 1400;
+function bezierPoint(p0: number, p1: number, p2: number, p3: number, t: number): number {
+  const inv = 1 - t;
+  return inv * inv * inv * p0 + 3 * inv * inv * t * p1 + 3 * inv * t * t * p2 + t * t * t * p3;
+}
 
-type Phase = "flight" | "burst" | "card" | "done";
+function bezierDeriv(p0: number, p1: number, p2: number, p3: number, t: number): number {
+  const inv = 1 - t;
+  return 3 * inv * inv * (p1 - p0) + 6 * inv * t * (p2 - p1) + 3 * t * t * (p3 - p2);
+}
 
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+function evalBezierCurve(curves: BezierSegment[], t: number): BezierPoint {
+  if (curves.length === 0) return { x: 0, y: 0 };
+  const n = curves.length;
+  const scaled = Math.min(Math.max(t * n, 0), n - 1e-4);
+  const idx = Math.min(Math.floor(scaled), n - 1);
+  const localT = scaled - idx;
+  const seg = curves[idx];
+  return {
+    x: bezierPoint(seg.p0.x, seg.p1.x, seg.p2.x, seg.p3.x, localT),
+    y: bezierPoint(seg.p0.y, seg.p1.y, seg.p2.y, seg.p3.y, localT),
+  };
+}
 
-// Floating hearts + sparkles scattered over the scene once the route completes
-const SCATTER = [
-  { left: "14%", top: "18%", size: 13, kind: "pink", delay: 0 },
-  { left: "30%", top: "9%", size: 10, kind: "pink", delay: 260 },
-  { left: "52%", top: "14%", size: 16, kind: "pink", delay: 120 },
-  { left: "72%", top: "8%", size: 11, kind: "pink", delay: 420 },
-  { left: "86%", top: "20%", size: 14, kind: "pink", delay: 200 },
-  { left: "22%", top: "34%", size: 18, kind: "rose", delay: 340 },
-  { left: "70%", top: "38%", size: 12, kind: "rose", delay: 90 },
-  { left: "84%", top: "44%", size: 20, kind: "pink", delay: 460 },
-  { left: "12%", top: "58%", size: 15, kind: "rose", delay: 520 },
-  { left: "38%", top: "70%", size: 22, kind: "pink", delay: 160 },
-  { left: "64%", top: "76%", size: 15, kind: "rose", delay: 380 },
-  { left: "84%", top: "66%", size: 12, kind: "pink", delay: 600 },
-  { left: "26%", top: "88%", size: 16, kind: "rose", delay: 240 },
-  { left: "56%", top: "92%", size: 12, kind: "pink", delay: 660 },
-  { left: "48%", top: "5%", size: 12, kind: "spark", delay: 300 },
-  { left: "78%", top: "27%", size: 12, kind: "spark", delay: 540 },
-  { left: "16%", top: "46%", size: 10, kind: "spark", delay: 700 },
-] as const;
+function evalBezierTangent(curves: BezierSegment[], t: number): BezierPoint {
+  if (curves.length === 0) return { x: 1, y: 0 };
+  const n = curves.length;
+  const scaled = Math.min(Math.max(t * n, 0), n - 1e-4);
+  const idx = Math.min(Math.floor(scaled), n - 1);
+  const localT = scaled - idx;
+  const seg = curves[idx];
+  return {
+    x: bezierDeriv(seg.p0.x, seg.p1.x, seg.p2.x, seg.p3.x, localT),
+    y: bezierDeriv(seg.p0.y, seg.p1.y, seg.p2.y, seg.p3.y, localT),
+  };
+}
 
-export function OpeningJourney() {
-  const [phase, setPhase] = useState<Phase>("flight");
-  const [progress, setProgress] = useState(0);
-  const [plane, setPlane] = useState({ x: 52, y: 596, angle: -70 });
-  const [cardPlane, setCardPlane] = useState({ x: 50, y: 0, angle: 90 });
-  const [endpoint, setEndpoint] = useState<{ x: number; y: number } | null>(null);
-  const [connProgress, setConnProgress] = useState(0);
+function buildSvgPathFromCurves(curves: BezierSegment[], t: number): string {
+  if (curves.length === 0 || t <= 0) return "";
+  const first = curves[0];
+  let d = `M ${first.p0.x.toFixed(1)} ${first.p0.y.toFixed(1)}`;
+  const n = curves.length;
+  const scaled = Math.min(Math.max(t * n, 0), n);
+  const fullSegs = Math.min(Math.floor(scaled), n - 1);
+  const frac = scaled - fullSegs;
 
-  const routeRef = useRef<SVGPathElement>(null);
-  const routeLen = useRef(1);
-  const connRef = useRef<SVGPathElement>(null);
-  const cardRef = useRef<HTMLDivElement>(null);
-  const targetRef = useRef<HTMLSpanElement>(null);
-  const rafRef = useRef<number | null>(null);
-  const timerRef = useRef<number[]>([]);
-
-  const calendar = useMemo(() => {
-    const date = new Date(weddingData.weddingDate);
-    const year = date.getFullYear();
-    const month = date.getMonth();
-    const firstWeekday = new Date(year, month, 1).getDay();
-    const days = new Date(year, month + 1, 0).getDate();
-    const cells: (number | null)[] = [
-      ...Array.from({ length: firstWeekday }, () => null),
-      ...Array.from({ length: days }, (_, i) => i + 1),
-    ];
-    return {
-      monthLabel: date
-        .toLocaleString("en-US", { month: "long" })
-        .toUpperCase(),
-      cells,
-      day: date.getDate(),
-    };
-  }, []);
-
-  const finish = useCallback((at: Phase) => {
-    if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    rafRef.current = null;
-    timerRef.current.forEach((t) => window.clearTimeout(t));
-    timerRef.current = [];
-    setProgress(1);
-    setPhase(at);
-  }, []);
-
-  const skip = useCallback(() => {
-    if (phase !== "flight" && phase !== "burst") return;
-    finish("done");
-  }, [phase, finish]);
-
-  // Reduced motion: present the finished scene immediately
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      finish("done");
-      return;
+  for (let i = 0; i < fullSegs; i++) {
+    const seg = curves[i];
+    for (let step = 1; step <= 16; step++) {
+      const u = step / 16;
+      const x = bezierPoint(seg.p0.x, seg.p1.x, seg.p2.x, seg.p3.x, u);
+      const y = bezierPoint(seg.p0.y, seg.p1.y, seg.p2.y, seg.p3.y, u);
+      d += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
     }
-    const started = performance.now();
-    const step = (now: number) => {
-      const t = Math.min(1, (now - started) / FLIGHT_MS);
-      const p = easeInOut(t);
-      setProgress(p);
-      const path = routeRef.current;
-      if (path) {
-        const len = routeLen.current || path.getTotalLength();
-        const pt = path.getPointAtLength(len * p);
-        const ahead = path.getPointAtLength(Math.min(len, len * p + 2));
-        const angle = (Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 180) / Math.PI;
-        setPlane({ x: pt.x, y: pt.y, angle: angle + 90 });
-      }
-      if (t < 1) {
-        rafRef.current = requestAnimationFrame(step);
-      } else {
-        setPhase("burst");
-        timerRef.current.push(
-          window.setTimeout(() => setPhase("card"), 1200),
-        );
-      }
-    };
-    rafRef.current = requestAnimationFrame(step);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      timerRef.current.forEach((t) => window.clearTimeout(t));
-    };
-  }, [finish]);
+  }
 
-  // Measure route length once available
-  useEffect(() => {
-    const path = routeRef.current;
-    if (path) routeLen.current = path.getTotalLength();
-  }, []);
+  const active = curves[fullSegs];
+  const steps = Math.max(2, Math.floor(frac * 20));
+  for (let step = 1; step <= steps; step++) {
+    const u = (step / steps) * frac;
+    const x = bezierPoint(active.p0.x, active.p1.x, active.p2.x, active.p3.x, u);
+    const y = bezierPoint(active.p0.y, active.p1.y, active.p2.y, active.p3.y, u);
+    d += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+  }
+  return d;
+}
 
-  // Once the card is visible, find the wedding day cell and fly the connector
-  useEffect(() => {
-    if (phase !== "card" && phase !== "done") return;
-    let alive = true;
-    const measure = window.setTimeout(() => {
-      const card = cardRef.current;
-      const target = targetRef.current;
-      if (!alive || !card || !target) return;
-      const cr = card.getBoundingClientRect();
-      const tr = target.getBoundingClientRect();
-      setEndpoint({
-        x: ((tr.left + tr.width / 2 - cr.left) / cr.width) * 100,
-        y: ((tr.top + tr.height / 2 - cr.top) / cr.height) * 100,
-      });
-    }, phase === "card" ? 700 : 60);
-    timerRef.current.push(measure);
-    return () => {
-      alive = false;
-      window.clearTimeout(measure);
-    };
-  }, [phase]);
+const RAW_SEGMENTS: BezierSegment[] = [
+  { p0: { x: 70, y: 645 }, p1: { x: 100, y: 645 }, p2: { x: 130, y: 600 }, p3: { x: 150, y: 550 } },
+  { p0: { x: 150, y: 550 }, p1: { x: 175, y: 490 }, p2: { x: 80, y: 480 }, p3: { x: 105, y: 545 } },
+  {
+    p0: { x: 105, y: 545 },
+    p1: { x: 125, y: 600 },
+    p2: { x: 200, y: 500 },
+    p3: { x: 250, y: 420 },
+  },
+  {
+    p0: { x: 250, y: 420 },
+    p1: { x: 180, y: 350 },
+    p2: { x: 130, y: 250 },
+    p3: { x: 200, y: 250 },
+  },
+  {
+    p0: { x: 200, y: 250 },
+    p1: { x: 230, y: 250 },
+    p2: { x: 245, y: 290 },
+    p3: { x: 250, y: 310 },
+  },
+  {
+    p0: { x: 250, y: 310 },
+    p1: { x: 255, y: 290 },
+    p2: { x: 270, y: 250 },
+    p3: { x: 300, y: 250 },
+  },
+  {
+    p0: { x: 300, y: 250 },
+    p1: { x: 370, y: 250 },
+    p2: { x: 320, y: 350 },
+    p3: { x: 250, y: 420 },
+  },
+  {
+    p0: { x: 250, y: 420 },
+    p1: { x: 200, y: 470 },
+    p2: { x: 330, y: 480 },
+    p3: { x: 380, y: 380 },
+  },
+  {
+    p0: { x: 380, y: 380 },
+    p1: { x: 430, y: 280 },
+    p2: { x: 440, y: 170 },
+    p3: { x: 440, y: 100 },
+  },
+];
 
-  // Animate the connector once its endpoint is known
-  useEffect(() => {
-    if (!endpoint || (phase !== "card" && phase !== "done")) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setConnProgress(1);
-      return;
-    }
-    const path = connRef.current;
-    if (!path) return;
-    const len = path.getTotalLength();
-    const started = performance.now();
-    const step = (now: number) => {
-      const t = Math.min(1, (now - started) / CONNECT_MS);
-      const p = easeInOut(t);
-      setConnProgress(p);
-      const pt = path.getPointAtLength(len * p);
-      const ahead = path.getPointAtLength(Math.min(len, len * p + 0.6));
-      const angle = (Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 180) / Math.PI;
-      setCardPlane({ x: pt.x, y: pt.y, angle: angle + 90 });
-      if (t < 1) rafRef.current = requestAnimationFrame(step);
-      else setPhase("done");
-    };
-    rafRef.current = requestAnimationFrame(step);
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [endpoint, phase]);
+function scaleSegment(seg: BezierSegment, sx: number, sy: number, ox = 0, oy = 0): BezierSegment {
+  return {
+    p0: { x: seg.p0.x * sx + ox, y: seg.p0.y * sy + oy },
+    p1: { x: seg.p1.x * sx + ox, y: seg.p1.y * sy + oy },
+    p2: { x: seg.p2.x * sx + ox, y: seg.p2.y * sy + oy },
+    p3: { x: seg.p3.x * sx + ox, y: seg.p3.y * sy + oy },
+  };
+}
 
-  const connD = useMemo(() => {
-    if (!endpoint) return "";
-    const { x, y } = endpoint;
-    return `M 58 -2 C 58 ${Math.max(10, y * 0.4)}, ${x} ${Math.max(14, y * 0.55)}, ${x} ${y - 5.5}`;
-  }, [endpoint]);
+const PLANE_SVG_PATH =
+  "M 61.1,1.5 L 63.6,3.5 L 64.8,7.3 L 66.1,10.9 L 66.6,15.5 L 69.2,17.5 L 68.1,20.7 L 68.6,25.3 L 69.2,29.8 L 72.4,31.1 L 72.1,34.9 L 70.9,38.2 L 71.5,42.7 L 73.4,45.6 L 76.7,46.7 L 79.9,47.8 L 83.1,49.1 L 87.0,49.3 L 90.2,50.5 L 93.4,51.6 L 96.7,52.7 L 99.2,54.7 L 101.2,57.6 L 98.3,59.5 L 94.6,60.7 L 90.7,60.5 L 87.4,59.3 L 84.2,58.2 L 80.3,57.8 L 77.1,56.7 L 73.8,55.6 L 70.0,55.3 L 68.0,57.8 L 66.0,60.4 L 64.9,63.6 L 63.6,66.9 L 60.7,67.2 L 57.8,69.1 L 55.7,71.7 L 53.8,74.3 L 54.1,77.3 L 50.4,78.5 L 48.4,81.1 L 46.4,83.6 L 44.4,86.2 L 41.6,88.1 L 39.2,87.6 L 40.3,84.5 L 42.4,81.9 L 43.5,78.7 L 45.5,76.1 L 46.6,72.9 L 48.6,70.3 L 50.6,67.7 L 51.8,64.5 L 53.8,61.9 L 54.9,58.7 L 56.9,56.1 L 57.2,52.2 L 54.0,51.1 L 50.7,49.9 L 47.6,48.7 L 43.6,48.4 L 40.4,47.3 L 37.1,46.2 L 33.3,45.9 L 30.0,44.7 L 26.8,43.6 L 22.9,43.3 L 20.1,45.1 L 18.0,47.7 L 16.0,50.3 L 14.0,52.9 L 11.1,54.8 L 9.0,55.8 L 11.0,53.3 L 12.2,50.0 L 14.1,47.5 L 15.3,44.2 L 16.4,41.0 L 13.9,39.0 L 11.3,37.0 L 10.9,33.9 L 14.7,32.7 L 19.2,32.2 L 20.4,28.9 L 19.8,24.4 L 20.2,20.5 L 19.5,15.9 L 21.3,17.3 L 22.5,20.9 L 23.1,25.5 L 24.2,29.2 L 24.7,32.2 L 27.2,34.2 L 30.5,35.4 L 34.4,35.7 L 37.6,36.9 L 40.8,38.0 L 44.7,38.3 L 47.9,39.5 L 51.1,40.6 L 55.1,40.9 L 58.3,42.0 L 61.1,40.2 L 60.6,35.6 L 60.9,31.7 L 61.2,27.8 L 60.7,23.2 L 60.9,19.3 L 61.2,15.4 L 60.7,10.9 L 61.0,6.9 L 60.4,2.4 Z";
 
-  const showCard = phase === "card" || phase === "done";
-  const showBurst = phase === "burst" || showCard;
-  const routeOffset = (routeLen.current ?? 1) * (1 - progress);
+function HeartShower() {
+  const hearts = useMemo(
+    () =>
+      Array.from({ length: 44 }, (_, i) => {
+        const left = (((i * 19.7 + (i % 7) * 13.3) % 96) + Math.random() * 3).toFixed(1);
+        const sizes = [10, 14, 18, 22, 26, 32, 12, 16, 20, 24, 30, 11, 15, 19, 23, 28];
+        const size = sizes[i % sizes.length] ?? 20;
+        const colors = ["var(--burgundy)", "#F06292", "#FFA4B6", "#E2849C", "var(--gold)"];
+        return {
+          id: i,
+          left,
+          size,
+          delay: (i * 0.07 + Math.random() * 0.08).toFixed(2),
+          duration: (2.8 + (42 - size) * 0.08 + Math.random() * 0.6).toFixed(2),
+          sway: Math.floor((Math.random() - 0.5) * 90),
+          rot1: Math.floor((Math.random() - 0.5) * 60),
+          rot2: Math.floor((Math.random() - 0.5) * 110),
+          rot3: Math.floor((Math.random() - 0.5) * 160),
+          opacity: (0.72 + (i % 4) * 0.07 + Math.random() * 0.05).toFixed(2),
+          color: colors[i % colors.length],
+        };
+      }),
+    [],
+  );
 
   return (
-    <section id="opening" className="opening-section" aria-label="Save the date">
-      <div
-        className={`opening-stage${phase === "done" ? " opening-stage-done" : ""}`}
-        onPointerDown={skip}
-      >
-        <svg
-          className="opening-scene"
-          viewBox="0 0 360 640"
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
+    <div className="heart-shower-overlay" aria-hidden="true">
+      {hearts.map((h) => (
+        <span
+          key={h.id}
+          className="falling-heart-particle"
+          style={
+            {
+              left: `${h.left}%`,
+              animationDelay: `${h.delay}s`,
+              animationDuration: `${h.duration}s`,
+              "--sway-x": `${h.sway}px`,
+              "--rot-1": `${h.rot1}deg`,
+              "--rot-2": `${h.rot2}deg`,
+              "--rot-3": `${h.rot3}deg`,
+              color: h.color,
+              opacity: h.opacity,
+            } as React.CSSProperties
+          }
         >
-          <defs>
-            <pattern id="opening-grid" width="44" height="48" patternUnits="userSpaceOnUse">
-              <path
-                d="M44 0 H0 V48"
+          <svg width={h.size} height={h.size} viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export function OpeningJourney() {
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [showHeartsShower, setShowHeartsShower] = useState(false);
+  const [isDone, setIsDone] = useState(false);
+
+  const shellRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const trailPathRef = useRef<SVGPathElement>(null);
+  const planeRef = useRef<HTMLDivElement>(null);
+  const heartWrapRef = useRef<HTMLDivElement>(null);
+  const drawingPathRef = useRef<SVGPathElement>(null);
+  const popupHeartRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const scribbleRef = useRef<SVGSVGElement>(null);
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
+
+  // February 2027: starts on Monday (1st), 28 days total
+  const calendarCells = useMemo(() => {
+    return [
+      null, // Sun
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+    ];
+  }, []);
+
+  const measureDimensions = useCallback(() => {
+    const el = shellRef.current;
+    if (!el) return { width: 360, height: 640, stride: 360 };
+    const width = el.clientWidth || 360;
+    const height = el.clientHeight || 640;
+    el.style.setProperty("--scene-width", `${width}px`);
+    el.style.setProperty("--scene-stride", `${width}px`);
+    return { width, height, stride: width };
+  }, []);
+
+  const handleSkip = useCallback(() => {
+    if (timelineRef.current) {
+      timelineRef.current.kill();
+    }
+    const { stride } = measureDimensions();
+    if (stageRef.current) {
+      gsap.set(stageRef.current, { x: -stride });
+    }
+    if (cardRef.current) {
+      gsap.set(Array.from(cardRef.current.children), { opacity: 1, y: 0 });
+    }
+    if (scribbleRef.current) {
+      gsap.set(scribbleRef.current, { scale: 1, opacity: 1 });
+    }
+    if (planeRef.current) {
+      gsap.set(planeRef.current, { opacity: 0 });
+    }
+    setIsPlaying(false);
+    setIsDone(true);
+  }, [measureDimensions]);
+
+  useEffect(() => {
+    const dims = measureDimensions();
+    const { width, height, stride } = dims;
+
+    // Prefers reduced motion: skip directly to completed state
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      handleSkip();
+      return;
+    }
+
+    const scaleX = width / 500;
+    const scaleY = height / 750;
+
+    const segsF = RAW_SEGMENTS.slice(0, 8).map((seg) => scaleSegment(seg, scaleX, scaleY));
+    const midX = 350 * scaleX;
+    const midY = 151.5 * scaleY;
+
+    const segB: BezierSegment = {
+      p0: { x: 380 * scaleX, y: 380 * scaleY },
+      p1: { x: 410 * scaleX, y: 300 * scaleY },
+      p2: { x: 370 * scaleX, y: 180 * scaleY },
+      p3: { x: midX, y: midY },
+    };
+
+    const segT: BezierSegment = {
+      p0: { x: midX, y: midY },
+      p1: { x: 370 * scaleX, y: 120 * scaleY },
+      p2: { x: 420 * scaleX, y: 110 * scaleY },
+      p3: { x: 440 * scaleX, y: 100 * scaleY },
+    };
+
+    const exitPoint = segT.p3;
+
+    // Find center of day 14 within Scene 2 card
+    const highlightedEl = cardRef.current?.querySelector<HTMLElement>(".highlighted-date");
+    const stageEl = stageRef.current;
+    const cardEl = cardRef.current;
+    const stageLeft = stageEl?.getBoundingClientRect().left ?? 0;
+    const stageTop = stageEl?.getBoundingClientRect().top ?? 0;
+    const cardRect = cardEl?.getBoundingClientRect();
+
+    const cardRelLeft = cardRect ? cardRect.left - stageLeft : stride + (width - 320) / 2;
+    const cardRelTop = cardRect ? cardRect.top - stageTop : (height - 480) / 2;
+    const cardW = cardRect?.width || 320;
+    const cardH = cardRect?.height || 480;
+
+    let targetX = cardRelLeft + (cardW / 320) * 61;
+    let targetY = cardRelTop + (cardH / 480) * 276;
+
+    if (highlightedEl && stageEl) {
+      const hRect = highlightedEl.getBoundingClientRect();
+      if (hRect.width > 0) {
+        targetX = hRect.left - stageLeft + hRect.width / 2;
+        targetY = hRect.top - stageTop + hRect.height / 2;
+      }
+    }
+
+    const relX = (v: number) => cardRelLeft + (cardW / 320) * v;
+    const relY = (v: number) => cardRelTop + (cardH / 480) * v;
+
+    const entryPoint = { x: relX(35), y: relY(30) };
+
+    const segBridge: BezierSegment = {
+      p0: exitPoint,
+      p1: { x: exitPoint.x + 45 * scaleX, y: Math.max(15, exitPoint.y - 40 * scaleY) },
+      p2: { x: entryPoint.x - 40 * scaleX, y: Math.max(15, entryPoint.y - 30 * scaleY) },
+      p3: entryPoint,
+    };
+
+    const segCard1: BezierSegment = {
+      p0: entryPoint,
+      p1: { x: relX(50), y: relY(95) },
+      p2: { x: relX(170), y: relY(155) },
+      p3: { x: relX(265), y: relY(175) },
+    };
+
+    const segCard2: BezierSegment = {
+      p0: segCard1.p3,
+      p1: { x: relX(295), y: relY(185) },
+      p2: { x: relX(295), y: relY(215) },
+      p3: { x: relX(265), y: relY(222) },
+    };
+
+    const segCard3: BezierSegment = {
+      p0: segCard2.p3,
+      p1: { x: relX(200), y: relY(232) },
+      p2: { x: relX(100), y: relY(235) },
+      p3: { x: relX(55), y: relY(245) },
+    };
+
+    const segToDate: BezierSegment = {
+      p0: segCard3.p3,
+      p1: { x: relX(36), y: relY(252) },
+      p2: { x: relX(44), y: relY(270) },
+      p3: { x: targetX, y: targetY },
+    };
+
+    const segsScene2Z = [segBridge, segCard1, segCard2, segCard3, segToDate];
+
+    const segExit1: BezierSegment = {
+      p0: { x: targetX, y: targetY },
+      p1: { x: relX(100), y: relY(305) },
+      p2: { x: relX(200), y: relY(310) },
+      p3: { x: relX(280), y: relY(290) },
+    };
+
+    const segExit2: BezierSegment = {
+      p0: segExit1.p3,
+      p1: { x: relX(320), y: relY(280) },
+      p2: { x: relX(350), y: relY(260) },
+      p3: { x: relX(375), y: relY(240) },
+    };
+
+    const segsScene2Exit = [segExit1, segExit2];
+
+    // Reset initial states
+    if (stageRef.current) gsap.set(stageRef.current, { x: 0 });
+    if (trailPathRef.current) gsap.set(trailPathRef.current, { attr: { d: "" } });
+    if (scribbleRef.current) gsap.set(scribbleRef.current, { scale: 0, opacity: 0 });
+    if (cardRef.current) gsap.set(Array.from(cardRef.current.children), { opacity: 0, y: 16 });
+
+    const heartLen = drawingPathRef.current?.getTotalLength() || 320;
+    if (drawingPathRef.current) {
+      gsap.set(drawingPathRef.current, { strokeDasharray: heartLen, strokeDashoffset: heartLen });
+      drawingPathRef.current.classList.remove("is-filled");
+    }
+    if (popupHeartRef.current) {
+      gsap.set(popupHeartRef.current, { scale: 0, opacity: 0 });
+      popupHeartRef.current.classList.remove("popped");
+    }
+
+    const startPt = evalBezierCurve(segsF, 0);
+    const startTangent = evalBezierTangent(segsF, 0);
+    const startRot = (Math.atan2(startTangent.y, startTangent.x) * 180) / Math.PI;
+
+    if (planeRef.current) {
+      gsap.set(planeRef.current, {
+        opacity: 0,
+        x: startPt.x,
+        y: startPt.y,
+        rotation: startRot,
+        transformOrigin: "center center",
+      });
+    }
+
+    const dF = buildSvgPathFromCurves(segsF, 1);
+    const dB = dF + " " + buildSvgPathFromCurves([segB], 1);
+    const dT = dB + " " + buildSvgPathFromCurves([segT], 1);
+    const dZ = dT + " " + buildSvgPathFromCurves(segsScene2Z, 1);
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setIsPlaying(false);
+        setIsDone(true);
+      },
+    });
+    timelineRef.current = tl;
+
+    // Phase 1: Airplane appears and flies across the map
+    const progF = { p: 0 };
+    tl.to(planeRef.current, { opacity: 1, duration: 0.5, ease: "power2.out" })
+      .to(
+        progF,
+        {
+          p: 1,
+          duration: 5.8,
+          ease: "power1.inOut",
+          onUpdate: () => {
+            const val = progF.p;
+            const pt = evalBezierCurve(segsF, val);
+            const tan = evalBezierTangent(segsF, val);
+            const rot = (Math.atan2(tan.y, tan.x) * 180) / Math.PI;
+            if (planeRef.current) {
+              gsap.set(planeRef.current, {
+                x: pt.x,
+                y: pt.y,
+                rotation: rot,
+                transformOrigin: "center center",
+              });
+            }
+            if (trailPathRef.current) {
+              trailPathRef.current.setAttribute("d", buildSvgPathFromCurves(segsF, val));
+            }
+          },
+        },
+        "-=0.1",
+      )
+      .call(() => {
+        setShowHeartsShower(true);
+      });
+
+    // Phase 2: Pull up towards heart
+    const progB = { p: 0 };
+    tl.to(progB, {
+      p: 1,
+      duration: 0.8,
+      ease: "power1.inOut",
+      onUpdate: () => {
+        const val = progB.p;
+        const pt = evalBezierCurve([segB], val);
+        const tan = evalBezierTangent([segB], val);
+        const rot = (Math.atan2(tan.y, tan.x) * 180) / Math.PI;
+        if (planeRef.current) {
+          gsap.set(planeRef.current, {
+            x: pt.x,
+            y: pt.y,
+            rotation: rot,
+            transformOrigin: "center center",
+          });
+        }
+        if (trailPathRef.current) {
+          const sub = buildSvgPathFromCurves([segB], val);
+          trailPathRef.current.setAttribute("d", dF + (sub ? " " + sub : ""));
+        }
+      },
+    });
+
+    // Phase 3: Airplane traces the heart shape
+    const progHeart = { p: 0 };
+    tl.to(progHeart, {
+      p: 1,
+      duration: 2.8,
+      ease: "power1.inOut",
+      onUpdate: () => {
+        const val = progHeart.p;
+        const path = drawingPathRef.current;
+        if (!path) return;
+        const len = val * heartLen;
+        const pt = path.getPointAtLength(len);
+        const ahead = path.getPointAtLength(Math.min(len + 1, heartLen));
+        const rot = (Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 180) / Math.PI;
+        path.style.strokeDashoffset = String(heartLen * (1 - val));
+        const planeX = (270 + pt.x) * scaleX;
+        const planeY = (127.5 + pt.y) * scaleY;
+        if (planeRef.current) {
+          gsap.set(planeRef.current, {
+            x: planeX,
+            y: planeY,
+            rotation: rot,
+            transformOrigin: "center center",
+          });
+        }
+      },
+    })
+      .call(() => {
+        drawingPathRef.current?.classList.add("is-filled");
+        popupHeartRef.current?.classList.add("popped");
+      })
+      .to(popupHeartRef.current, {
+        scale: 1,
+        opacity: 1,
+        duration: 0.45,
+        ease: "back.out(1.8)",
+      })
+      .to({}, { duration: 0.6 });
+
+    // Phase 4: Plane pulls out of heart toward Scene 2
+    const progT = { p: 0 };
+    tl.to(progT, {
+      p: 1,
+      duration: 0.9,
+      ease: "power1.inOut",
+      onUpdate: () => {
+        const val = progT.p;
+        const pt = evalBezierCurve([segT], val);
+        const tan = evalBezierTangent([segT], val);
+        const rot = (Math.atan2(tan.y, tan.x) * 180) / Math.PI;
+        if (planeRef.current) {
+          gsap.set(planeRef.current, {
+            x: pt.x,
+            y: pt.y,
+            rotation: rot,
+            transformOrigin: "center center",
+          });
+        }
+        if (trailPathRef.current) {
+          const sub = buildSvgPathFromCurves([segT], val);
+          trailPathRef.current.setAttribute("d", dB + (sub ? " " + sub : ""));
+        }
+      },
+    });
+
+    // Phase 5: HORIZONTAL STAGE SLIDE to Scene 2 & plane flight into Save the Date card
+    const progZ = { p: 0 };
+    tl.addLabel("transition_start")
+      .to(
+        stageRef.current,
+        {
+          x: -stride,
+          duration: 2.5,
+          ease: "power1.inOut",
+        },
+        "transition_start",
+      )
+      .fromTo(
+        cardRef.current ? Array.from(cardRef.current.children) : [],
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: "power2.out" },
+        "transition_start+=0.3",
+      )
+      .to(
+        progZ,
+        {
+          p: 1,
+          duration: 5.2,
+          ease: "power1.inOut",
+          onUpdate: () => {
+            const val = progZ.p;
+            const pt = evalBezierCurve(segsScene2Z, val);
+            const tan = evalBezierTangent(segsScene2Z, val);
+            const rot = (Math.atan2(tan.y, tan.x) * 180) / Math.PI;
+            if (planeRef.current) {
+              gsap.set(planeRef.current, {
+                x: pt.x,
+                y: pt.y,
+                rotation: rot,
+                transformOrigin: "center center",
+              });
+            }
+            if (trailPathRef.current) {
+              const sub = buildSvgPathFromCurves(segsScene2Z, val);
+              trailPathRef.current.setAttribute("d", dT + (sub ? " " + sub : ""));
+            }
+          },
+        },
+        "transition_start",
+      );
+
+    // Phase 6: Land on Day 14 — Heart scribble circles day 14!
+    tl.addLabel("date14_reached")
+      .fromTo(
+        scribbleRef.current,
+        { scale: 0, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2)" },
+        "date14_reached",
+      )
+      .to(
+        planeRef.current,
+        { scale: 1.18, duration: 0.3, yoyo: true, repeat: 1, ease: "power1.inOut" },
+        "date14_reached",
+      )
+      .to({}, { duration: 1.2 });
+
+    // Phase 7: Swoop out to exit Scene 2
+    const progExit = { p: 0 };
+    tl.addLabel("scene2_exit")
+      .to(
+        progExit,
+        {
+          p: 1,
+          duration: 2.2,
+          ease: "power1.inOut",
+          onUpdate: () => {
+            const val = progExit.p;
+            const pt = evalBezierCurve(segsScene2Exit, val);
+            const tan = evalBezierTangent(segsScene2Exit, val);
+            const rot = (Math.atan2(tan.y, tan.x) * 180) / Math.PI;
+            if (planeRef.current) {
+              gsap.set(planeRef.current, {
+                x: pt.x,
+                y: pt.y,
+                rotation: rot,
+                transformOrigin: "center center",
+              });
+            }
+            if (trailPathRef.current) {
+              const sub = buildSvgPathFromCurves(segsScene2Exit, val);
+              trailPathRef.current.setAttribute("d", dZ + (sub ? " " + sub : ""));
+            }
+          },
+        },
+        "scene2_exit",
+      )
+      .to(
+        planeRef.current,
+        {
+          opacity: 0,
+          duration: 0.6,
+          ease: "power2.inOut",
+        },
+        "-=0.4",
+      )
+      .call(() => {
+        setIsDone(true);
+      });
+
+    const handleResize = () => {
+      measureDimensions();
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => {
+      tl.kill();
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [handleSkip, measureDimensions]);
+
+  return (
+    <section id="opening" className="opening-section" aria-label="Save the date opening journey">
+      <div
+        ref={shellRef}
+        className="opening-journey-shell"
+        data-state={isPlaying ? "playing" : "done"}
+        role="dialog"
+        aria-label="Wedding invitation animated opening journey"
+      >
+        <div ref={stageRef} className="opening-journey-stage">
+          {/* Scene 1: World Map with Flight Takeoff & Looped Heart Trace */}
+          <div className="journey-scene scene-1">
+            <div className="map-scene-wrapper">
+              <svg
+                className="map-scene-svg"
+                viewBox="0 0 500 750"
                 fill="none"
-                stroke="var(--burgundy)"
-                strokeOpacity="0.09"
-                strokeWidth="1"
-                strokeDasharray="3 5"
-              />
-            </pattern>
-            <mask id="route-reveal">
-              <path
-                d={ROUTE_D}
-                fill="none"
-                stroke="white"
-                strokeWidth="10"
-                strokeLinecap="round"
-                strokeDasharray={routeLen.current}
-                strokeDashoffset={routeOffset}
-              />
-            </mask>
-          </defs>
+                xmlns="http://www.w3.org/2000/svg"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                {/* Vintage map grid lines */}
+                <g
+                  className="map-grid-lines"
+                  stroke="oklch(0.582 0.158 29.7 / 12%)"
+                  strokeWidth="0.8"
+                  strokeDasharray="3 4"
+                >
+                  <line x1="0" y1="120" x2="500" y2="120" />
+                  <line x1="0" y1="240" x2="500" y2="240" />
+                  <line x1="0" y1="360" x2="500" y2="360" />
+                  <line x1="0" y1="480" x2="500" y2="480" />
+                  <line x1="0" y1="600" x2="500" y2="600" />
+                  <line x1="120" y1="0" x2="120" y2="750" />
+                  <line x1="250" y1="0" x2="250" y2="750" />
+                  <line x1="380" y1="0" x2="380" y2="750" />
+                </g>
 
-          <rect width="360" height="640" fill="url(#opening-grid)" />
-          <image
-            href={worldMap}
-            x={18}
-            y={168}
-            width={324}
-            height={162}
-            className="opening-map"
-            preserveAspectRatio="xMidYMid meet"
-          />
+                {/* World map silhouette image */}
+                <image
+                  href={worldMap}
+                  x="20"
+                  y="155"
+                  width="460"
+                  height="230"
+                  className="opening-world-map"
+                  preserveAspectRatio="xMidYMid meet"
+                  opacity="0.82"
+                />
 
-          {/* dashed route revealed behind the flying plane */}
-          <path
-            d={ROUTE_D}
-            className="opening-route"
-            mask="url(#route-reveal)"
-          />
-
-          {/* departure pin + painted target */}
-          <g className="opening-pin" transform="translate(52 588)">
-            <ellipse cx="0" cy="12" rx="9" ry="3.4" fill="none" stroke="var(--burgundy)" strokeWidth="1.4" />
-            <ellipse cx="0" cy="12" rx="4.6" ry="1.7" fill="none" stroke="var(--burgundy)" strokeWidth="1.1" />
-            <path
-              d="M0 -10 C 5.5 -10 8.5 -6.4 8.5 -2.6 C 8.5 2.4 3.4 5.6 0 8.4 C -3.4 5.6 -8.5 2.4 -8.5 -2.6 C -8.5 -6.4 -5.5 -10 0 -10 Z"
-              fill="var(--burgundy)"
-            />
-            <circle cx="0" cy="-2.4" r="2.6" fill="var(--card)" />
-          </g>
-
-          {/* the travelling plane */}
-          {phase === "flight" && (
-            <g transform={`translate(${plane.x} ${plane.y}) rotate(${plane.angle}) scale(0.95)`}>
-              <path d={PLANE_D} fill="var(--burgundy)" transform="translate(-11.5 -12)" />
-            </g>
-          )}
-
-          {/* big heart the route ends on */}
-          {showBurst && (
-            <g className="opening-bigheart" transform="translate(158 52) scale(5)">
-              <path d={BIG_HEART_D} fill="var(--burgundy)" />
-            </g>
-          )}
-          {showBurst && (
-            <g className="opening-bigheart-plane" transform="translate(218 66) rotate(-14) scale(1.05)">
-              <path d={PLANE_D} fill="var(--burgundy)" transform="translate(-11.5 -12)" />
-            </g>
-          )}
-        </svg>
-
-        {/* scattered hearts + sparkles */}
-        {showBurst && (
-          <div className="opening-scatter" aria-hidden="true">
-            {SCATTER.map((h, i) => (
-              <span
-                key={i}
-                className={`opening-scatter-item opening-scatter-${h.kind}`}
-                style={{
-                  left: h.left,
-                  top: h.top,
-                  width: h.size,
-                  height: h.size,
-                  animationDelay: `${h.delay}ms`,
-                }}
-              />
-            ))}
-          </div>
-        )}
-
-        {/* save the date card */}
-        <div ref={cardRef} className={`opening-card${showCard ? " is-visible" : ""}`}>
-          {connD && (
-            <svg
-              className="opening-connector"
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <defs>
-                <mask id="conn-reveal">
-                  <path
-                    d={connD}
+                {/* Departure map pin at (70, 645) */}
+                <g transform="translate(70, 645)">
+                  <ellipse
+                    cx="0"
+                    cy="18"
+                    rx="22"
+                    ry="7"
                     fill="none"
-                    stroke="white"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                    vectorEffect="non-scaling-stroke"
-                    pathLength={100}
-                    strokeDasharray={100}
-                    strokeDashoffset={100 * (1 - connProgress)}
+                    stroke="var(--burgundy)"
+                    strokeWidth="1.5"
                   />
-                </mask>
-              </defs>
-              <path
-                ref={connRef}
-                d={connD}
-                fill="none"
-                stroke="var(--burgundy)"
-                strokeWidth="1.6"
-                strokeDasharray="2.4 2"
-                strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
-                mask="url(#conn-reveal)"
-              />
-            </svg>
-          )}
-          <div className="opening-card-heading">
-            <span className="opening-card-rule" />
-            <h2 className="opening-card-title font-script">Save the Date</h2>
-            <span className="opening-card-rule" />
-          </div>
-          <p className="opening-card-names label-caps">
-            {weddingData.brideName} + {weddingData.groomName}
-          </p>
-          <p className="opening-card-month label-caps">{calendar.monthLabel}</p>
-          <div className="opening-cal" role="img" aria-label={`${calendar.monthLabel} ${new Date(weddingData.weddingDate).getFullYear()} — the ${calendar.day} is marked`}>
-            {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
-              <span key={`w${i}`} className="opening-cal-day">
-                {d}
-              </span>
-            ))}
-            {calendar.cells.map((n, i) => (
-              <span key={i} className="opening-cal-cell">
-                {n === calendar.day ? (
-                  <span ref={targetRef} className="opening-cal-num is-target font-display">
-                    {n}
-                  </span>
-                ) : (
-                  <span className="opening-cal-num font-display">{n ?? ""}</span>
-                )}
-              </span>
-            ))}
-          </div>
-          <p className="opening-card-date label-caps">
-            {String(calendar.day).padStart(2, "0")}.{String(calendar.monthLabel === "FEBRUARY" ? 2 : new Date(weddingData.weddingDate).getMonth() + 1).padStart(2, "0")}.{new Date(weddingData.weddingDate).getFullYear()}
-            <span className="opening-card-sep">|</span>
-            {(weddingData.city.split(",")[0] ?? weddingData.city).toUpperCase()}, INDIA
-          </p>
-          <p className="opening-card-note font-display italic">formal invitation to follow</p>
-          {showCard && endpoint && (
-            <div
-              className="opening-card-plane"
-              style={{
-                left: `${cardPlane.x}%`,
-                top: `${cardPlane.y}%`,
-                transform: `translate(-50% -50%) rotate(${cardPlane.angle}deg)`,
-              }}
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 24 24" width="13" height="13">
-                <path d={PLANE_D} fill="var(--burgundy)" />
+                  <ellipse
+                    cx="0"
+                    cy="18"
+                    rx="13"
+                    ry="4"
+                    fill="none"
+                    stroke="var(--burgundy)"
+                    strokeWidth="1.2"
+                  />
+                  <g transform="translate(-12, -32)">
+                    <path
+                      d="M 12 0 C 5.4 0 0 5.4 0 12 C 0 21 12 32 12 32 C 12 32 24 21 24 12 C 24 5.4 18.6 0 12 0 Z"
+                      fill="var(--burgundy)"
+                    />
+                    <circle cx="12" cy="12" r="4.5" fill="var(--color-card)" />
+                  </g>
+                </g>
               </svg>
+
+              {/* Looped heart traced over the world map */}
+              <div
+                ref={heartWrapRef}
+                className="rsvp-heart-stage-wrap"
+                style={{ left: "54%", top: "17%", width: "32%", height: `${(145 / 750) * 100}%` }}
+              >
+                <svg className="rsvp-drawing-svg" viewBox="0 0 160 145" aria-hidden="true">
+                  <path
+                    ref={drawingPathRef}
+                    className="rsvp-drawing-path"
+                    d="M 80,24 C 106,2 146,16 146,50 C 146,80 112,108 80,132 C 48,108 14,80 14,50 C 14,16 54,2 80,24 Z"
+                  />
+                </svg>
+                <div ref={popupHeartRef} className="rsvp-popup-heart">
+                  <svg className="rsvp-popup-svg" viewBox="0 0 160 145" aria-hidden="true">
+                    <path
+                      d="M 80,24 C 106,2 146,16 146,50 C 146,80 112,108 80,132 C 48,108 14,80 14,50 C 14,16 54,2 80,24 Z"
+                      fill="var(--burgundy)"
+                    />
+                  </svg>
+                  <div className="rsvp-sparkle sp-1">✦</div>
+                  <div className="rsvp-sparkle sp-2">✦</div>
+                  <div className="rsvp-sparkle sp-3">✨</div>
+                  <div className="rsvp-sparkle sp-4">♥</div>
+                </div>
+              </div>
             </div>
-          )}
+          </div>
+
+          {/* Scene 2: Save the Date Calendar Card */}
+          <div className="journey-scene scene-2">
+            <div ref={cardRef} className="save-the-date-card-v2">
+              <div className="std-header-swash">
+                <span className="swash-line left" />
+                <h2 className="std-script-title font-script">Save the Date</h2>
+                <span className="swash-line right" />
+              </div>
+
+              <p className="std-couple-caps label-caps">
+                {weddingData.brideName.toUpperCase()} + {weddingData.groomName.toUpperCase()}
+              </p>
+
+              <div className="std-calendar-section">
+                <span className="calendar-month-title label-caps">FEBRUARY 2027</span>
+                <div
+                  className="calendar-grid"
+                  role="img"
+                  aria-label="February 2027 Calendar marking wedding on the 14th"
+                >
+                  <div className="day-header">S</div>
+                  <div className="day-header">M</div>
+                  <div className="day-header">T</div>
+                  <div className="day-header">W</div>
+                  <div className="day-header">T</div>
+                  <div className="day-header">F</div>
+                  <div className="day-header">S</div>
+                  {calendarCells.map((day, idx) => (
+                    <div
+                      key={idx}
+                      className={`calendar-day ${day === 14 ? "highlighted-date" : ""}`}
+                    >
+                      {day !== null ? day : ""}
+                      {day === 14 && (
+                        <svg
+                          ref={scribbleRef}
+                          className="heart-scribble-svg"
+                          viewBox="0 0 36 36"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M 18 30 C 10 24 4 18 4 12 C 4 7 8 4 13 4 C 16 4 18 6 18 6 C 18 6 20 4 23 4 C 28 4 32 7 32 12 C 32 18 26 24 18 30 Z"
+                            fill="none"
+                            stroke="var(--burgundy)"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeDasharray="2.5 1.5"
+                          />
+                        </svg>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="std-footer-details">
+                <p className="std-date-place label-caps">
+                  14.02.2027 | {(weddingData.city.split(",")[0] ?? weddingData.city).toUpperCase()},
+                  INDIA
+                </p>
+                <p className="std-closing-script font-display italic">
+                  formal invitation to follow
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Continuous SVG route traced across both horizontal scenes */}
+          <svg className="opening-trail-svg" aria-hidden="true">
+            <path ref={trailPathRef} className="trail-dashed-path" d="" />
+          </svg>
+
+          {/* Animated Travelling Airplane */}
+          <div ref={planeRef} className="travelling-plane" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 102 90" fill="none">
+              <path
+                d={PLANE_SVG_PATH}
+                fill="oklch(0.28 0.01 60 / 16%)"
+                transform="translate(2, 3)"
+              />
+              <path d={PLANE_SVG_PATH} fill="var(--burgundy)" />
+            </svg>
+          </div>
+
+          {/* Falling romantic heart particle shower */}
+          {showHeartsShower && <HeartShower />}
         </div>
 
-        <button
-          type="button"
-          className={`opening-skip label-caps${showCard ? " is-hidden" : ""}`}
-          onPointerDown={(e) => e.stopPropagation()}
-          onClick={skip}
-          tabIndex={phase === "flight" || phase === "burst" ? 0 : -1}
-        >
-          Skip
-        </button>
+        {/* Skip button for quick navigation */}
+        {isPlaying && (
+          <button
+            type="button"
+            className="opening-skip label-caps"
+            onClick={handleSkip}
+            aria-label="Skip opening animation"
+          >
+            Skip
+          </button>
+        )}
       </div>
 
-      <a href="#welcome" className={`opening-cue${phase === "done" ? " is-visible" : ""}`}>
+      {/* Scroll indicator cue once the animation is finished or skipped */}
+      <a
+        href="#welcome"
+        className={`opening-cue${isDone ? " is-visible" : ""}`}
+        aria-label="Scroll down to discover the invitation"
+      >
         <span className="label-caps">Scroll to discover</span>
         <svg viewBox="0 0 24 14" className="opening-cue-chevron" aria-hidden="true">
-          <path d="M2 2 L12 12 L22 2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <path
+            d="M2 2 L12 12 L22 2"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
         </svg>
       </a>
     </section>
