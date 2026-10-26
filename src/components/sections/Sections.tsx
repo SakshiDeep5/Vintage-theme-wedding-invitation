@@ -1,11 +1,11 @@
-import { useCallback, useState, type CSSProperties } from "react";
+import { useCallback, useMemo, useState, type CSSProperties } from "react";
 import { contactsData, eventsData, storyData, venueData, weddingData } from "@/data/wedding";
 import { Heart, Leaf, Mail, MessageCircle, Phone, Play, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Corner, Modal, Reveal, Section, SectionHeading, Sprig } from "@/components/ui/vintage";
 import welcomeFrame from "@/assets/welcome-ornate-frame.jpg";
 import thankYouCouple from "@/assets/thank-you-couple.png";
-import { RsvpButterfly, RsvpFlowerSpray } from "./RsvpBotanicalArt";
+import cuteRsvpCouple from "@/assets/cute-rsvp-couple.jpg";
 
 export function WelcomeSection({
   guest,
@@ -357,124 +357,120 @@ export function VenueSection() {
   );
 }
 
-export function RSVPSection({ guest }: { guest: string }) {
-  const [accepted, setAccepted] = useState(false);
-  return (
-    <Section id="rsvp" className="rsvp-section max-w-2xl">
-      <Reveal className="rsvp-card">
-        <RsvpButterfly className="rsvp-butterfly rsvp-butterfly-top" />
-        <RsvpButterfly className="rsvp-butterfly rsvp-butterfly-bottom" />
-        <div className="rsvp-inner">
-          <RsvpBow className="rsvp-bow" />
-          <h2 className="rsvp-title font-script">Confirm Your Attendance</h2>
-          <RsvpEnvelope className="rsvp-envelope" />
-          {accepted ? (
-            <div className="rsvp-thanks">
-              <p className="rsvp-thanks-script font-script">Thank you!</p>
-              <p className="rsvp-message">
-                We can't wait to celebrate with you{guest !== "Guest" ? `, ${guest}` : ""}.
-              </p>
-              <RsvpHearts />
-            </div>
-          ) : (
-            <>
-              <p className="rsvp-message">
-                We hope to count on your presence on this day so special to us.
-              </p>
-              <button type="button" className="rsvp-accept" onClick={() => setAccepted(true)}>
-                Accept Invitation
-              </button>
-            </>
-          )}
-        </div>
-        <RsvpFlowerSpray className="rsvp-sprig" />
-      </Reveal>
-    </Section>
-  );
-}
+const HEART_EMOJIS = ["❤️", "💖", "💕", "💓", "💗", "💝", "✨", "🥰", "💞"];
 
-function RsvpEnvelope({ className }: { className: string }) {
-  return (
-    <svg
-      viewBox="0 0 150 130"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="38" y="14" width="72" height="56" rx="2" transform="rotate(-4 74 42)" />
-      <path d="M20 58 L108 50 L116 112 L28 120 Z" />
-      <path d="M20 58 L66 90 L108 50" />
-      <path d="M28 120 L62 82 M116 112 L74 84" />
-      <g className="rsvp-envelope-bow">
-        <path d="M66 90 C56 80 44 82 46 92 C48 100 60 98 66 90 Z" />
-        <path d="M66 90 C76 80 88 82 86 92 C84 100 72 98 66 90 Z" />
-        <circle cx="66" cy="90" r="3.2" />
-        <path d="M64 93 C58 104 52 110 46 114 M68 93 C74 104 80 110 86 114" />
-      </g>
-    </svg>
-  );
-}
+function RsvpHeartEmojiPopups({ burstKey }: { burstKey: number }) {
+  const particles = useMemo(() => {
+    return Array.from({ length: 36 }, (_, i) => {
+      const emoji = HEART_EMOJIS[i % HEART_EMOJIS.length];
+      const left = (((i * 13.7) % 88) + 6 + (Math.random() - 0.5) * 6).toFixed(1);
+      const delay = (i * 0.04 + Math.random() * 0.05).toFixed(2);
+      const duration = (2.0 + Math.random() * 1.0).toFixed(2);
+      const drift = Math.floor((Math.random() - 0.5) * 90);
+      const scale = (0.85 + Math.random() * 0.8).toFixed(2);
+      const rot = Math.floor((Math.random() - 0.5) * 80);
+      const size = 18 + (i % 5) * 5;
+      return { id: `${burstKey}-${i}`, emoji, left, delay, duration, drift, scale, rot, size };
+    });
+  }, [burstKey]);
 
-function RsvpBow({ className }: { className: string }) {
   return (
-    <svg
-      viewBox="0 0 60 44"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M30 14 C20 4 8 8 12 18 C15 25 26 22 30 14 Z" />
-      <path d="M30 14 C40 4 52 8 48 18 C45 25 34 22 30 14 Z" />
-      <circle cx="30" cy="14" r="3" />
-      <path d="M28 17 C24 28 20 34 14 40 M32 17 C36 28 40 34 46 40" />
-    </svg>
-  );
-}
-
-const rsvpHeartBursts = [
-  { left: "8%", delay: "0ms", size: 18, drift: "-14px" },
-  { left: "18%", delay: "120ms", size: 24, drift: "10px" },
-  { left: "28%", delay: "60ms", size: 15, drift: "-8px" },
-  { left: "38%", delay: "200ms", size: 26, drift: "14px" },
-  { left: "48%", delay: "40ms", size: 20, drift: "-12px" },
-  { left: "58%", delay: "160ms", size: 16, drift: "8px" },
-  { left: "68%", delay: "90ms", size: 24, drift: "-16px" },
-  { left: "78%", delay: "240ms", size: 18, drift: "12px" },
-  { left: "88%", delay: "140ms", size: 22, drift: "-10px" },
-  { left: "13%", delay: "300ms", size: 14, drift: "16px" },
-  { left: "53%", delay: "320ms", size: 15, drift: "-18px" },
-  { left: "83%", delay: "360ms", size: 14, drift: "6px" },
-];
-
-function RsvpHearts() {
-  return (
-    <div className="rsvp-hearts" aria-hidden="true">
-      {rsvpHeartBursts.map((h, i) => (
-        <Heart
-          key={i}
-          className="rsvp-heart-pop"
+    <div className="rsvp-heart-emoji-overlay" aria-hidden="true">
+      {particles.map((p) => (
+        <span
+          key={p.id}
+          className="rsvp-heart-emoji-item"
           style={
             {
-              left: h.left,
-              animationDelay: h.delay,
-              width: h.size,
-              height: h.size,
-              "--heart-drift": h.drift,
+              left: `${p.left}%`,
+              fontSize: `${p.size}px`,
+              animationDelay: `${p.delay}s`,
+              animationDuration: `${p.duration}s`,
+              "--drift-x": `${p.drift}px`,
+              "--rot-deg": `${p.rot}deg`,
+              "--target-scale": p.scale,
             } as CSSProperties
           }
-          strokeWidth={1.4}
-          fill="currentColor"
-        />
+        >
+          {p.emoji}
+        </span>
       ))}
     </div>
+  );
+}
+
+export function RSVPSection({ guest }: { guest: string }) {
+  const [accepted, setAccepted] = useState(false);
+  const [burstKey, setBurstKey] = useState(0);
+
+  const handleAccept = () => {
+    setAccepted(true);
+    setBurstKey((k) => k + 1);
+  };
+
+  return (
+    <Section id="rsvp" className="rsvp-section">
+      <Reveal className="rsvp-canvas-wrapper">
+        {/* Animated heart emojis popping up on accept */}
+        {accepted && <RsvpHeartEmojiPopups burstKey={burstKey} />}
+
+        {/* Cute Illustrated RSVP Couple drawn directly on the continuous paper canvas */}
+        <div className="rsvp-illustration-wrap">
+          <img
+            src={cuteRsvpCouple}
+            alt="Cute illustrated bride and groom holding an invitation letter"
+            width={736}
+            height={1040}
+            loading="lazy"
+            className="rsvp-couple-image"
+          />
+        </div>
+
+        {/* Action button & thank you message area directly below the couple image on the canvas */}
+        <div className="rsvp-interactive-container">
+          {!accepted ? (
+            <div className="rsvp-actions-unconfirmed">
+              <p className="rsvp-guest-invitation">
+                Dear{" "}
+                <span className="font-display italic text-burgundy font-semibold">{guest}</span>, we
+                would be overjoyed to have you celebrate our special day with us!
+              </p>
+              <button
+                type="button"
+                className="rsvp-accept-button"
+                onClick={handleAccept}
+                aria-label="Accept wedding invitation"
+              >
+                <span className="rsvp-btn-label">Accept Invitation</span>
+                <span className="rsvp-btn-heart-icon" aria-hidden="true">
+                  ♥
+                </span>
+              </button>
+            </div>
+          ) : (
+            <div className="rsvp-thanks-card">
+              <p className="rsvp-thanks-header font-script">Thank you!</p>
+              <p className="rsvp-thanks-body">
+                We can't wait to celebrate with you{guest !== "Guest" ? `, ${guest}` : ""}! 💕
+              </p>
+              <p className="rsvp-thanks-date font-display">
+                Sunday, 14 February 2027 · Jaipur, India
+              </p>
+              <div className="rsvp-confirmed-badge">
+                <span>✓ Invitation Accepted</span>
+              </div>
+              <button
+                type="button"
+                className="rsvp-send-love-button"
+                onClick={() => setBurstKey((k) => k + 1)}
+              >
+                Send more love 💖
+              </button>
+            </div>
+          )}
+        </div>
+      </Reveal>
+    </Section>
   );
 }
 

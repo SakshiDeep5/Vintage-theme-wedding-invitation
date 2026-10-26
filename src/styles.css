@@ -950,130 +950,305 @@ body {
     animation: none;
   }
 }
+/* ============ Countdown section — Doves & Staggered Hanging Tags ============ */
 .countdown-section {
-  padding: 56px 14px 52px;
+  padding: 48px 16px 42px;
   text-align: center;
-}
-.countdown-title {
-  font-family: var(--font-script);
-  font-size: 44px;
-  font-weight: 400;
-  line-height: 1.15;
-}
-.countdown-date {
-  margin-top: 16px;
-  font-family: var(--font-display);
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--muted-foreground);
-}
-.countdown-plaque {
+  color: var(--burgundy);
   position: relative;
-  width: 100%;
-  max-width: 360px;
-  aspect-ratio: 360 / 230;
-  margin: 38px auto 28px;
-  display: grid;
-  place-items: center;
+  overflow: visible;
 }
-.countdown-frame {
+
+.countdown-eyebrow-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 10px;
+}
+
+.countdown-eyebrow-emblem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--burgundy);
+}
+
+.countdown-eyebrow-dash {
+  width: 18px;
+  height: 1px;
+  background-color: var(--burgundy);
+  opacity: 0.65;
+}
+
+.countdown-eyebrow-diamond {
+  font-size: 8px;
+  line-height: 1;
+  color: var(--burgundy);
+  opacity: 0.85;
+}
+
+.countdown-eyebrow-text {
+  font-size: 13px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  font-weight: 500;
+}
+
+.countdown-doves-container {
+  max-width: 320px;
+  margin: 0 auto 12px;
+  color: var(--burgundy);
+}
+
+.countdown-doves-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px oklch(0.29 0.025 45 / 0.08));
+}
+
+.countdown-staggered-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  max-width: 360px;
+  margin: 0 auto 22px;
+}
+
+/* Suspended swinging pendulum physics for hanging tags */
+.countdown-tag-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.countdown-tag-col:nth-child(1) {
+  animation: countdown-tag-sway-1 3.5s ease-in-out infinite;
+}
+
+.countdown-tag-col:nth-child(2) {
+  animation: countdown-tag-sway-2 4.3s ease-in-out infinite 0.6s;
+}
+
+.countdown-tag-col:nth-child(3) {
+  animation: countdown-tag-sway-3 4.1s ease-in-out infinite 1.3s;
+}
+
+.countdown-tag-col:nth-child(4) {
+  animation: countdown-tag-sway-4 3.3s ease-in-out infinite 0.4s;
+}
+
+@keyframes countdown-tag-sway-1 {
+  0%,
+  100% {
+    transform: rotate(2.4deg);
+  }
+  50% {
+    transform: rotate(-2.4deg);
+  }
+}
+
+@keyframes countdown-tag-sway-2 {
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes countdown-tag-sway-3 {
+  0%,
+  100% {
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes countdown-tag-sway-4 {
+  0%,
+  100% {
+    transform: rotate(-2.6deg);
+  }
+  50% {
+    transform: rotate(2.6deg);
+  }
+}
+
+.countdown-tag-string {
+  width: 1px;
+  height: var(--string-h, 32px);
+  border-left: 1.5px dashed var(--burgundy);
+  opacity: 0.75;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.countdown-tag-knot {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--burgundy);
+}
+
+.countdown-tag-box {
+  position: relative;
+  width: 56px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--burgundy);
+  transform-origin: 50% 9px;
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.4, 1);
+}
+
+.countdown-tag-col:hover .countdown-tag-box {
+  transform: scale(1.05) rotate(2deg);
+}
+
+.countdown-tag-border {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  color: var(--gold);
   pointer-events: none;
+  filter: drop-shadow(0 2px 5px oklch(0.29 0.025 45 / 0.1));
 }
-.countdown-florals {
-  position: absolute;
-  left: 50%;
-  width: 48%;
-  height: auto;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-.countdown-florals-top {
-  top: -10%;
-}
-.countdown-florals-bottom {
-  bottom: -10%;
-  transform: translateX(-50%) rotate(180deg);
-}
-.countdown-values {
+
+.countdown-tag-content {
   position: relative;
-  width: 79%;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.countdown-unit {
-  position: relative;
-  min-width: 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 9px;
+  padding-top: 10px;
 }
-.countdown-unit:not(:last-child)::after {
-  content: ":";
-  position: absolute;
-  right: -3px;
-  top: 0;
-  font-family: var(--font-display);
-  font-size: 30px;
-  line-height: 1.3;
-  color: var(--gold);
-}
-.countdown-number {
-  font-family: var(--font-display);
-  font-size: 30px;
-  line-height: 1.3;
-  color: var(--heading);
+
+.countdown-tag-num {
+  font-size: 25px;
+  line-height: 1;
+  color: var(--burgundy);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
-.countdown-label {
-  font-family: var(--font-label);
-  font-size: 8px;
-  line-height: 1.5;
+
+.countdown-tag-hairline {
+  display: block;
+  width: 20px;
+  height: 1px;
+  background-color: var(--burgundy);
+  opacity: 0.35;
+  margin: 5px 0 4px;
+}
+
+.countdown-tag-lbl {
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  letter-spacing: 0;
-  color: var(--muted-foreground);
+  color: var(--burgundy);
+  opacity: 0.9;
+  font-weight: 600;
 }
-.countdown-celebration {
-  position: relative;
-  max-width: 75%;
-  font-family: var(--font-script);
-  font-size: 32px;
-  color: var(--heading);
+
+.countdown-flourish-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 240px;
+  margin: 14px auto 10px;
+  opacity: 0.8;
+  color: var(--burgundy);
 }
-.countdown-sprig {
-  width: 76px;
-  margin: 0 auto 22px;
+
+.countdown-divider-line {
+  flex: 1;
+  height: 0.75px;
+  background-color: var(--burgundy);
+  opacity: 0.45;
 }
-.countdown-calendar {
-  height: 42px;
-  padding: 0 22px;
+
+.countdown-flourish-hearts {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--burgundy);
+}
+
+.countdown-script-promise {
+  font-size: 34px;
+  line-height: 1.25;
+  color: var(--burgundy);
+  margin: 0 auto 20px;
+}
+
+.countdown-calendar-btn {
+  height: 38px;
+  padding: 0 20px;
   border-color: var(--gold);
-  border-radius: 4px;
-  background: transparent;
+  border-radius: 999px;
+  background: var(--color-card);
   color: var(--heading);
   font-family: var(--font-label);
   font-size: 11px;
-  letter-spacing: 0;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px -2px oklch(0.29 0.025 45 / 0.12);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
 }
-.countdown-calendar:hover {
-  background: var(--secondary);
-  color: var(--heading);
+
+.countdown-calendar-btn:hover {
+  transform: translateY(-1px);
+  background: var(--color-background);
+  color: var(--burgundy);
+  border-color: var(--burgundy);
 }
+
+.countdown-celebration-wrap {
+  margin: 20px auto 24px;
+}
+
+.countdown-celebration-script {
+  font-size: 36px;
+  color: var(--burgundy);
+  line-height: 1.2;
+}
+
 @container (max-width: 340px) {
-  .countdown-number,
-  .countdown-unit:not(:last-child)::after {
-    font-size: 25px;
+  .countdown-tag-box {
+    width: 48px;
+    height: 68px;
   }
-  .countdown-title {
-    font-size: 40px;
+  .countdown-tag-num {
+    font-size: 21px;
   }
-  .countdown-label {
-    font-size: 7px;
+  .countdown-tag-lbl {
+    font-size: 7.5px;
+  }
+  .countdown-staggered-row {
+    gap: 6px;
+  }
+  .countdown-script-promise {
+    font-size: 28px;
   }
 }
 /* Events-only ink is drawn directly on the continuous shared paper. */
@@ -1243,211 +1418,256 @@ body {
   }
 }
 
-/* ---------- RSVP: reference-style confirm card ---------- */
+/* ---------- RSVP: Cute Illustrated Couple directly on the continuous paper canvas ---------- */
 .rsvp-section {
   text-align: center;
-}
-
-.rsvp-card {
   position: relative;
-  max-width: 380px;
-  margin: 0 auto;
-  padding: 34px 18px 30px;
-  border: 1.5px solid var(--burgundy);
-  border-radius: 26px;
-  background: transparent;
-  color: var(--burgundy);
+  padding: 56px 16px 52px;
   overflow: visible;
 }
 
-.rsvp-inner {
+.rsvp-canvas-wrapper,
+.rsvp-card {
   position: relative;
-  border: 1px solid var(--gold);
-  border-radius: 18px;
-  padding: 40px 22px 34px;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.rsvp-illustration-wrap {
+  position: relative;
+  max-width: 330px;
+  margin: 0 auto 14px;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+  border: none;
   background: transparent;
 }
 
-.rsvp-bow {
-  position: absolute;
-  top: -22px;
-  left: 50%;
-  width: 46px;
-  transform: translateX(-50%) rotate(-6deg);
-  color: var(--burgundy);
-}
-
-.rsvp-title {
-  font-size: 34px;
-  line-height: 1.15;
-  color: var(--burgundy);
-  margin-bottom: 6px;
-}
-
-.rsvp-envelope {
-  width: 108px;
-  margin: 2px auto 4px;
+.rsvp-couple-image {
+  width: 100%;
+  height: auto;
   display: block;
-  color: var(--burgundy);
-  opacity: 0.9;
+  mix-blend-mode: multiply;
+  filter: contrast(1.02);
 }
 
-.rsvp-message {
-  font-family: var(--font-display, inherit);
-  font-size: 15px;
-  line-height: 1.55;
+.rsvp-interactive-container {
+  position: relative;
+  padding: 4px 8px;
+}
+
+.rsvp-actions-unconfirmed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.rsvp-guest-invitation {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--foreground);
-  max-width: 250px;
-  margin: 0 auto 18px;
+  max-width: 280px;
+  margin: 0 auto;
 }
 
-.rsvp-accept {
-  display: inline-block;
-  padding: 13px 34px;
+.rsvp-accept-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 38px;
   border: none;
   border-radius: 999px;
-  background: var(--burgundy);
-  color: var(--card);
-  font-family: var(--font-label, inherit);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  background: linear-gradient(135deg, var(--burgundy), oklch(0.35 0.11 15));
+  color: #fff;
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 8px 18px -8px color-mix(in oklab, var(--burgundy) 55%, transparent);
+  box-shadow:
+    0 4px 14px -2px oklch(0.42 0.09 15 / 0.5),
+    0 1px 0 0 rgba(255, 255, 255, 0.3) inset;
   transition:
     transform 180ms ease,
     box-shadow 180ms ease,
-    background 180ms ease;
+    filter 180ms ease;
 }
 
-.rsvp-accept:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 22px -8px color-mix(in oklab, var(--burgundy) 60%, transparent);
+.rsvp-accept-button:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 8px 22px -3px oklch(0.42 0.09 15 / 0.6),
+    0 1px 0 0 rgba(255, 255, 255, 0.4) inset;
+  filter: brightness(1.06);
 }
 
-.rsvp-accept:active {
-  transform: translateY(0);
+.rsvp-accept-button:active {
+  transform: translateY(0) scale(0.98);
 }
 
-.rsvp-butterfly {
-  position: absolute;
-  width: 78px;
-  color: var(--burgundy);
-  opacity: 0.85;
-  pointer-events: none;
+.rsvp-btn-heart-icon {
+  font-size: 14px;
+  color: #ff8ca3;
+  display: inline-block;
+  animation: rsvp-btn-pulse 1.4s ease-in-out infinite;
 }
 
-.rsvp-butterfly-top {
-  top: -53px;
-  right: -12px;
-  transform: rotate(10deg);
+@keyframes rsvp-btn-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
 }
 
-.rsvp-butterfly-bottom {
-  bottom: -47px;
-  left: -12px;
-  transform: rotate(-12deg) scale(-1);
-}
-
-.rsvp-sprig {
-  position: absolute;
-  bottom: -27px;
-  right: -16px;
-  width: 114px;
-  color: var(--burgundy);
-  opacity: 0.85;
-  pointer-events: none;
-}
-
-.rsvp-thanks {
-  position: relative;
+.rsvp-thanks-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   padding: 6px 0 2px;
+  animation: rsvp-card-in 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.rsvp-thanks-script {
-  font-size: 46px;
+.rsvp-thanks-header {
+  font-size: 44px;
   line-height: 1.1;
   color: var(--burgundy);
-  transform: rotate(-4deg);
-  margin-bottom: 10px;
-  animation: rsvp-thanks-in 500ms ease both;
+  margin-bottom: 2px;
 }
 
-.rsvp-thanks .rsvp-message {
-  margin-bottom: 0;
-  animation: rsvp-thanks-in 500ms ease 120ms both;
+.rsvp-thanks-body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--foreground);
+  max-width: 290px;
+  font-weight: 500;
 }
 
-.rsvp-hearts {
+.rsvp-thanks-date {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+  margin-top: 2px;
+}
+
+.rsvp-confirmed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: oklch(0.85 0.08 140 / 0.2);
+  border: 1px solid oklch(0.55 0.12 140 / 0.4);
+  color: oklch(0.35 0.1 140);
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.rsvp-send-love-button {
+  margin-top: 8px;
+  background: transparent;
+  border: 1px dashed var(--burgundy);
+  border-radius: 999px;
+  padding: 6px 18px;
+  color: var(--burgundy);
+  font-family: var(--font-label);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.rsvp-send-love-button:hover {
+  background: oklch(0.42 0.09 15 / 0.08);
+  transform: translateY(-1px);
+}
+
+/* Floating heart emoji celebration overlay */
+.rsvp-heart-emoji-overlay {
   position: absolute;
-  inset: -30px -10px;
+  inset: -60px -20px -20px;
   pointer-events: none;
   overflow: visible;
+  z-index: 60;
 }
 
-.rsvp-heart-pop {
+.rsvp-heart-emoji-item {
   position: absolute;
-  bottom: 30%;
-  color: var(--burgundy);
+  bottom: 25%;
   opacity: 0;
-  animation: rsvp-heart-pop 1400ms ease-out forwards;
+  will-change: transform, opacity;
+  animation: rsvp-heart-emoji-float 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+  user-select: none;
 }
 
-.rsvp-heart-pop:nth-child(even) {
-  color: var(--gold);
-}
-
-@keyframes rsvp-heart-pop {
+@keyframes rsvp-heart-emoji-float {
   0% {
     opacity: 0;
-    transform: translate(0, 10px) scale(0.2);
+    transform: translate3d(0, 30px, 0) scale(0.2) rotate(0deg);
   }
-  18% {
+  15% {
     opacity: 1;
-    transform: translate(0, 0) scale(1.15);
+    transform: translate3d(calc(var(--drift-x, 0px) * 0.25), -20px, 0)
+      scale(var(--target-scale, 1.15)) rotate(calc(var(--rot-deg, 0deg) * 0.4));
   }
-  60% {
-    opacity: 1;
+  75% {
+    opacity: 0.95;
   }
   100% {
     opacity: 0;
-    transform: translate(var(--heart-drift, 0px), -120px) scale(0.9) rotate(12deg);
+    transform: translate3d(var(--drift-x, 0px), -240px, 0)
+      scale(calc(var(--target-scale, 1.15) * 1.35)) rotate(var(--rot-deg, 0deg));
   }
 }
 
-@keyframes rsvp-thanks-in {
+@keyframes rsvp-card-in {
   from {
     opacity: 0;
-    transform: translateY(10px) rotate(-4deg) scale(0.94);
+    transform: translateY(12px) scale(0.96);
   }
   to {
     opacity: 1;
-    transform: translateY(0) rotate(-4deg) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rsvp-heart-pop,
-  .rsvp-thanks-script,
-  .rsvp-thanks .rsvp-message {
-    animation-duration: 1ms;
-    animation-delay: 0ms;
-  }
-  .rsvp-heart-pop {
-    opacity: 0.9;
-    transform: none;
+  .rsvp-heart-emoji-item,
+  .rsvp-thanks-card {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
   }
 }
 
 @container (max-width: 340px) {
-  .rsvp-title {
-    font-size: 29px;
+  .rsvp-illustration-wrap {
+    max-width: 270px;
   }
-  .rsvp-envelope {
-    width: 92px;
+  .rsvp-thanks-header {
+    font-size: 38px;
   }
-  .rsvp-inner {
-    padding: 34px 16px 28px;
+  .rsvp-accept-button {
+    padding: 12px 28px;
+    font-size: 11px;
   }
 }
 
@@ -2085,7 +2305,8 @@ body {
   .falling-heart-particle,
   .opening-cue-chevron,
   .rsvp-popup-heart,
-  .rsvp-sparkle {
+  .rsvp-sparkle,
+  .countdown-tag-col {
     animation: none !important;
     transition: none !important;
   }

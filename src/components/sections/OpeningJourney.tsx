@@ -283,6 +283,12 @@ export function OpeningJourney() {
     }
     setIsPlaying(false);
     setIsDone(true);
+    setTimeout(() => {
+      const welcome = document.getElementById("welcome");
+      if (welcome) {
+        welcome.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 150);
   }, [measureDimensions]);
 
   useEffect(() => {
@@ -669,6 +675,13 @@ export function OpeningJourney() {
       )
       .call(() => {
         setIsDone(true);
+        setIsPlaying(false);
+        setTimeout(() => {
+          const welcome = document.getElementById("welcome");
+          if (welcome) {
+            welcome.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 1100);
       });
 
     const handleResize = () => {
