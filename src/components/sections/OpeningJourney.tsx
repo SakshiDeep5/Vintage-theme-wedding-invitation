@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { weddingData } from "@/data/wedding";
 import worldMap from "@/assets/world-map.png";
+import { WelcomeSection } from "@/components/sections/Sections";
 
 /**
  * Opening flight journey scene:
@@ -9,7 +10,10 @@ import worldMap from "@/assets/world-map.png";
  * traces a flight route across the world map, completes a beautiful looped heart,
  * pops with floating heart accents & sparkles, then the stage smoothly shifts
  * HORIZONTALLY to Scene 2 (Save the Date card), where the plane swoops into the calendar
- * and circles day 14 with a delicate dashed heart scribble.
+ * and circles day 14 with a delicate dashed heart scribble. The plane then carries the
+ * journey one scene further as Scene 3 (the Welcome invitation) reveals HORIZONTALLY
+ * from the right, and the plane lands at its destination pin — the welcome never slides
+ * in vertically.
  */
 
 interface BezierPoint {
@@ -203,7 +207,7 @@ function HeartShower() {
   );
 }
 
-export function OpeningJourney() {
+export function OpeningJourney({ guest }: { guest: string }) {
   const [isPlaying, setIsPlaying] = useState(true);
   const [showHeartsShower, setShowHeartsShower] = useState(false);
   const [isDone, setIsDone] = useState(false);
@@ -217,6 +221,9 @@ export function OpeningJourney() {
   const popupHeartRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const scribbleRef = useRef<SVGSVGElement>(null);
+  const welcomeSceneRef = useRef<HTMLDivElement>(null);
+  const landingPinRef = useRef<HTMLDivElement>(null);
+  const stageShiftRef = useRef(0);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
   // February 2027: starts on Monday (1st), 28 days total
@@ -269,8 +276,9 @@ export function OpeningJourney() {
       timelineRef.current.kill();
     }
     const { stride } = measureDimensions();
+    stageShiftRef.current = 2;
     if (stageRef.current) {
-      gsap.set(stageRef.current, { x: -stride });
+      gsap.set(stageRef.current, { x: -stride * 2 });
     }
     if (cardRef.current) {
       gsap.set(Array.from(cardRef.current.children), { opacity: 1, y: 0 });
@@ -278,16 +286,25 @@ export function OpeningJourney() {
     if (scribbleRef.current) {
       gsap.set(scribbleRef.current, { scale: 1, opacity: 1 });
     }
+    if (welcomeSceneRef.current) {
+      gsap.set(welcomeSceneRef.current.querySelectorAll(".welcome-copy > *"), {
+        opacity: 1,
+        x: 0,
+      });
+    }
+    if (landingPinRef.current) {
+      gsap.set(landingPinRef.current, { opacity: 0 });
+    }
     if (planeRef.current) {
       gsap.set(planeRef.current, { opacity: 0 });
+    }
+    if (trailPathRef.current) {
+      gsap.set(trailPathRef.current, { opacity: 0 });
     }
     setIsPlaying(false);
     setIsDone(true);
     setTimeout(() => {
-      const welcome = document.getElementById("welcome");
-      if (welcome) {
-        welcome.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      document.getElementById("opening")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 150);
   }, [measureDimensions]);
 
@@ -411,6 +428,12 @@ export function OpeningJourney() {
     if (trailPathRef.current) gsap.set(trailPathRef.current, { attr: { d: "" } });
     if (scribbleRef.current) gsap.set(scribbleRef.current, { scale: 0, opacity: 0 });
     if (cardRef.current) gsap.set(Array.from(cardRef.current.children), { opacity: 0, y: 16 });
+    stageShiftRef.current = 0;
+    if (landingPinRef.current) gsap.set(landingPinRef.current, { opacity: 0 });
+    const welcomeCopyEls = welcomeSceneRef.current
+      ? Array.from(welcomeSceneRef.current.querySelectorAll<HTMLElement>(".welcome-copy > *"))
+      : [];
+    if (welcomeCopyEls.length) gsap.set(welcomeCopyEls, { opacity: 0, x: 44 });
 
     const heartLen = drawingPathRef.current?.getTotalLength() || 320;
     if (drawingPathRef.current) {
@@ -663,29 +686,85 @@ export function OpeningJourney() {
           },
         },
         "scene2_exit",
+      );
+
+    // Phase 8: Welcome reveal — the plane carries the journey one scene further while the
+    // stage slides HORIZONTALLY into Scene 3 (the Welcome invitation), then the plane
+    // lands at its destination pin. The welcome emerges from the right, never from below.
+    stageShiftRef.current = 2;
+    const landingPoint = { x: 2 * stride + width * 0.5, y: height * 0.16 };
+    const exitPt = segExit2.p3;
+    const segWelcome: BezierSegment = {
+      p0: exitPt,
+      p1: {
+        x: exitPt.x + (landingPoint.x - exitPt.x) * 0.35,
+        y: Math.max(24, Math.min(exitPt.y, landingPoint.y) - height * 0.18),
+      },
+      p2: {
+        x: exitPt.x + (landingPoint.x - exitPt.x) * 0.78,
+        y: landingPoint.y - height * 0.04,
+      },
+      p3: landingPoint,
+    };
+
+    tl.addLabel("welcome_transition")
+      .to(
+        stageRef.current,
+        { x: -stride * 2, duration: 1.1, ease: "power2.inOut" },
+        "welcome_transition",
+      )
+      .fromTo(
+        welcomeCopyEls,
+        { opacity: 0, x: 44 },
+        { opacity: 1, x: 0, duration: 0.75, stagger: 0.06, ease: "power2.out" },
+        "welcome_transition+=0.2",
       )
       .to(
-        planeRef.current,
-        {
-          opacity: 0,
-          duration: 0.6,
-          ease: "power2.inOut",
-        },
-        "-=0.4",
-      )
-      .call(() => {
-        setIsDone(true);
-        setIsPlaying(false);
-        setTimeout(() => {
-          const welcome = document.getElementById("welcome");
-          if (welcome) {
-            welcome.scrollIntoView({ behavior: "smooth", block: "start" });
+        landingPinRef.current,
+        { opacity: 1, duration: 0.5, ease: "power2.out" },
+        "welcome_transition+=0.8",
+      );
+
+    const progW = { p: 0 };
+    tl.to(
+      progW,
+      {
+        p: 1,
+        duration: 1.6,
+        ease: "power1.inOut",
+        onUpdate: () => {
+          const val = progW.p;
+          const pt = evalBezierCurve([segWelcome], val);
+          const tan = evalBezierTangent([segWelcome], val);
+          const rot = (Math.atan2(tan.y, tan.x) * 180) / Math.PI;
+          if (planeRef.current) {
+            gsap.set(planeRef.current, {
+              x: pt.x,
+              y: pt.y,
+              rotation: rot,
+              transformOrigin: "center center",
+            });
           }
-        }, 1100);
-      });
+          if (trailPathRef.current) {
+            const sub = buildSvgPathFromCurves([segWelcome], val);
+            trailPathRef.current.setAttribute("d", dZ + (sub ? " " + sub : ""));
+          }
+        },
+      },
+      "welcome_transition",
+    )
+      .to(planeRef.current, { rotation: 0, duration: 0.35, ease: "power2.out" })
+      .to({}, { duration: 0.7 })
+      .to(
+        [planeRef.current, landingPinRef.current, trailPathRef.current],
+        { opacity: 0, duration: 0.7, ease: "power2.inOut" },
+      );
 
     const handleResize = () => {
-      measureDimensions();
+      const dimsNow = measureDimensions();
+      if (stageShiftRef.current > 0 && stageRef.current) {
+        gsap.set(stageRef.current, { x: -dimsNow.stride * stageShiftRef.current });
+      }
     };
 
     window.addEventListener("resize", handleResize);
@@ -871,7 +950,39 @@ export function OpeningJourney() {
             </div>
           </div>
 
-          {/* Continuous SVG route traced across both horizontal scenes */}
+          {/* Scene 3: The Welcome invitation — revealed horizontally as the plane lands */}
+          <div className="journey-scene scene-3">
+            <div ref={welcomeSceneRef} className="welcome-scene-wrap">
+              <WelcomeSection guest={guest} />
+              <div
+                ref={landingPinRef}
+                className="opening-landing-pin"
+                style={{ left: "50%", top: "16%" }}
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 60 54" fill="none" aria-hidden="true">
+                  <ellipse
+                    cx="30"
+                    cy="46"
+                    rx="19"
+                    ry="6"
+                    stroke="var(--burgundy)"
+                    strokeWidth="1.5"
+                    strokeDasharray="4 3"
+                  />
+                  <g transform="translate(18, 6)">
+                    <path
+                      d="M 12 0 C 5.4 0 0 5.4 0 12 C 0 21 12 32 12 32 C 12 32 24 21 24 12 C 24 5.4 18.6 0 12 0 Z"
+                      fill="var(--burgundy)"
+                    />
+                    <circle cx="12" cy="12" r="4.5" fill="var(--color-card)" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          {/* Continuous SVG route traced across the horizontal scenes */}
           <svg className="opening-trail-svg" aria-hidden="true">
             <path ref={trailPathRef} className="trail-dashed-path" d="" />
           </svg>
@@ -907,7 +1018,7 @@ export function OpeningJourney() {
 
       {/* Scroll indicator cue once the animation is finished or skipped */}
       <a
-        href="#welcome"
+        href="#couple"
         className={`opening-cue${isDone ? " is-visible" : ""}`}
         aria-label="Scroll down to discover the invitation"
       >

@@ -12,9 +12,7 @@ import {
   GallerySection,
   RSVPSection,
   StorySection,
-  ThankYouSection,
   VenueSection,
-  WelcomeSection,
 } from "@/components/sections/Sections";
 
 export const Route = createFileRoute("/")({
