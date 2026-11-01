@@ -1902,11 +1902,36 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  width: calc(2 * var(--scene-stride, 100%));
+  width: calc(3 * var(--scene-stride, 100%));
   height: 100%;
   overflow: visible;
   pointer-events: none;
   z-index: 45;
+}
+
+/* Scene 3 wrapper: the Welcome invitation lives inside the horizontal journey stage */
+.welcome-scene-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Destination pin where the plane lands at the Welcome scene */
+.opening-landing-pin {
+  position: absolute;
+  width: 54px;
+  height: 48px;
+  transform: translate(-50%, -88%);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 46;
+}
+
+.opening-landing-pin svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 4px oklch(0.28 0.01 60 / 0.2));
 }
 
 .trail-dashed-path {
