@@ -12,6 +12,7 @@ import {
   GallerySection,
   RSVPSection,
   StorySection,
+  ThankYouSection,
   VenueSection,
 } from "@/components/sections/Sections";
 
@@ -74,11 +75,11 @@ function Index() {
           </button>
         </nav>
         <main>
-          {/* Opening journey: a vintage flight over the world map delivering the save-the-date card */}
-          <OpeningJourney key={replayKey} />
+          {/* Opening journey: the vintage flight over the world map delivers the save-the-date
+              card and lands at the Welcome invitation, which reveals horizontally as Scene 3 */}
+          <OpeningJourney key={replayKey} guest={guestName} />
 
-          {/* Invitation chapter details & celebrations */}
-          <WelcomeSection guest={guestName} />
+          {/* The rest of the invitation chapters (Welcome now lives inside the opening journey) */}
           <CoupleSection />
           <StorySection />
           <EventsSection />

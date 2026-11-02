@@ -2083,6 +2083,12 @@ body {
   pointer-events: none;
   z-index: 42;
   overflow: hidden;
+  transition: opacity 1.4s ease;
+}
+
+/* Once the plane lands on the Welcome scene, let the heart shower fade away */
+.opening-journey-shell[data-state="done"] .heart-shower-overlay {
+  opacity: 0;
 }
 
 .falling-heart-particle {

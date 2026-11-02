@@ -44,7 +44,7 @@ function evalBezierCurve(curves: BezierSegment[], t: number): BezierPoint {
   const scaled = Math.min(Math.max(t * n, 0), n - 1e-4);
   const idx = Math.min(Math.floor(scaled), n - 1);
   const localT = scaled - idx;
-  const seg = curves[idx];
+  const seg = curves[idx] as BezierSegment;
   return {
     x: bezierPoint(seg.p0.x, seg.p1.x, seg.p2.x, seg.p3.x, localT),
     y: bezierPoint(seg.p0.y, seg.p1.y, seg.p2.y, seg.p3.y, localT),
@@ -57,7 +57,7 @@ function evalBezierTangent(curves: BezierSegment[], t: number): BezierPoint {
   const scaled = Math.min(Math.max(t * n, 0), n - 1e-4);
   const idx = Math.min(Math.floor(scaled), n - 1);
   const localT = scaled - idx;
-  const seg = curves[idx];
+  const seg = curves[idx] as BezierSegment;
   return {
     x: bezierDeriv(seg.p0.x, seg.p1.x, seg.p2.x, seg.p3.x, localT),
     y: bezierDeriv(seg.p0.y, seg.p1.y, seg.p2.y, seg.p3.y, localT),
@@ -66,7 +66,7 @@ function evalBezierTangent(curves: BezierSegment[], t: number): BezierPoint {
 
 function buildSvgPathFromCurves(curves: BezierSegment[], t: number): string {
   if (curves.length === 0 || t <= 0) return "";
-  const first = curves[0];
+  const first = curves[0] as BezierSegment;
   let d = `M ${first.p0.x.toFixed(1)} ${first.p0.y.toFixed(1)}`;
   const n = curves.length;
   const scaled = Math.min(Math.max(t * n, 0), n);
@@ -74,7 +74,7 @@ function buildSvgPathFromCurves(curves: BezierSegment[], t: number): string {
   const frac = scaled - fullSegs;
 
   for (let i = 0; i < fullSegs; i++) {
-    const seg = curves[i];
+    const seg = curves[i] as BezierSegment;
     for (let step = 1; step <= 16; step++) {
       const u = step / 16;
       const x = bezierPoint(seg.p0.x, seg.p1.x, seg.p2.x, seg.p3.x, u);
@@ -83,7 +83,7 @@ function buildSvgPathFromCurves(curves: BezierSegment[], t: number): string {
     }
   }
 
-  const active = curves[fullSegs];
+  const active = curves[fullSegs] as BezierSegment;
   const steps = Math.max(2, Math.floor(frac * 20));
   for (let step = 1; step <= steps; step++) {
     const u = (step / steps) * frac;
@@ -692,7 +692,7 @@ export function OpeningJourney({ guest }: { guest: string }) {
     // stage slides HORIZONTALLY into Scene 3 (the Welcome invitation), then the plane
     // lands at its destination pin. The welcome emerges from the right, never from below.
     stageShiftRef.current = 2;
-    const landingPoint = { x: 2 * stride + width * 0.5, y: height * 0.16 };
+    const landingPoint = { x: 2 * stride + width * 0.5, y: height * 0.21 };
     const exitPt = segExit2.p3;
     const segWelcome: BezierSegment = {
       p0: exitPt,
@@ -957,7 +957,7 @@ export function OpeningJourney({ guest }: { guest: string }) {
               <div
                 ref={landingPinRef}
                 className="opening-landing-pin"
-                style={{ left: "50%", top: "16%" }}
+                style={{ left: "50%", top: "21%" }}
                 aria-hidden="true"
               >
                 <svg viewBox="0 0 60 54" fill="none" aria-hidden="true">
@@ -1015,24 +1015,6 @@ export function OpeningJourney({ guest }: { guest: string }) {
           </button>
         )}
       </div>
-
-      {/* Scroll indicator cue once the animation is finished or skipped */}
-      <a
-        href="#couple"
-        className={`opening-cue${isDone ? " is-visible" : ""}`}
-        aria-label="Scroll down to discover the invitation"
-      >
-        <span className="label-caps">Scroll to discover</span>
-        <svg viewBox="0 0 24 14" className="opening-cue-chevron" aria-hidden="true">
-          <path
-            d="M2 2 L12 12 L22 2"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-        </svg>
-      </a>
     </section>
   );
 }
