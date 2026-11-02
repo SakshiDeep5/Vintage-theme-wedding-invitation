@@ -1,8 +1,9 @@
 # Tasks
 
 - [x] Remove the old opening timeline and build the reference-style opening flight scene (map, plane, heart burst, save-the-date card), then verify it on desktop and mobile.
-- [ ] Improve only the RSVP butterfly and flower illustrations, preserving its acceptance flow.
-- [ ] Add a reference-style Family section directly after Gallery and verify both updates inside the device frame.
+- [x] Fix the Save the Date → Welcome transition: remove the vertical welcome entrance and land the plane on a horizontally revealed Welcome scene; verify desktop, mobile, skip and reduced motion.
+- [x] Improve only the RSVP butterfly and flower illustrations, preserving its acceptance flow.
+- [x] Add a reference-style Family section directly after Gallery and verify both updates inside the device frame.
 - [x] Match only Gallery to the supplied heart-shaped album reference and verify photo navigation and narrow-screen fit.
 - [x] Adapt the reference countdown with the approved heading and verify live updates and narrow-screen fit.
 - [x] Redesign only Events with an integrated botanical frame, transparent PNG illustrations, and navigation beneath; verify every slide on desktop and mobile.

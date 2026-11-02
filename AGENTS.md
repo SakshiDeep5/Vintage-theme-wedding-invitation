@@ -21,3 +21,4 @@
 - Keep Family presentation in WeddingFamily with scoped styles, deriving parent names from weddingData so the invitation remains consistent.
 - Keep detailed RSVP botanical artwork in RsvpBotanicalArt so decorative changes stay separate from the acceptance flow.
 - Keep the opening flight scene in OpeningJourney with scoped `opening-*` styles and `src/assets/world-map.png`; the scene animates itself (phases, reduced-motion, skip) and no other section may mount or depend on it.
+- The Welcome section is Scene 3 of the OpeningJourney horizontal stage (rendered there, not as a standalone section in `index.tsx`); the Save the Date → Welcome transition stays one coordinated horizontal flight that lands the plane on the welcome destination pin — never reintroduce a vertical scroll-to-welcome entrance or auto-scroll after the opening.
