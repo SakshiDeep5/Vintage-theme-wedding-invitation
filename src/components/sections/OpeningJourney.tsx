@@ -692,7 +692,7 @@ export function OpeningJourney({ guest }: { guest: string }) {
     // stage slides HORIZONTALLY into Scene 3 (the Welcome invitation), then the plane
     // lands at its destination pin. The welcome emerges from the right, never from below.
     stageShiftRef.current = 2;
-    const landingPoint = { x: 2 * stride + width * 0.5, y: height * 0.16 };
+    const landingPoint = { x: 2 * stride + width * 0.5, y: height * 0.21 };
     const exitPt = segExit2.p3;
     const segWelcome: BezierSegment = {
       p0: exitPt,
@@ -957,7 +957,7 @@ export function OpeningJourney({ guest }: { guest: string }) {
               <div
                 ref={landingPinRef}
                 className="opening-landing-pin"
-                style={{ left: "50%", top: "16%" }}
+                style={{ left: "50%", top: "21%" }}
                 aria-hidden="true"
               >
                 <svg viewBox="0 0 60 54" fill="none" aria-hidden="true">
@@ -1015,24 +1015,6 @@ export function OpeningJourney({ guest }: { guest: string }) {
           </button>
         )}
       </div>
-
-      {/* Scroll indicator cue once the animation is finished or skipped */}
-      <a
-        href="#couple"
-        className={`opening-cue${isDone ? " is-visible" : ""}`}
-        aria-label="Scroll down to discover the invitation"
-      >
-        <span className="label-caps">Scroll to discover</span>
-        <svg viewBox="0 0 24 14" className="opening-cue-chevron" aria-hidden="true">
-          <path
-            d="M2 2 L12 12 L22 2"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-        </svg>
-      </a>
     </section>
   );
 }
